@@ -6,7 +6,7 @@
 <description>Les dernières baisses de prix relevées heure par heure dans cinq boutiques streetwear.</description>
 <language>fr</language>
 <atom:link href="https://acajoux1.github.io/promos-streetwear/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 28 Nov 2026 12:52:33 +0000</lastBuildDate>
+<lastBuildDate>Sat, 28 Nov 2026 13:59:05 +0000</lastBuildDate>
 <item>
 <title>Dickies x Starcow Coach Khaki / Olive — 38,00 €</title>
 <link>https://www.starcowparis.com/products/dickies-x-starcow-coach-khaki-olive</link>
@@ -75,7 +75,7 @@
 <link>https://www.starcowparis.com/products/dickies-stevensville-carpenter-classic-blue</link>
 <guid isPermaLink="false">https://www.starcowparis.com/products/dickies-stevensville-carpenter-classic-blue</guid>
 <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-<description>Ancien prix 95.00 € · remise 60 % — Tailles : L32/W28, L32/W34 — Boutique : Starcow Paris</description>
+<description>Ancien prix 95.00 € · remise 60 % — Tailles : L32/W28 — Boutique : Starcow Paris</description>
 </item>
 <item>
 <title>Avirex 100% Leather Icon Jacket Mink — 581,00 €</title>
@@ -216,6 +216,13 @@
 <guid isPermaLink="false">https://www.starcowparis.com/products/cee-jeanss-c212-jeans-black-medium-wash</guid>
 <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
 <description>Ancien prix 369.00 € · remise 55 % — Tailles : L32/W30, L32/W32, L32/W34 — Boutique : Starcow Paris</description>
+</item>
+<item>
+<title>New Balance 1906D Protection Pack Black — 139,00 €</title>
+<link>https://dimension-stores.com/products/m1906dd</link>
+<guid isPermaLink="false">https://dimension-stores.com/products/m1906dd</guid>
+<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+<description>Ancien prix 299.00 € · remise 54 % — Tailles : 40, 38,5 — Boutique : Dimension Stores</description>
 </item>
 <item>
 <title>New Balance 1890 Black Silver Metallic — 95,00 €</title>
@@ -419,13 +426,6 @@
 <guid isPermaLink="false">https://www.endclothing.com/en-eu/products/mki-seersucker-quarter-zip-mki-ssquarzip-bon</guid>
 <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
 <description>Ancien prix 89.00 € · remise 49 % — Tailles : Small, Medium, Large, X-Large — Boutique : END.</description>
-</item>
-<item>
-<title>Le Specs Pilferer Sunglasses — 33,00 €</title>
-<link>https://www.endclothing.com/en-eu/products/le-specs-pilferer-sunglasses-lsp2552180</link>
-<guid isPermaLink="false">https://www.endclothing.com/en-eu/products/le-specs-pilferer-sunglasses-lsp2552180</guid>
-<pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
-<description>Ancien prix 65.00 € · remise 49 % — Tailles : OneSize — Boutique : END.</description>
 </item>
 </channel>
 </rss>
