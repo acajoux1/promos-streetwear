@@ -1,0 +1,40 @@
+name: Canari des fournisseurs IA
+
+# Un appel minimal par fournisseur, chaque matin avant les deux agents : quand
+# plus personne ne répond, le run est rouge et l'issue d'incident s'ouvre
+# (incident.yml), au lieu de le découvrir à 05:20 puis 06:10 pour la même
+# panne. Il ne remplace pas le diagnostic de l'agent histoire : il le précède.
+
+on:
+  schedule:
+    - cron: "0 5 * * *"  # 05:00 UTC, avant l'histoire (05:20) et les notes (06:10)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canari-ia
+  cancel-in-progress: false
+
+jobs:
+  fournisseurs:
+    if: github.repository == 'acajoux1/promos-streetwear'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_API_BASE: ${{ secrets.AI_API_BASE || vars.AI_API_BASE }}
+      AI_MODEL: ${{ secrets.AI_MODEL || vars.AI_MODEL }}
+      AI_API_KEY_BACKUP: ${{ secrets.AI_API_KEY_BACKUP }}
+      AI_API_BASE_BACKUP: ${{ secrets.AI_API_BASE_BACKUP || vars.AI_API_BASE_BACKUP }}
+      AI_MODEL_BACKUP: ${{ secrets.AI_MODEL_BACKUP || vars.AI_MODEL_BACKUP }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntaxe
+        run: python3 -m py_compile canari_ia.py agents/commun.py
+      - name: Qui répond
+        run: python3 canari_ia.py

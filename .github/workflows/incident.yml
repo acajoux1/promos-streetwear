@@ -14,6 +14,7 @@ on:
       - "Agent histoire"
       - "Agent structure"
       - "Canari des boutiques"
+      - "Canari des fournisseurs IA"
     types: [completed]
 
 permissions:
