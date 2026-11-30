@@ -439,6 +439,23 @@ class TestDiagnosticFournisseurs(unittest.TestCase):
         self.assertFalse(res[0]["ok"])
         self.assertIn("aucune clé", res[0]["detail"])
 
+    def test_une_reponse_tronquee_compte_comme_vivante(self):
+        """`finish_reason=length` sur un budget trop court ne dit pas « muet »."""
+        budget = []
+
+        def tronque(f, messages, **kwargs):
+            budget.append(kwargs.get("max_tokens"))
+            raise commun.Echec("réponse vide (finish_reason=length)", None, tronque=True)
+
+        with mock.patch.object(commun, "fournisseurs",
+                               return_value=[{"nom": "Gemini", "modele": "g",
+                                              "cle": "x"}]), \
+                mock.patch.object(commun, "_appeler", side_effect=tronque):
+            res = commun.diagnostic_fournisseurs()
+        self.assertTrue(res[0]["ok"], "un fournisseur qui répond, même tronqué, est vivant")
+        self.assertIn("tronquée", res[0]["detail"])
+        self.assertGreaterEqual(budget[0], 64, "16 jetons ne laissent pas de place à la réflexion")
+
 
 class TestFournisseurs(unittest.TestCase):
     """Lecture de `AI_API_KEY_BACKUP` : clés multiples, bases et modèles alignés.

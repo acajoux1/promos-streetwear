@@ -218,13 +218,18 @@ class Echec(RuntimeError):
     doit basculer vers le repli comme une erreur serveur.
     """
 
-    def __init__(self, message, code=None, reseau=False, panne=False):
+    def __init__(self, message, code=None, reseau=False, panne=False, tronque=False):
         super().__init__(message)
         self.code = code
         self.reseau = reseau
         # `panne` : tous les fournisseurs ont échoué sur un statut passager, la
         # marque n'a rien à se reprocher. À distinguer d'un refus de contenu.
         self.panne = panne
+        # `tronque` : le budget de jetons a été mangé avant la fin de la
+        # réponse (`finish_reason=length`). Le fournisseur est vivant, même si
+        # le contenu est vide : la sonde de diagnostic ne doit pas le compter
+        # muet.
+        self.tronque = tronque
 
 
 def appeler(system, utilisateur, temperature=0.3, max_tokens=1600, essais=2, json_mode=False):
@@ -328,6 +333,7 @@ def _appeler(f, messages, temperature, max_tokens, essais, json_mode, abandonner
 
     url = f["base"].rstrip("/") + "/chat/completions"
     derniere, code, reseau = "inconnue", None, False
+    tronque = False
     tentatives = essais
     while tentatives > 0:
         tentatives -= 1
@@ -377,7 +383,7 @@ def _appeler(f, messages, temperature, max_tokens, essais, json_mode, abandonner
         if texte:
             return texte
         fin = choix.get("finish_reason") or "inconnu"
-        derniere, code = "réponse vide (finish_reason=%s)" % fin, None
+        derniere, code, tronque = "réponse vide (finish_reason=%s)" % fin, None, fin == "length"
         if tentatives > 0 and fin == "length":
             max_tokens *= 2  # budget mangé par la réflexion : on en redonne
             continue
@@ -385,7 +391,7 @@ def _appeler(f, messages, temperature, max_tokens, essais, json_mode, abandonner
             time.sleep(5)
             continue
         break
-    raise Echec(derniere, code, reseau=reseau)
+    raise Echec(derniere, code, reseau=reseau, tronque=tronque)
 
 
 def diagnostic_fournisseurs():
@@ -395,7 +401,13 @@ def diagnostic_fournisseurs():
     diagnostic dure quelques secondes même quand tout est à terre. Un
     fournisseur sans clé est signalé sans être appelé (un 401 ne dirait rien
     de plus).
+
+    Le budget de jetons est large : à 16, un modèle qui réfléchit avant de
+    répondre renvoie un `content` vide avec `finish_reason=length`, et un
+    fournisseur parfaitement vivant passerait pour muet. Une réponse tronquée
+    n'est pas un échec : la sonde a bien eu une réponse.
     """
+    budget = 64
     messages = [
         {"role": "system", "content": "Réponds par un seul mot, sans phrase."},
         {"role": "user", "content": "Écris : ok"},
@@ -408,11 +420,14 @@ def diagnostic_fournisseurs():
                               "detail": "aucune clé configurée", "duree": 0.0})
             continue
         try:
-            _appeler(f, messages, temperature=0, max_tokens=16, essais=1,
+            _appeler(f, messages, temperature=0, max_tokens=budget, essais=1,
                      json_mode=False, abandonner_sur=BASCULE)
             ok, detail = True, "—"
         except Echec as e:
-            ok, detail = False, str(e)
+            if e.tronque:
+                ok, detail = True, "réponse tronquée à %d jetons" % budget
+            else:
+                ok, detail = False, str(e)
         resultats.append({"nom": f["nom"], "modele": f["modele"], "ok": ok,
                           "detail": detail, "duree": time.monotonic() - depart})
     return resultats
