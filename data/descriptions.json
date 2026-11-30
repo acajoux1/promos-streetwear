@@ -1,10 +1,11 @@
 {
  "_etat": {
-  "couverture_top": 0.02,
+  "couverture_top": 0.027,
   "dernier_code": "panne",
-  "notes": 6
+  "derniere_reussite": "2026-11-30T07:38:36+00:00",
+  "notes": 8
  },
- "_maj": "2026-11-25T14:00:51+00:00",
+ "_maj": "2026-11-30T07:38:36+00:00",
  "items": {
   "https://dimension-stores.com/products/3sn272zij-h068": {
    "d": "Silhouette basse et volume galbé, la B27 Low Oblique Galaxy White dévoile un cuir verni blanc éclatant. Une signature Dior revisitée, fluide et audacieuse.",
@@ -17,6 +18,14 @@
   "https://dimension-stores.com/products/640744-002": {
    "d": "Silhouette volumineuse et rétro, l'Air Max 98 Cool Grey Volt associe un gris mat au néon électrique. Un classique de la marque, revisité pour son côté futuriste.",
    "t": "2026-11-25T14:00:29+00:00"
+  },
+  "https://dimension-stores.com/products/741512207": {
+   "d": "Chemise Stone Island en coton éponge, coupe ajustée, fermeture boutonnée. Textures marquées par des lavages variés, signature Stone Island Shadow Project.",
+   "t": "2026-11-30T07:39:43+00:00"
+  },
+  "https://dimension-stores.com/products/aq9129-103": {
+   "d": "Sneaker de la collection Air Jordan 4 Retro Seafoam, cette version rétro adopte une teinte pastel évoquant l'eau et rappelle le style néon des années 90. La silhouette en cuir renforcé se distingue par son mesh bleu pâle et son cache-œil jaune.",
+   "t": "2026-11-30T07:40:01+00:00"
   },
   "https://dimension-stores.com/products/cv9388-100": {
    "d": "Silhouette Air Jordan 4 en cuir blanc Sail, l'hybridation Off-White réinterprète la silhouette emblématique avec son signature V-Reflex et son talon en cuir noir. La collaboration avec Virgil Abloh célèbre le crossover high-street et streetwear.",
