@@ -9,6 +9,12 @@ secret supplémentaire : le jeton fourni par Actions suffit (`issues: write`).
 
 L'issue est un journal, pas un doublon du journal du run : elle porte le nom du
 workflow, la branche, l'URL et l'heure, pour retrouver les journaux ensuite.
+
+Les workflows qui appellent les mêmes fournisseurs IA tombent ensemble : le
+canari à 05:00, l'histoire à 05:20, les notes à 06:10, la structure le lundi.
+Quatre issues pour une seule panne, c'était quatre fois le même diagnostic.
+Ils partagent donc une cause commune et **une seule** issue ; les workflows
+sans cause partagée gardent la leur.
 """
 import argparse
 import json
@@ -22,6 +28,27 @@ from datetime import datetime, timezone
 API = "https://api.github.com"
 TITRE = "Incident · %s"
 LABEL = "incident"
+
+# Cause commune aux workflows qui échouent quand les fournisseurs IA ne
+# répondent plus (ils lisent tous `agents/commun.py`). Les autres workflows
+# restent leur propre cause : une issue à leur nom.
+CAUSE_IA = "Fournisseurs IA"
+CAUSES = {
+    "Canari des fournisseurs IA": CAUSE_IA,
+    "Agent histoire": CAUSE_IA,
+    "Notes de style": CAUSE_IA,
+    "Agent structure": CAUSE_IA,
+}
+
+
+def cause(workflow):
+    """Cause à regrouper : la famille du workflow, ou lui-même s'il est seul."""
+    nom = (workflow or "").strip()
+    return CAUSES.get(nom, nom)
+
+
+def titre(workflow):
+    return TITRE % cause(workflow)
 
 
 def requete(chemin, methode="GET", charge=None, jeton="", base=API, timeout=20):
@@ -49,26 +76,34 @@ def requete(chemin, methode="GET", charge=None, jeton="", base=API, timeout=20):
 
 
 def trouver(depot, workflow, jeton, requete=requete):
-    """Numéro de l'issue d'incident ouverte pour ce workflow, sinon None."""
-    titre = TITRE % workflow
+    """Numéro de l'issue d'incident ouverte pour la cause de ce workflow, sinon None."""
+    attendu = titre(workflow)
     recherche = urllib.parse.quote("repo:%s is:issue is:open label:%s" % (depot, LABEL),
                                    safe=":%")
     code, data = requete("/search/issues?q=" + recherche + "&per_page=50", jeton=jeton)
     if code != 200 or not isinstance(data, dict):
         return None
     for issue in data.get("items") or []:
-        if (issue.get("title") or "").strip() == titre:
+        if (issue.get("title") or "").strip() == attendu:
             return issue.get("number")
     return None
 
 
 def corps(workflow, url, branche="", quand=None):
     quand = quand or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    lignes = ["Le workflow **%s** a échoué." % workflow, "",
+    famille = cause(workflow)
+    if famille != workflow:
+        entete = ("Le workflow **%s** a échoué : cause commune « **%s** ». "
+                  "Une seule issue pour tous les workflows qui en dépendent."
+                  % (workflow, famille))
+    else:
+        entete = "Le workflow **%s** a échoué." % workflow
+    lignes = [entete, "",
+              "- workflow : %s" % workflow,
               "- passage : %s" % (url or "URL inconnue"),
               "- branche : %s" % (branche or "?"),
               "- constaté le : %s" % quand, "",
-              "L’issue se referme au prochain passage vert du même workflow. "
+              "L’issue se referme au prochain passage vert d’un workflow de cette cause. "
               "Les journaux restent sur la page du run."]
     return "\n".join(lignes)
 
@@ -83,9 +118,14 @@ def fermer(depot, workflow, jeton, requete=requete):
     numero = trouver(depot, workflow, jeton, requete)
     if numero is None:
         return "aucun incident ouvert"
+    famille = cause(workflow)
+    if famille != workflow:
+        reprise = ("Reprise : le workflow **%s** est repassé au vert "
+                   "(cause « %s »)." % (workflow, famille))
+    else:
+        reprise = "Reprise : le workflow **%s** est repassé au vert." % workflow
     requete("/repos/%s/issues/%d/comments" % (depot, numero), "POST",
-            {"body": "Reprise : le workflow **%s** est repassé au vert." % workflow},
-            jeton=jeton)
+            {"body": reprise}, jeton=jeton)
     code, _ = requete("/repos/%s/issues/%d" % (depot, numero), "PATCH",
                       {"state": "closed"}, jeton=jeton)
     return "fermé" if code == 200 else "fermeture refusée (HTTP %s)" % code
@@ -112,7 +152,7 @@ def signaler(workflow, url, conclusion, branche="", jeton="", depot="", requete=
 
     assurer_label(depot, jeton, requete)
     code, _ = requete("/repos/%s/issues" % depot, "POST",
-                      {"title": TITRE % workflow, "body": texte, "labels": [LABEL]},
+                      {"title": titre(workflow), "body": texte, "labels": [LABEL]},
                       jeton=jeton)
     return "ouvert" if code == 201 else "ouverture refusée (HTTP %s)" % code
 

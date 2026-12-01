@@ -21,6 +21,8 @@ def faux(reponses):
 VIDE = ("/search/issues", "GET", 200, {"items": []})
 EXISTE = ("/search/issues", "GET", 200, {
     "items": [{"number": 7, "title": "Incident · Tests"}]})
+EXISTE_IA = ("/search/issues", "GET", 200, {
+    "items": [{"number": 12, "title": "Incident · Fournisseurs IA"}]})
 
 
 class TestIncident(unittest.TestCase):
@@ -61,6 +63,40 @@ class TestIncident(unittest.TestCase):
                          "fermé")
         patch = [a for a in api.appels if a[0] == "PATCH"]
         self.assertEqual(patch[0][2], {"state": "closed"})
+
+    def test_une_panne_ia_n_ouvre_qu_une_issue(self):
+        """Canari, histoire, notes : une seule cause, donc une seule issue."""
+        ouverture = faux([VIDE, ("/repos/x/y/labels", "POST", 201, {}),
+                          ("/repos/x/y/issues", "POST", 201, {"number": 12})])
+        self.assertEqual(
+            incident.signaler("Canari des fournisseurs IA", "https://run/1", "failure",
+                              "main", "jeton", "x/y", ouverture), "ouvert")
+        creation = [a for a in ouverture.appels
+                    if a[0] == "POST" and a[1].endswith("/issues")]
+        self.assertEqual(len(creation), 1)
+        self.assertEqual(creation[0][2]["title"], "Incident · Fournisseurs IA")
+        self.assertIn("Canari des fournisseurs IA", creation[0][2]["body"])
+
+        for workflow, url in (("Agent histoire", "https://run/2"),
+                              ("Notes de style", "https://run/3"),
+                              ("Agent structure", "https://run/4")):
+            api = faux([EXISTE_IA,
+                        ("/comments?per_page=100", "GET", 200, [{"body": "autre"}]),
+                        ("/repos/x/y/issues/12/comments", "POST", 201, {})])
+            self.assertEqual(incident.signaler(workflow, url, "failure", "main",
+                                               "jeton", "x/y", api), "commenté")
+            posts = [a for a in api.appels if a[0] == "POST"]
+            self.assertEqual(len(posts), 1)  # commentaire, pas de nouvelle issue
+            self.assertTrue(posts[0][1].endswith("/issues/12/comments"))
+            self.assertIn(workflow, posts[0][2]["body"])
+            self.assertIn(url, posts[0][2]["body"])
+
+    def test_un_workflow_sans_cause_garde_sa_propre_issue(self):
+        self.assertNotEqual(incident.cause("Surveillance du site publié"),
+                            incident.cause("Notes de style"))
+        self.assertEqual(incident.cause("Tests"), "Tests")
+        self.assertEqual(incident.cause("Agent histoire"),
+                         incident.cause("Notes de style"))
 
     def test_rien_sans_jeton(self):
         self.assertIn("rien à signaler",

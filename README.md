@@ -21,7 +21,8 @@ dépendance), données collectées chaque heure par GitHub Actions et publiées 
 - `canary.py`, `couverture.py`, `verifie_sante.py`, `verifie_site.py` : forme de chaque source une
   fois par jour, couverture des données (tailles, images, prix barrés), contrôle des fichiers après
   la collecte et du site réellement publié (avec relance bornée si les données sont figées).
-- `incident.py`, `menage.py` : une issue par workflow en échec, refermée au premier passage vert ;
+- `incident.py`, `menage.py` : une issue par cause de panne (les workflows qui dépendent des
+  fournisseurs IA partagent la leur), refermée au premier passage vert ;
   fermeture des pull requests d’agents sans activité depuis trente jours.
 - `version_sw.py` : version du cache du service worker, dérivée du contenu de la coquille.
 - `requirements-ci.txt` : dépendances de test épinglées (Playwright et son Chromium).

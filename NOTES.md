@@ -325,8 +325,12 @@ articles), ce qui rend l'extension possible sans devenir aveugle.
   collecte ratée. Il lit les mêmes entrées que le scraper, `boutiques.json`.
 - `incident.yml` + `incident.py` : chaque workflow en échec ouvre **une** issue à son nom
   (`Incident · <workflow>`), commentée une fois par run (déduplication par URL) et refermée au
-  premier passage vert du même workflow. Permission `issues: write` seulement, aucun service
-  externe. Le courriel GitHub reste un filet, plus le seul canal.
+  premier passage vert d'un workflow de la même cause. Les quatre workflows qui vivent des
+  fournisseurs IA (canari 05:00, histoire 05:20, notes 06:10, structure le lundi) partagent la
+  cause `Fournisseurs IA` et donc une seule issue `Incident · Fournisseurs IA`, avec le workflow
+  et le run en lignes : une panne de fournisseur ne produit plus quatre issues. Permission
+  `issues: write` seulement, aucun service externe. Le courriel GitHub reste un filet, plus le
+  seul canal.
 - `menage.yml` + `menage.py` (lundi) : ferme les pull requests d'agent sans activité depuis
   trente jours et supprime leur branche. Les PR humaines ne sont jamais touchées.
 - `.github/dependabot.yml` : PR mensuelles pour les actions GitHub et la version épinglée de

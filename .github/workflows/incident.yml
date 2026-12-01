@@ -2,8 +2,10 @@ name: Incidents
 
 # Le courriel de GitHub se perd vite. Chaque workflow qui échoue ouvre une
 # issue à son nom (une seule, commentée à chaque passage), et la referme au
-# premier passage vert du même workflow. `issues: write` suffit : aucun service
-# externe, aucun secret supplémentaire.
+# premier passage vert d'un workflow de la même cause. Les workflows qui
+# dépendent des fournisseurs IA partagent une cause et donc une seule issue :
+# une panne de fournisseur ne produit plus quatre issues. `issues: write`
+# suffit : aucun service externe, aucun secret supplémentaire.
 
 on:
   workflow_run:
