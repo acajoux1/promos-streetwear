@@ -33,6 +33,9 @@ jobs:
       AI_API_KEY_BACKUP: ${{ secrets.AI_API_KEY_BACKUP }}
       AI_API_BASE_BACKUP: ${{ secrets.AI_API_BASE_BACKUP || vars.AI_API_BASE_BACKUP }}
       AI_MODEL_BACKUP: ${{ secrets.AI_MODEL_BACKUP || vars.AI_MODEL_BACKUP }}
+      # Verdict du canari de 05:00 : s'il n'a vu personne répondre, ce passage
+      # s'arrête tout de suite au lieu de refaire douze appels pour rien.
+      PROMOS_VERDICT: data/verdict_ia.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

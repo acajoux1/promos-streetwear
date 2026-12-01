@@ -330,6 +330,11 @@ def diagnostic():
                   "**Aucune clé configurée** (`AI_API_KEY` ni `AI_API_KEY_BACKUP`) : "
                   "le passage s'arrête, aucune marque n'est tentée.")
         return 1
+    raison = c.canari_muet()
+    if raison:
+        c.resumer("## Diagnostic des fournisseurs\n\nPassage sauté : %s." % raison)
+        c.log("Passage sauté :", raison)
+        return 1
     essais = c.diagnostic_fournisseurs()
     lignes = ["## Diagnostic des fournisseurs", "",
               "| Fournisseur | Modèle | État | Détail | Durée |",
@@ -365,6 +370,14 @@ def main():
         c.resumer("## Résultats par marque\n\n**Aucune clé d'API** "
                   "(ni `AI_API_KEY` ni `AI_API_KEY_BACKUP`) : rien de nouveau, aucune pull request.")
         return 0
+
+    # Le canari de 05:00 a déjà posé la question : quand personne ne répond,
+    # tenter seize marques à 05:20 ne fait que répéter la même panne.
+    raison = c.canari_muet()
+    if raison:
+        c.resumer("## Résultats par marque\n\nPassage sauté : %s." % raison)
+        c.log("Passage sauté :", raison)
+        return 1
 
     # Les notes de style (`enrich.py`) ont leur propre tâche, agent-notes.yml :
     # elles ne doivent pas s'arrêter parce que les fiches de marques n'ont pas

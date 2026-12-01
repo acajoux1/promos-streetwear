@@ -1,3 +1,4 @@
+import contextlib
 import sys
 import unittest
 from unittest import mock
@@ -105,6 +106,90 @@ class TestPanneDesFournisseurs(unittest.TestCase):
         code, _, ecrire = self.lancer([enrich.commun.Echec("réponse vide (finish_reason=stop)", None)])
         self.assertEqual(code, 0)
         self.assertEqual(ecrire.call_args[0][1]["_etat"]["dernier_code"], "echec")
+
+
+class TestEtatDesPannes(unittest.TestCase):
+    """`_etat` doit dire depuis quand, chez qui, et avec quel statut."""
+
+    ARTICLES = [{"lien": "https://x/%d" % i, "nom": "Sneaker de test %d" % i,
+                 "remise": 10} for i in range(3)]
+
+    def lancer(self, suite, cache=None, argv=("enrich.py", "--limit", "5"),
+               canari="", horloge=None):
+        appels = []
+
+        def faux(texte, *args, **kwargs):
+            appels.append(texte)
+            e = suite[min(len(appels) - 1, len(suite) - 1)]
+            if e is not None:
+                raise e
+            return NOTE
+
+        promos = {"items": self.ARTICLES}
+        cache = dict(cache or {})
+        with contextlib.ExitStack() as pile:
+            pile.enter_context(mock.patch.object(sys, "argv", list(argv)))
+            pile.enter_context(mock.patch.object(
+                enrich, "lire_json",
+                side_effect=lambda p, d: promos if p == enrich.PROMOS else cache))
+            pile.enter_context(mock.patch.object(enrich.commun, "a_une_cle",
+                                                 return_value=True))
+            pile.enter_context(mock.patch.object(enrich.commun, "canari_muet",
+                                                 return_value=canari))
+            pile.enter_context(mock.patch.object(enrich.commun, "appeler",
+                                                 side_effect=faux))
+            pile.enter_context(mock.patch.object(enrich.time, "sleep"))
+            if horloge is not None:
+                pile.enter_context(mock.patch.object(enrich.time, "monotonic",
+                                                    side_effect=horloge))
+            ecrire = pile.enter_context(mock.patch.object(enrich, "ecrire_json"))
+            code = enrich.main()
+        return code, appels, ecrire.call_args[0][1]["_etat"]
+
+    def test_la_panne_dit_son_fournisseur_et_son_statut(self):
+        echec = enrich.commun.Echec(
+            "appel au modèle impossible (Z.ai : HTTP 429 ; Gemini : HTTP 503)",
+            503, panne=True, echecs=[("Z.ai", "HTTP 429"), ("Gemini", "HTTP 503")])
+        code, _, etat = self.lancer([echec])
+        self.assertEqual(code, 1)
+        self.assertEqual(etat["dernier_code"], "panne")
+        self.assertEqual(etat["panne_code"], 503)
+        self.assertEqual(etat["panne_fournisseur"], "Gemini")
+        self.assertTrue(etat["panne_depuis"], "la panne doit être datée")
+
+    def test_une_panne_qui_dure_garde_sa_date_de_debut(self):
+        echec = enrich.commun.Echec("HTTP 503", 503, panne=True)
+        ancien = {"_etat": {"panne_depuis": "2026-11-28T06:00:00+00:00"}}
+        _, _, etat = self.lancer([echec], cache=ancien)
+        self.assertEqual(etat["panne_depuis"], "2026-11-28T06:00:00+00:00")
+
+    def test_un_passage_reussi_efface_la_panne(self):
+        ancien = {"_etat": {"panne_depuis": "2026-11-28T06:00:00+00:00",
+                            "panne_code": 503, "panne_fournisseur": "Gemini"}}
+        _, _, etat = self.lancer([None], cache=ancien)
+        self.assertNotIn("panne_depuis", etat)
+        self.assertNotIn("panne_code", etat)
+        self.assertNotIn("panne_fournisseur", etat)
+        self.assertEqual(etat["dernier_code"], "ok")
+
+    def test_le_canari_muet_saute_le_passage(self):
+        code, appels, etat = self.lancer([None], canari="le canari de 2026-12-01 05:00 n'a vu personne")
+        self.assertEqual(code, 1)
+        self.assertEqual(appels, [], "aucun appel quand le canari a déjà vu la panne")
+        self.assertEqual(etat["dernier_code"], "panne")
+
+    def test_le_budget_de_temps_arrete_la_boucle(self):
+        vus = []
+
+        def horloge():
+            vus.append(1)
+            return float(len(vus))
+
+        code, appels, _ = self.lancer([None], argv=("enrich.py", "--limit", "5",
+                                                    "--budget", "2"),
+                                      horloge=horloge)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(appels), 1, "un article traité, puis le budget tombe")
 
 
 if __name__ == "__main__":

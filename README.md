@@ -21,6 +21,9 @@ dépendance), données collectées chaque heure par GitHub Actions et publiées 
 - `canary.py`, `couverture.py`, `verifie_sante.py`, `verifie_site.py` : forme de chaque source une
   fois par jour, couverture des données (tailles, images, prix barrés), contrôle des fichiers après
   la collecte et du site réellement publié (avec relance bornée si les données sont figées).
+- `canari_ia.py` : qui répond le matin parmi les fournisseurs IA (contrat JSON compris), verdict
+  du jour dans `data/verdict_ia.json`, et arrêt des deux passages du matin quand plus personne ne
+  répond.
 - `incident.py`, `menage.py` : une issue par cause de panne (les workflows qui dépendent des
   fournisseurs IA partagent la leur), refermée au premier passage vert ;
   fermeture des pull requests d’agents sans activité depuis trente jours.

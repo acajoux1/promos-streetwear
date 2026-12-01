@@ -396,3 +396,29 @@ class TestPanneVisible(unittest.TestCase):
         code, textes, _ = self.lancer(histoire.c.Echec("HTTP 401", 401))
         self.assertEqual(code, 0)
         self.assertNotIn("Panne des fournisseurs", textes)
+
+
+class TestCourtCircuitDuCanari(unittest.TestCase):
+    """Quand le canari a vu zéro répondant, inutile de retenter seize marques."""
+
+    def test_un_passage_saute_n_appelle_aucune_marque(self):
+        with mock.patch.object(histoire, "candidats", return_value=[(8, "kardo")]), \
+                mock.patch.object(histoire.c, "lire_json", return_value={"items": {}}), \
+                mock.patch.object(histoire.c, "a_une_cle", return_value=True), \
+                mock.patch.object(histoire.c, "canari_muet",
+                                  return_value="le canari n'a vu personne"), \
+                mock.patch.object(histoire, "fiche") as fiche, \
+                mock.patch.object(histoire.c, "resumer") as resume:
+            self.assertEqual(histoire.main(), 1)
+        fiche.assert_not_called()
+        self.assertIn("Passage sauté", resume.call_args[0][0])
+
+    def test_le_diagnostic_saute_aussi(self):
+        with mock.patch.object(histoire.c, "a_une_cle", return_value=True), \
+                mock.patch.object(histoire.c, "canari_muet",
+                                  return_value="le canari n'a vu personne"), \
+                mock.patch.object(histoire.c, "diagnostic_fournisseurs") as diag, \
+                mock.patch.object(histoire.c, "resumer") as resume:
+            self.assertEqual(histoire.diagnostic(), 1)
+        diag.assert_not_called()
+        self.assertIn("Passage sauté", resume.call_args[0][0])

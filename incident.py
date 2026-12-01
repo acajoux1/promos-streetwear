@@ -24,6 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 
 API = "https://api.github.com"
 TITRE = "Incident · %s"
@@ -39,6 +40,72 @@ CAUSES = {
     "Notes de style": CAUSE_IA,
     "Agent structure": CAUSE_IA,
 }
+
+# Verdict écrit par `canari_ia.py` et commité par `canari-ia.yml` : il porte le
+# statut HTTP du dernier muet, donc l'action à écrire dans l'issue.
+VERDICT = Path(__file__).resolve().parent / "data" / "verdict_ia.json"
+
+# Ce que le statut HTTP veut dire pour la personne qui lit l'issue. Un code seul
+# ne dit pas s'il faut régénérer une clé, attendre ou changer de modèle.
+ACTIONS = {
+    400: "requête refusée : corriger `AI_MODEL` / `AI_API_BASE`",
+    401: "clé refusée : régénérer `AI_API_KEY` (ou `AI_API_KEY_BACKUP`)",
+    403: "clé sans droit sur ce modèle : vérifier les droits du compte",
+    404: "modèle ou route inconnue : corriger `AI_MODEL` / `AI_API_BASE`",
+    429: "quota épuisé : attendre le renouvellement ou ajouter une clé de secours",
+    500: "erreur du fournisseur : réessayer plus tard",
+    502: "passerelle du fournisseur en panne : réessayer plus tard",
+    503: "service surchargé : réessayer plus tard",
+}
+
+
+def action(code):
+    """Ce qu'il y a à faire, en une phrase, pour un statut HTTP donné."""
+    if not code:
+        return ("aucun statut HTTP : lire le journal du run (timeout, réponse "
+                "vide ou coupure du transport)")
+    return ACTIONS.get(int(code), "statut %s inattendu : lire le journal du run" % code)
+
+
+def verdict_fichier():
+    """Le dernier verdict du canari, ou {} s'il n'est pas lisible."""
+    try:
+        with open(VERDICT, encoding="utf-8") as f:
+            v = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return v if isinstance(v, dict) else {}
+
+
+def constat_ia(verdict):
+    """Ce que le canari a vu, traduit en action ; rien s'il n'a rien vu de tel."""
+    if not isinstance(verdict, dict):
+        return []
+    if not (verdict.get("panne") or verdict.get("degrade")):
+        return []
+    lignes = []
+    if verdict.get("muets"):
+        lignes.append("- fournisseur(s) muet(s) : %s" % ", ".join(verdict["muets"]))
+    if verdict.get("repondants"):
+        lignes.append("- fournisseur(s) qui répondent : %s"
+                      % ", ".join(verdict["repondants"]))
+    if verdict.get("detail"):
+        lignes.append("- constat du canari : %s" % verdict["detail"])
+    lignes.append("- action : %s" % action(verdict.get("code")))
+    if verdict.get("repli") is False:
+        lignes.append("- **aucun repli configuré** (`AI_API_KEY_BACKUP` vide) : une "
+                      "panne du principal arrête tous les agents.")
+    lignes.append("")
+    return lignes
+
+
+def membres(workflow):
+    """Les workflows qui partagent la cause de celui-ci, lui compris."""
+    famille = cause(workflow)
+    noms = sorted(n for n, c in CAUSES.items() if c == famille)
+    return noms or [workflow]
+
+
 
 
 def cause(workflow):
@@ -75,6 +142,51 @@ def requete(chemin, methode="GET", charge=None, jeton="", base=API, timeout=20):
         return 0, None
 
 
+def identifiants(depot, jeton, requete=requete):
+    """Nom de workflow → identifiant, ou None si l'API ne répond pas."""
+    code, data = requete("/repos/%s/actions/workflows?per_page=100" % depot, jeton=jeton)
+    if code != 200 or not isinstance(data, dict):
+        return None
+    return {(w.get("name") or "").strip(): w.get("id")
+            for w in data.get("workflows") or [] if w.get("id")}
+
+
+def dernier_run(depot, ident, jeton, requete=requete):
+    """Conclusion du dernier run de ce workflow.
+
+    "" s'il n'y en a aucun, None si l'API ne répond pas — deux cas à ne pas
+    confondre : un workflow jamais lancé ne bloque rien, une API muette empêche
+    de conclure.
+    """
+    code, data = requete(
+        "/repos/%s/actions/workflows/%s/runs?per_page=1" % (depot, ident), jeton=jeton)
+    # Une réponse 200 sans la bonne forme ne dit rien : on ne conclut pas.
+    if code != 200 or not isinstance(data, dict) or "workflow_runs" not in data:
+        return None
+    runs = data.get("workflow_runs") or []
+    if not runs:
+        return ""
+    return (runs[0].get("conclusion") or "").lower()
+
+
+def membres_en_echec(depot, workflow, jeton, requete=requete):
+    """(workflows de la même cause encore en échec, état lisible ?)."""
+    autres = [n for n in membres(workflow) if n != workflow]
+    vus = identifiants(depot, jeton, requete)
+    if vus is None:
+        return [], False
+    en_echec = []
+    for nom in autres:
+        if nom not in vus:
+            continue  # workflow retiré : il ne retient plus l'issue ouverte
+        etat = dernier_run(depot, vus[nom], jeton, requete)
+        if etat is None:
+            return [], False
+        if etat and etat != "success":
+            en_echec.append(nom)
+    return en_echec, True
+
+
 def trouver(depot, workflow, jeton, requete=requete):
     """Numéro de l'issue d'incident ouverte pour la cause de ce workflow, sinon None."""
     attendu = titre(workflow)
@@ -89,7 +201,7 @@ def trouver(depot, workflow, jeton, requete=requete):
     return None
 
 
-def corps(workflow, url, branche="", quand=None):
+def corps(workflow, url, branche="", quand=None, verdict=None):
     quand = quand or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     famille = cause(workflow)
     if famille != workflow:
@@ -98,13 +210,16 @@ def corps(workflow, url, branche="", quand=None):
                   % (workflow, famille))
     else:
         entete = "Le workflow **%s** a échoué." % workflow
-    lignes = [entete, "",
-              "- workflow : %s" % workflow,
-              "- passage : %s" % (url or "URL inconnue"),
-              "- branche : %s" % (branche or "?"),
-              "- constaté le : %s" % quand, "",
-              "L’issue se referme au prochain passage vert d’un workflow de cette cause. "
-              "Les journaux restent sur la page du run."]
+    lignes = [entete, ""]
+    if famille == CAUSE_IA:
+        lignes += constat_ia(verdict)
+    lignes += [
+        "- workflow : %s" % workflow,
+        "- passage : %s" % (url or "URL inconnue"),
+        "- branche : %s" % (branche or "?"),
+        "- constaté le : %s" % quand, "",
+        "L’issue se referme quand tous les workflows de cette cause seront "
+        "repassés au vert. Les journaux restent sur la page du run."]
     return "\n".join(lignes)
 
 
@@ -120,8 +235,16 @@ def fermer(depot, workflow, jeton, requete=requete):
         return "aucun incident ouvert"
     famille = cause(workflow)
     if famille != workflow:
-        reprise = ("Reprise : le workflow **%s** est repassé au vert "
-                   "(cause « %s »)." % (workflow, famille))
+        # Une cause n'est réparée que quand tous ses workflows sont verts : le
+        # canari peut repasser avant l'histoire, et fermer là-dessus enterrait
+        # l'incident alors que les notes échouaient encore.
+        restants, lisibles = membres_en_echec(depot, workflow, jeton, requete)
+        if not lisibles:
+            return "issue gardée ouverte : état des autres workflows illisible"
+        if restants:
+            return "issue gardée ouverte : %s pas encore au vert" % ", ".join(restants)
+        reprise = ("Reprise : le workflow **%s** est repassé au vert et tous les "
+                   "workflows de la cause « %s » le sont aussi." % (workflow, famille))
     else:
         reprise = "Reprise : le workflow **%s** est repassé au vert." % workflow
     requete("/repos/%s/issues/%d/comments" % (depot, numero), "POST",
@@ -139,7 +262,7 @@ def signaler(workflow, url, conclusion, branche="", jeton="", depot="", requete=
         return fermer(depot, workflow, jeton, requete)
 
     numero = trouver(depot, workflow, jeton, requete)
-    texte = corps(workflow, url, branche)
+    texte = corps(workflow, url, branche, verdict=verdict_fichier())
     if numero is not None:
         code, comments = requete(
             "/repos/%s/issues/%d/comments?per_page=100" % (depot, numero), jeton=jeton)

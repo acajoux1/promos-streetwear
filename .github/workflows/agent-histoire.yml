@@ -30,6 +30,9 @@ jobs:
       AI_API_KEY_BACKUP: ${{ secrets.AI_API_KEY_BACKUP }}
       AI_API_BASE_BACKUP: ${{ secrets.AI_API_BASE_BACKUP || vars.AI_API_BASE_BACKUP }}
       AI_MODEL_BACKUP: ${{ secrets.AI_MODEL_BACKUP || vars.AI_MODEL_BACKUP }}
+      # Verdict du canari de 05:00 : s'il n'a vu personne répondre, le passage
+      # s'arrête au lieu de retenter seize marques pour la même panne.
+      PROMOS_VERDICT: data/verdict_ia.json
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4

@@ -4,6 +4,11 @@ name: Canari des fournisseurs IA
 # plus personne ne répond, le run est rouge et l'issue d'incident s'ouvre
 # (incident.yml), au lieu de le découvrir à 05:20 puis 06:10 pour la même
 # panne. Il ne remplace pas le diagnostic de l'agent histoire : il le précède.
+#
+# Le verdict du jour (qui répond, avec quel statut, en combien de temps) est
+# ensuite commité dans `data/verdict_ia.json` : c'est ce fichier que lisent les
+# agents du matin pour s'arrêter quand le canari a vu zéro répondant, et
+# l'issue d'incident pour traduire le code HTTP en action.
 
 on:
   schedule:
@@ -11,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write  # publication du verdict du jour
 
 concurrency:
   group: canari-ia
@@ -38,3 +43,19 @@ jobs:
         run: python3 -m py_compile canari_ia.py agents/commun.py
       - name: Qui répond
         run: python3 canari_ia.py
+      # Même quand le run est rouge, le verdict est publié : c'est lui qui
+      # empêche les agents de 05:20 et 06:10 de refaire le même diagnostic.
+      - name: Publication du verdict
+        if: always()
+        run: |
+          [ -f data/verdict_ia.json ] || exit 0
+          git config user.name "promos-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/verdict_ia.json
+          git diff --cached --quiet && echo 'Verdict inchangé' && exit 0
+          git commit -m "Verdict du canari des fournisseurs IA"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

@@ -11,6 +11,7 @@ import re
 import subprocess
 import time
 import urllib.error
+from datetime import datetime, timezone
 import urllib.request
 from pathlib import Path
 
@@ -167,6 +168,65 @@ def resumer(markdown):
         log(markdown.rstrip())
 
 
+# Verdict du canari, écrit par `canari_ia.py` et commité par `canari-ia.yml`.
+# Les agents du matin le lisent quand `PROMOS_VERDICT` le leur indique : hors
+# workflow, personne ne le consulte, et un dépôt sans canari reste inchangé.
+VERDICT = "data/verdict_ia.json"
+
+
+def annotation(niveau, texte):
+    """Une annotation GitHub (`::warning::…`), seulement dans Actions.
+
+    Une ligne brute `::warning::` dans un journal local ne veut rien dire :
+    hors Actions, on écrit une ligne lisible à la place.
+    """
+    plat = " ".join(str(texte).split())
+    if os.environ.get("GITHUB_ACTIONS"):
+        log("::%s::%s" % (niveau, plat))
+    else:
+        log("%s : %s" % (niveau, plat))
+
+
+def verdict_canari(max_age_heures=6):
+    """Le dernier verdict du canari, s'il est assez récent pour être cru.
+
+    Un verdict de la veille ne dit rien du passage du jour, et un canari qui
+    n'a pas tourné ne doit pas court-circuiter les agents : au-delà de six
+    heures, on ne conclut rien et les agents font leur propre diagnostic.
+    """
+    chemin = env("PROMOS_VERDICT")
+    if not chemin:
+        return None
+    v = lire_json(chemin, None)
+    if not isinstance(v, dict) or not v.get("quand"):
+        return None
+    try:
+        t = datetime.fromisoformat(str(v["quand"]).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    if (datetime.now(timezone.utc) - t).total_seconds() > max_age_heures * 3600:
+        return None
+    return v
+
+
+def canari_muet():
+    """Pourquoi le passage peut s'arrêter tout de suite, ou "" s'il peut travailler.
+
+    Le canari pose la question une fois à 05:00 ; quand personne ne répond,
+    relancer l'histoire à 05:20 puis les notes à 06:10 ne fait que répéter la
+    même panne, plus lentement, et chaque passage rouvre le même diagnostic.
+    On s'arrête donc avant le premier appel, en nommant ce que le canari a vu.
+    """
+    v = verdict_canari()
+    if not v or not v.get("panne"):
+        return ""
+    quand = str(v.get("quand") or "")[:16].replace("T", " ")
+    return ("le canari de %s n'a vu aucun fournisseur répondre (%s) : passage sauté"
+            % (quand or "?", v.get("detail") or "sans détail"))
+
+
 def lire_json(chemin, defaut=None):
     try:
         with open(RACINE / chemin, encoding="utf-8") as f:
@@ -218,10 +278,15 @@ class Echec(RuntimeError):
     doit basculer vers le repli comme une erreur serveur.
     """
 
-    def __init__(self, message, code=None, reseau=False, panne=False, tronque=False):
+    def __init__(self, message, code=None, reseau=False, panne=False, tronque=False,
+                 echecs=None):
         super().__init__(message)
         self.code = code
         self.reseau = reseau
+        # `echecs` : les couples (fournisseur, détail) essayés dans l'ordre.
+        # L'issue d'incident y lit quel fournisseur a lâché, et avec quel
+        # statut, sans découper le message.
+        self.echecs = list(echecs or [])
         # `panne` : tous les fournisseurs ont échoué sur un statut passager, la
         # marque n'a rien à se reprocher. À distinguer d'un refus de contenu.
         self.panne = panne
@@ -273,7 +338,8 @@ def appeler(system, utilisateur, temperature=0.3, max_tokens=1600, essais=2, jso
         # `Echec` est un `RuntimeError` : les appelants qui attrapent
         # RuntimeError continuent de fonctionner, et `code` reste lisible.
         raise Echec("appel au modèle impossible (%s)" % " ; ".join(problemes),
-                    dernier.code, reseau=dernier.reseau, panne=panne)
+                    dernier.code, reseau=dernier.reseau, panne=panne,
+                    echecs=[(f["nom"], str(e)) for f, e in echecs])
     # Inatteignable : la seconde passe lève toujours.
     raise Echec("appel au modèle impossible", panne=True)
 
@@ -394,7 +460,7 @@ def _appeler(f, messages, temperature, max_tokens, essais, json_mode, abandonner
     raise Echec(derniere, code, reseau=reseau, tronque=tronque)
 
 
-def diagnostic_fournisseurs():
+def diagnostic_fournisseurs(contrat=False):
     """Un appel minimal par fournisseur : qui répond, et en combien de temps.
 
     Une photo, pas une bataille : un seul essai par fournisseur, pour que le
@@ -406,31 +472,61 @@ def diagnostic_fournisseurs():
     répondre renvoie un `content` vide avec `finish_reason=length`, et un
     fournisseur parfaitement vivant passerait pour muet. Une réponse tronquée
     n'est pas un échec : la sonde a bien eu une réponse.
+
+    `contrat=True` demande en plus la sortie JSON dont `agents/structure.py` a
+    besoin. Un fournisseur qui l'ignore reste vivant, mais la clé `contrat`
+    vaut False : le canari le dit le matin plutôt qu'un lundi d'échec. Chaque
+    résultat porte aussi le statut HTTP (`code`), pour que l'issue d'incident
+    puisse traduire la panne en action.
     """
     budget = 64
-    messages = [
-        {"role": "system", "content": "Réponds par un seul mot, sans phrase."},
-        {"role": "user", "content": "Écris : ok"},
-    ]
+    if contrat:
+        messages = [
+            {"role": "system",
+             "content": "Réponds uniquement par un objet JSON, sans texte autour."},
+            {"role": "user", "content": 'Renvoie exactement {"ok": true}.'},
+        ]
+    else:
+        messages = [
+            {"role": "system", "content": "Réponds par un seul mot, sans phrase."},
+            {"role": "user", "content": "Écris : ok"},
+        ]
     resultats = []
     for f in fournisseurs():
         depart = time.monotonic()
         if not f["cle"]:
             resultats.append({"nom": f["nom"], "modele": f["modele"], "ok": False,
-                              "detail": "aucune clé configurée", "duree": 0.0})
+                              "detail": "aucune clé configurée", "duree": 0.0,
+                              "code": None, "contrat": None})
             continue
+        contrat_ok, code = None, None
         try:
-            _appeler(f, messages, temperature=0, max_tokens=budget, essais=1,
-                     json_mode=False, abandonner_sur=BASCULE)
+            texte = _appeler(f, messages, temperature=0, max_tokens=budget, essais=1,
+                             json_mode=contrat, abandonner_sur=BASCULE)
             ok, detail = True, "—"
+            if contrat:
+                contrat_ok = tenir_contrat(texte)
+                if not contrat_ok:
+                    detail = "JSON non conforme : %s" % texte[:80]
         except Echec as e:
+            code = e.code
             if e.tronque:
                 ok, detail = True, "réponse tronquée à %d jetons" % budget
             else:
                 ok, detail = False, str(e)
         resultats.append({"nom": f["nom"], "modele": f["modele"], "ok": ok,
-                          "detail": detail, "duree": time.monotonic() - depart})
+                          "detail": detail, "duree": time.monotonic() - depart,
+                          "code": code, "contrat": contrat_ok})
     return resultats
+
+
+def tenir_contrat(texte):
+    """Vrai si la réponse est bien l'objet JSON demandé, seul et lisible."""
+    try:
+        obj = extraire_json(texte)
+    except ValueError:
+        return False
+    return isinstance(obj, dict) and obj.get("ok") is True
 
 
 def extraire_json(texte):

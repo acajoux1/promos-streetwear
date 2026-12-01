@@ -188,6 +188,8 @@ def main():
     ap = argparse.ArgumentParser(description="Écrit les descriptions produit.")
     ap.add_argument("--limit", type=int, default=12, help="articles traités par passage")
     ap.add_argument("--refresh-days", type=int, default=45, help="âge avant réécriture")
+    ap.add_argument("--budget", type=int, default=480,
+                    help="secondes de travail par passage (0 : sans limite)")
     ap.add_argument("--dry-run", action="store_true", help="n'appelle pas l'API")
     args = ap.parse_args()
 
@@ -199,13 +201,33 @@ def main():
     etat = dict(cache_brut.get("_etat") or {}) if isinstance(cache_brut, dict) else {}
     ancien_maj = cache_brut.get("_maj") if isinstance(cache_brut, dict) else None
     ecrits, echecs, pannes = 0, 0, 0
+    derniere_erreur = None
+    avec_cle = [f for f in commun.fournisseurs() if f.get("cle")]
 
-    def enregistrer(code):
+    def enregistrer(code, erreur=None):
         etat.update({
             "dernier_code": code,
             "notes": len(cache),
             "couverture_top": round(couverture(promos, cache), 3),
+            # Avec un repli, une clé refusée ne coûte qu'un essai ; sans repli,
+            # elle arrête tout jusqu'au lendemain. `etat.html` le dit.
+            "repli": len(avec_cle) > 1,
         })
+        if code == "panne":
+            # Depuis quand : gardé d'un passage à l'autre, sinon une panne de
+            # trois jours se lit comme trois pannes d'une heure.
+            etat["panne_depuis"] = etat.get("panne_depuis") or maintenant
+            if erreur is not None:
+                etat["panne_code"] = erreur.code
+                etat["panne_fournisseur"] = (erreur.echecs[-1][0]
+                                             if erreur.echecs else "")
+        else:
+            etat.pop("panne_depuis", None)
+            etat.pop("panne_code", None)
+            etat.pop("panne_fournisseur", None)
+        reussi = commun.dernier_appel().get("nom")
+        if reussi:
+            etat["fournisseur"] = reussi
         contenu = {"_etat": etat, "items": cache}
         maj = maintenant if ecrits else ancien_maj
         if maj:
@@ -217,6 +239,15 @@ def main():
         enregistrer("sans_cle")
         return 0
 
+    # Le canari de 05:00 a déjà posé la question : quand personne ne répond,
+    # refaire douze appels à 06:10 ne produit rien de plus et retarde l'issue.
+    raison = commun.canari_muet()
+    if raison:
+        print("Passage sauté : %s." % raison)
+        commun.resumer("## Notes de style\n\nPassage sauté : %s." % raison)
+        enregistrer("panne")
+        return 1
+
     cible = choisir(promos, cache, args.limit, args.refresh_days)
     print("%d article(s) à décrire (cache : %d, couverture de la cible : %.1f %%)."
           % (len(cible), len(cache), 100 * couverture(promos, cache)))
@@ -225,11 +256,19 @@ def main():
             print(" -", x.get("marque"), "·", x.get("nom"))
         return 0
 
-    for x in cible:
+    # Un passage doit rester borné : douze articles à soixante secondes
+    # dépassaient le quart d'heure du workflow, qui était tué sans rien dire.
+    echeance = time.monotonic() + args.budget if args.budget > 0 else None
+    for rang, x in enumerate(cible):
+        if echeance is not None and time.monotonic() >= echeance:
+            print("Budget de %d s épuisé : %d article(s) laissé(s) au passage suivant."
+                  % (args.budget, len(cible) - rang))
+            break
         lien = x["lien"]
         try:
             brut = appeler(prompt(x))
         except commun.Echec as e:
+            derniere_erreur = e
             # Le repli a déjà fait son travail ; `code` dit ce qui a bloqué à la fin.
             print("%s sur %s" % (e, lien[:60]))
             echecs += 1
@@ -264,7 +303,7 @@ def main():
         code = "ok"
     if ecrits:
         etat["derniere_reussite"] = maintenant
-    enregistrer(code)
+    enregistrer(code, derniere_erreur)
     print("%d description(s) écrite(s), %d écartée(s) ; couverture de la cible : %.1f %%."
           % (ecrits, echecs, 100 * couverture(promos, cache)))
     if pannes:

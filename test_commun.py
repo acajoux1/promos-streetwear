@@ -1,9 +1,11 @@
+import json
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
 import urllib.error
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -520,3 +522,87 @@ class TestFournisseurs(unittest.TestCase):
         self.assertFalse(une_cle)
         self.assertEqual(len(liste), 1, "aucune clé de secours vide ne crée un fournisseur")
         self.assertEqual(liste[0]["nom"], "Z.ai")
+
+
+class TestAnnotation(unittest.TestCase):
+    """Une annotation GitHub dans Actions, une ligne lisible ailleurs."""
+
+    def test_annotation_github(self):
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+                mock.patch.object(commun, "log") as journal:
+            commun.annotation("warning", "un\nmuet")
+        self.assertEqual(journal.call_args[0][0], "::warning::un muet")
+
+    def test_hors_actions_ligne_lisible(self):
+        env = {k: v for k, v in os.environ.items() if k != "GITHUB_ACTIONS"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(commun, "log") as journal:
+            commun.annotation("notice", "rien")
+        self.assertEqual(journal.call_args[0][0], "notice : rien")
+
+
+class TestVerdictDuCanari(unittest.TestCase):
+    """Le verdict n'est cru que s'il est récent et que la variable le désigne."""
+
+    def ecrire(self, contenu):
+        d = tempfile.mkdtemp()
+        chemin = Path(d) / "verdict.json"
+        chemin.write_text(json.dumps(contenu), encoding="utf-8")
+        return chemin
+
+    def quand(self, heures):
+        return (datetime.now(timezone.utc) - timedelta(hours=heures)).isoformat()
+
+    def test_une_panne_recente_arrete_le_passage(self):
+        chemin = self.ecrire({"quand": self.quand(1), "panne": True,
+                              "detail": "Gemini (HTTP 503)"})
+        with mock.patch.dict(os.environ, {"PROMOS_VERDICT": str(chemin)}):
+            raison = commun.canari_muet()
+        self.assertIn("passage sauté", raison)
+        self.assertIn("HTTP 503", raison)
+
+    def test_un_verdict_ancien_ne_dit_rien(self):
+        chemin = self.ecrire({"quand": self.quand(30), "panne": True})
+        with mock.patch.dict(os.environ, {"PROMOS_VERDICT": str(chemin)}):
+            self.assertIsNone(commun.verdict_canari())
+            self.assertEqual(commun.canari_muet(), "")
+
+    def test_un_verdict_vert_laisse_travailler(self):
+        chemin = self.ecrire({"quand": self.quand(1), "panne": False, "degrade": True})
+        with mock.patch.dict(os.environ, {"PROMOS_VERDICT": str(chemin)}):
+            self.assertEqual(commun.canari_muet(), "")
+
+    def test_sans_variable_personne_ne_lit(self):
+        env = {k: v for k, v in os.environ.items() if k != "PROMOS_VERDICT"}
+        with mock.patch.dict(os.environ, env, clear=True):
+            self.assertIsNone(commun.verdict_canari())
+            self.assertEqual(commun.canari_muet(), "")
+
+
+class TestContratJson(unittest.TestCase):
+    """La sonde peut demander la sortie JSON dont l'agent structure a besoin."""
+
+    LISTE = [{"nom": "Z.ai", "modele": "glm", "cle": "z"}]
+
+    def diagnostiquer(self, reponse):
+        vu = {}
+
+        def faux(f, messages, **kwargs):
+            vu.update(kwargs)
+            return reponse
+
+        with mock.patch.object(commun, "fournisseurs", return_value=self.LISTE), \
+                mock.patch.object(commun, "_appeler", side_effect=faux):
+            return commun.diagnostic_fournisseurs(contrat=True), vu
+
+    def test_un_objet_conforme_est_tenu(self):
+        res, vu = self.diagnostiquer('{"ok": true}')
+        self.assertTrue(vu["json_mode"])
+        self.assertTrue(res[0]["ok"])
+        self.assertTrue(res[0]["contrat"])
+
+    def test_un_fournisseur_qui_ignore_le_contrat_reste_vivant(self):
+        res, _ = self.diagnostiquer("ok")
+        self.assertTrue(res[0]["ok"], "il répond : il n'est pas muet")
+        self.assertFalse(res[0]["contrat"])
+        self.assertIn("JSON non conforme", res[0]["detail"])

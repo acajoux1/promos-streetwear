@@ -79,6 +79,10 @@ else if(e.dernier_code==="partiel")txt+=" · dernier passage partiel";
 else if(e.dernier_code==="panne")txt+=" · fournisseur injoignable";
 if(e.derniere_reussite)txt+=" · dernière réussite "+esc(fdate(e.derniere_reussite));
 if(typeof e.couverture_top==="number")txt+=" · cible couverte à "+Math.round(100*e.couverture_top)+" %";
+if(e.fournisseur)txt+=" · fournisseur : "+esc(e.fournisseur);
+if(e.panne_depuis)txt+=" · en panne depuis "+esc(age(e.panne_depuis));
+if(e.panne_code)txt+=" · dernière erreur HTTP "+esc(e.panne_code)+(e.panne_fournisseur?" ("+esc(e.panne_fournisseur)+")":"");
+if(e.repli===false)txt+=" · aucun repli configuré";
 h+='<p class="s" style="margin:0 0 4px">'+txt+'</p>';
 }
 h+='<table><thead><tr><th>Boutique</th><th class="n">Articles</th><th class="n">Écart</th><th>État</th></tr></thead><tbody>';

@@ -61,8 +61,11 @@
   secrets du dépôt, jamais dans le code. Les réponses hors bornes (60–320 caractères, pas d’URL,
   pas de prix, ponctuation finale) sont écartées. **Sans `AI_API_KEY`, le script n'écrit aucune
   note et sort en 0** : la collecte n’en dépend pas. Un bloc `_etat` (dernier code, dernière
-  réussite, couverture de la cible) est écrit même dans ce cas, pour que l'absence de clé se voie
-  sur `etat.html` ; rien n'y change sans nouvelle note, donc aucun commit vide. Politique de
+  réussite, couverture de la cible, depuis quand et chez quel fournisseur la panne dure, avec son
+  statut HTTP, et si un repli est configuré) est écrit même dans ce cas, pour que l'absence de clé
+  se voie sur `etat.html` ; rien n'y change sans nouvelle note, donc aucun commit vide. Le passage
+  est borné par `--budget` (480 s) : douze articles à soixante secondes dépassaient le quart
+  d'heure du workflow, qui était tué sans rien dire. Politique de
   couverture : les 300 articles à la plus forte remise sont la cible (`CIBLE_TOP`), leur part
   couverte est affichée à chaque passage. `--dry-run` liste les articles visés sans appeler.
 - Deux agents autonomes : chacun travaille sur une branche et ouvre une pull request, jamais un
@@ -323,9 +326,23 @@ articles), ce qui rend l'extension possible sans devenir aveugle.
   ressemble encore à ce que le scraper sait lire (`products.json` avec variantes et images,
   balisage Footshop). Une rupture d'adaptateur est signalée par son nom le matin, avant la
   collecte ratée. Il lit les mêmes entrées que le scraper, `boutiques.json`.
+- `canari_ia.py` (05:00, `canari-ia.yml`) : un appel minimal par fournisseur
+  (`commun.diagnostic_fournisseurs()`, contrat JSON compris), puis un verdict commité dans
+  `data/verdict_ia.json` — qui répond, avec quel statut, en combien de temps, et la médiane des
+  trente derniers passages. Trois états : **vert** ; **dégradé** (au moins un muet : bandeau dans
+  le résumé, annotation `::warning`, issue seulement au deuxième passage d'affilée) ; **panne**
+  (personne ne répond, run rouge tout de suite). Il signale aussi l'absence de repli
+  (`AI_API_KEY_BACKUP` vide) et un fournisseur qui n'honore pas la sortie JSON. Les agents de
+  05:20 et 06:10 lisent ce verdict (`PROMOS_VERDICT`) et s'arrêtent **avant** le premier appel
+  quand il annonce une panne : quatre passages ne racontent plus la même histoire quatre fois.
+  Hors de ces deux workflows la variable n'est pas posée, donc le verdict n'est jamais lu.
 - `incident.yml` + `incident.py` : chaque workflow en échec ouvre **une** issue à son nom
-  (`Incident · <workflow>`), commentée une fois par run (déduplication par URL) et refermée au
-  premier passage vert d'un workflow de la même cause. Les quatre workflows qui vivent des
+  (`Incident · <workflow>`), commentée une fois par run (déduplication par URL) et refermée quand
+  **tous** les workflows de la cause sont repassés au vert (le canari peut repasser avant que les
+  notes n'aient échoué : fermer là-dessus enterrait l'incident trop tôt). Le corps traduit le
+  statut HTTP lu dans le verdict du canari en action — clé à régénérer (401/403), quota épuisé
+  (429), service surchargé (5xx), modèle inconnu (400/404) — et dit quand aucun repli n'est
+  configuré. Les quatre workflows qui vivent des
   fournisseurs IA (canari 05:00, histoire 05:20, notes 06:10, structure le lundi) partagent la
   cause `Fournisseurs IA` et donc une seule issue `Incident · Fournisseurs IA`, avec le workflow
   et le run en lignes : une panne de fournisseur ne produit plus quatre issues. Permission

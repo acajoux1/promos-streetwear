@@ -102,6 +102,72 @@ class TestIncident(unittest.TestCase):
         self.assertIn("rien à signaler",
                       incident.signaler("Tests", "", "failure"))
 
+    def test_le_corps_traduit_le_statut_en_action(self):
+        """Un code seul ne dit pas s'il faut changer une clé ou attendre."""
+        texte = incident.corps(
+            "Canari des fournisseurs IA", "https://run/1", "main",
+            verdict={"quand": "2026-12-01T05:00:00+00:00", "panne": True,
+                     "muets": ["Gemini", "Z.ai"], "repondants": [],
+                     "detail": "Z.ai (HTTP 429 : quota) ; Gemini (HTTP 503)",
+                     "code": 429, "repli": False})
+        self.assertIn("quota épuisé", texte)
+        self.assertIn("aucun repli configuré", texte)
+        self.assertIn("Gemini, Z.ai", texte)
+
+    def test_un_verdict_sans_panne_n_ajoute_rien(self):
+        texte = incident.corps("Notes de style", "https://run/1", "main",
+                               verdict={"panne": False, "degrade": False})
+        self.assertNotIn("action :", texte)
+        self.assertIn("Notes de style", texte)
+
+    def test_l_action_par_defaut_ne_devine_pas(self):
+        self.assertIn("statut 418 inattendu", incident.action(418))
+        self.assertIn("aucun statut HTTP", incident.action(None))
+        self.assertIn("clé refusée", incident.action(401))
+
+
+WORKFLOWS = ("/repos/x/y/actions/workflows", "GET", 200, {"workflows": [
+    {"id": 1, "name": "Canari des fournisseurs IA"},
+    {"id": 2, "name": "Agent histoire"},
+    {"id": 3, "name": "Notes de style"},
+    {"id": 4, "name": "Agent structure"},
+]})
+
+
+def run(numero, conclusion):
+    return ("/actions/workflows/%d/runs" % numero, "GET", 200,
+            {"workflow_runs": [{"conclusion": conclusion}]})
+
+
+class TestFermetureDeLaCause(unittest.TestCase):
+    """Une cause n'est réparée que quand tous ses workflows sont verts."""
+
+    def lancer(self, reponses):
+        api = faux(list(reponses) + [WORKFLOWS,
+                    ("/repos/x/y/issues/12/comments", "POST", 201, {}),
+                    ("/repos/x/y/issues/12", "PATCH", 200, {})])
+        resultat = incident.signaler("Canari des fournisseurs IA", "https://run/1",
+                                     "success", "main", "jeton", "x/y", api)
+        return resultat, [a for a in api.appels if a[0] == "PATCH"]
+
+    def test_un_membre_encore_rouge_garde_l_issue_ouverte(self):
+        resultat, patchs = self.lancer([EXISTE_IA, run(2, "success"),
+                                        run(3, "failure"), run(4, "success")])
+        self.assertIn("gardée ouverte", resultat)
+        self.assertIn("Notes de style", resultat)
+        self.assertEqual(patchs, [], "pas de fermeture tant que la cause est rouge")
+
+    def test_toute_la_cause_verte_ferme_l_issue(self):
+        resultat, patchs = self.lancer([EXISTE_IA, run(2, "success"),
+                                        run(3, "success"), run(4, "success")])
+        self.assertEqual(resultat, "fermé")
+        self.assertEqual(len(patchs), 1)
+
+    def test_un_api_illisible_ne_ferme_pas_a_l_aveugle(self):
+        resultat, patchs = self.lancer([EXISTE_IA])
+        self.assertIn("gardée ouverte", resultat)
+        self.assertEqual(patchs, [])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
