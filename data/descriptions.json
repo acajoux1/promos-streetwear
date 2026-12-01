@@ -1,12 +1,16 @@
 {
  "_etat": {
-  "couverture_top": 0.027,
+  "couverture_top": 0.03,
   "dernier_code": "panne",
-  "derniere_reussite": "2026-11-30T07:38:36+00:00",
-  "notes": 8
+  "derniere_reussite": "2026-12-01T08:29:18+00:00",
+  "notes": 9
  },
- "_maj": "2026-11-30T07:38:36+00:00",
+ "_maj": "2026-12-01T08:29:18+00:00",
  "items": {
+  "https://dimension-stores.com/products/1ac520": {
+   "d": "Silhouette de skate à lâche, cuir vert profond avec l'insigne LV en relief. Accessoire iconique des collections récentes de Louis Vuitton, jouant sur le contraste entre le luxe et l'urbain.",
+   "t": "2026-12-01T08:29:20+00:00"
+  },
   "https://dimension-stores.com/products/3sn272zij-h068": {
    "d": "Silhouette basse et volume galbé, la B27 Low Oblique Galaxy White dévoile un cuir verni blanc éclatant. Une signature Dior revisitée, fluide et audacieuse.",
    "t": "2026-11-25T13:59:53+00:00"
