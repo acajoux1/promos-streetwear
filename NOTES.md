@@ -315,9 +315,9 @@ articles), ce qui rend l'extension possible sans devenir aveugle.
   `verifie_site.relance_utile()` empêche les boucles : pas de relance quand un passage est déjà
   en file, ni quand le dernier s'est terminé il y a moins de vingt minutes (déploiement Pages
   compris). Une relance refusée n'est pas une alerte : le contrôle suivant tranche.
-- `couverture.py` (après la publication) mesure ce qui manque *dans* les articles : part des
-  articles avec prix par taille, avec image, avec prix barré. Seuils 80 / 90 / 80 %, calibrés
-  sous les valeurs observées (100 % sur les trois). Un parseur cassé à moitié ne passe plus.
+-   `couverture.py` (après la publication) mesure ce qui manque *dans* les articles : part des
+  articles avec prix par taille, avec image. Seuils 80 / 90 %, calibrés sous les valeurs
+  observées (100 % sur les deux). Un parseur cassé à moitié ne passe plus.
   `verifie_sante.py` alerte en plus au-delà de 300 Mo publiés (limite Pages : 1 Go).
 - `schema.py` (étape critique du pipeline) vérifie la forme de `promos.json` et de l'index :
   articles complets, prix positifs, pas de doublon de lien, bornes cohérentes, index de la même

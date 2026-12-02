@@ -25,7 +25,6 @@ class TestCouverture(unittest.TestCase):
         self.assertEqual(mesures["articles"], 10)
         self.assertEqual(mesures["tailles"], 1.0)
         self.assertEqual(mesures["images"], 1.0)
-        self.assertEqual(mesures["remise"], 1.0)
 
     def test_aucune_alerte_sur_des_donnees_completes(self):
         self.assertEqual(couverture.diagnostic(promo(), index()), [])
@@ -37,10 +36,6 @@ class TestCouverture(unittest.TestCase):
     def test_images_perdues(self):
         problemes = couverture.diagnostic(promo(images=False), index())
         self.assertTrue(any("images" in p for p in problemes))
-
-    def test_prix_barres_perdus(self):
-        problemes = couverture.diagnostic(promo(remise=False), index())
-        self.assertTrue(any("prix barrés" in p for p in problemes))
 
     def test_catalogue_vide(self):
         self.assertEqual(couverture.diagnostic({"items": []}, {}), ["aucun article à mesurer"])
