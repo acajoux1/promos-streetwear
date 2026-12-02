@@ -217,31 +217,29 @@ def dernier_commentaire(depot, numero, jeton, requete=requete, taille=100):
     panne (un commentaire par run en échec), la première page ne porte pas le
     vrai dernier. L'issue, elle, donne son nombre de commentaires : on en déduit
     la dernière page et on la lit directement, au lieu d'en parcourir cinquante.
-    Si ce compte est illisible (ou si la page annoncée ne rend rien), on
-    retombe sur la lecture page après page, bornée par `PAGES_MAX`.
+    Si ce compte est illisible, ou si la page annoncée ne rend rien (compte
+    périmé), on retombe sur la lecture page après page, bornée par `PAGES_MAX`.
     """
     code, issue = requete("/repos/%s/issues/%d" % (depot, numero), jeton=jeton)
     nombre = issue.get("comments") if code == 200 and isinstance(issue, dict) else None
     if isinstance(nombre, bool) or not isinstance(nombre, int) or nombre < 0:
         nombre = None
-    if nombre == 0:
-        return None
     if nombre:
-        derniere = (nombre - 1) // taille + 1
-        lues = page_de_commentaires(depot, numero, jeton, requete, taille, derniere)
+        lues = page_de_commentaires(
+            depot, numero, jeton, requete, taille, (nombre - 1) // taille + 1)
         if lues is not None and lues[0]:
             return max(lues[0])
-    derniere = None
+    dernier = None
     for page in range(1, PAGES_MAX + 1):
         lues = page_de_commentaires(depot, numero, jeton, requete, taille, page)
         if lues is None:
             return None
         dates, combien = lues
         if dates:
-            derniere = max(dates)
+            dernier = max(dates)
         if combien < taille:
-            return derniere
-    return derniere
+            return dernier
+    return dernier
 
 
 def membres_en_echec(depot, workflow, jeton, requete=requete, depuis=None):
