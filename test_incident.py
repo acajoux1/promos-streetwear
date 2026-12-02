@@ -1,4 +1,9 @@
+import json
+import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
 
 import incident
 
@@ -134,9 +139,21 @@ WORKFLOWS = ("/repos/x/y/actions/workflows", "GET", 200, {"workflows": [
 ]})
 
 
-def run(numero, conclusion):
+def run(numero, conclusion, quand=None):
+    r = {"conclusion": conclusion}
+    if quand:
+        r["created_at"] = quand
     return ("/actions/workflows/%d/runs" % numero, "GET", 200,
-            {"workflow_runs": [{"conclusion": conclusion}]})
+            {"workflow_runs": [r]})
+
+
+def quand(jours):
+    return (datetime.now(timezone.utc) - timedelta(days=jours)).isoformat()
+
+
+def commentaires(date):
+    return ("/repos/x/y/issues/12/comments?per_page=100", "GET", 200,
+            [{"body": "autre", "created_at": date}])
 
 
 class TestFermetureDeLaCause(unittest.TestCase):
@@ -167,6 +184,53 @@ class TestFermetureDeLaCause(unittest.TestCase):
         resultat, patchs = self.lancer([EXISTE_IA])
         self.assertIn("gardée ouverte", resultat)
         self.assertEqual(patchs, [])
+
+    def test_un_membre_qui_n_a_pas_retente_depuis_ne_retient_pas_l_issue(self):
+        """Un hebdomadaire tombé lundi ne doit pas fermer l'issue jusqu'au lundi."""
+        resultat, patchs = self.lancer([
+            EXISTE_IA, commentaires(quand(1)),
+            run(2, "success", quand(0)), run(3, "success", quand(0)),
+            run(4, "failure", quand(8))])
+        self.assertEqual(resultat, "fermé")
+        self.assertEqual(len(patchs), 1)
+
+    def test_un_membre_retente_depuis_le_commentaire_retient_l_issue(self):
+        resultat, patchs = self.lancer([
+            EXISTE_IA, commentaires(quand(2)),
+            run(2, "success", quand(0)), run(3, "success", quand(0)),
+            run(4, "failure", quand(1))])
+        self.assertIn("gardée ouverte", resultat)
+        self.assertIn("Agent structure", resultat)
+        self.assertEqual(patchs, [])
+
+
+class TestVerdictLuParLIssue(unittest.TestCase):
+    """Un verdict trop vieux ne doit pas se recopier dans l'issue."""
+
+    def ecrire(self, contenu):
+        d = tempfile.mkdtemp()
+        chemin = Path(d) / "verdict.json"
+        chemin.write_text(json.dumps(contenu), encoding="utf-8")
+        return chemin
+
+    def test_un_verdict_recent_est_lu(self):
+        chemin = self.ecrire({"quand": quand(0), "panne": True, "code": 429})
+        with mock.patch.object(incident, "VERDICT", chemin):
+            self.assertEqual(incident.verdict_fichier().get("code"), 429)
+
+    def test_un_verdict_ancien_est_ignore(self):
+        chemin = self.ecrire({"quand": quand(1), "panne": True, "code": 429})
+        with mock.patch.object(incident, "VERDICT", chemin):
+            self.assertEqual(incident.verdict_fichier(), {})
+
+    def test_un_verdict_sans_date_est_ignore(self):
+        chemin = self.ecrire({"panne": True, "code": 429})
+        with mock.patch.object(incident, "VERDICT", chemin):
+            self.assertEqual(incident.verdict_fichier(), {})
+
+    def test_un_fichier_absent_ne_dit_rien(self):
+        with mock.patch.object(incident, "VERDICT", Path(tempfile.mkdtemp()) / "absent.json"):
+            self.assertEqual(incident.verdict_fichier(), {})
 
 
 if __name__ == "__main__":

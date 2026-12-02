@@ -25,7 +25,7 @@ dépendance), données collectées chaque heure par GitHub Actions et publiées 
   du jour dans `data/verdict_ia.json`, et arrêt des deux passages du matin quand plus personne ne
   répond.
 - `incident.py`, `menage.py` : une issue par cause de panne (les workflows qui dépendent des
-  fournisseurs IA partagent la leur), refermée au premier passage vert ;
+  fournisseurs IA partagent la leur), refermée quand toute la cause est repassée au vert ;
   fermeture des pull requests d’agents sans activité depuis trente jours.
 - `version_sw.py` : version du cache du service worker, dérivée du contenu de la coquille.
 - `requirements-ci.txt` : dépendances de test épinglées (Playwright et son Chromium).

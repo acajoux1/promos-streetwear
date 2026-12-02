@@ -67,14 +67,36 @@ def action(code):
     return ACTIONS.get(int(code), "statut %s inattendu : lire le journal du run" % code)
 
 
-def verdict_fichier():
-    """Le dernier verdict du canari, ou {} s'il n'est pas lisible."""
+def date_iso(texte):
+    """Date d'une chaîne ISO de l'API, ou None si elle est inexploitable."""
+    try:
+        t = datetime.fromisoformat(str(texte).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t.replace(tzinfo=timezone.utc) if t.tzinfo is None else t
+
+
+def verdict_fichier(max_age_heures=6):
+    """Le dernier verdict du canari, s'il est assez récent pour être cru.
+
+    Un verdict de la veille ne dit rien du passage du jour : au-delà de six
+    heures, l'issue se rabat sur les seules lignes du run plutôt que de
+    recopier une panne peut-être déjà réparée. Même règle que
+    `commun.verdict_canari()`.
+    """
     try:
         with open(VERDICT, encoding="utf-8") as f:
             v = json.load(f)
     except (OSError, ValueError):
         return {}
-    return v if isinstance(v, dict) else {}
+    if not isinstance(v, dict) or not v.get("quand"):
+        return {}
+    t = date_iso(v["quand"])
+    if t is None:
+        return {}
+    if (datetime.now(timezone.utc) - t).total_seconds() > max_age_heures * 3600:
+        return {}
+    return v
 
 
 def constat_ia(verdict):
@@ -152,11 +174,12 @@ def identifiants(depot, jeton, requete=requete):
 
 
 def dernier_run(depot, ident, jeton, requete=requete):
-    """Conclusion du dernier run de ce workflow.
+    """(conclusion, date) du dernier run de ce workflow.
 
-    "" s'il n'y en a aucun, None si l'API ne répond pas — deux cas à ne pas
-    confondre : un workflow jamais lancé ne bloque rien, une API muette empêche
-    de conclure.
+    ("", None) s'il n'y en a aucun, None si l'API ne répond pas — deux cas à
+    ne pas confondre : un workflow jamais lancé ne bloque rien, une API muette
+    empêche de conclure. La date, elle, sert à distinguer un échec d'avant
+    l'incident d'un échec qui l'entretient.
     """
     code, data = requete(
         "/repos/%s/actions/workflows/%s/runs?per_page=1" % (depot, ident), jeton=jeton)
@@ -165,12 +188,31 @@ def dernier_run(depot, ident, jeton, requete=requete):
         return None
     runs = data.get("workflow_runs") or []
     if not runs:
-        return ""
-    return (runs[0].get("conclusion") or "").lower()
+        return "", None
+    run = runs[0]
+    quand = run.get("created_at") or run.get("run_started_at") or run.get("updated_at")
+    return (run.get("conclusion") or "").lower(), date_iso(quand)
 
 
-def membres_en_echec(depot, workflow, jeton, requete=requete):
-    """(workflows de la même cause encore en échec, état lisible ?)."""
+def dernier_commentaire(depot, numero, jeton, requete=requete):
+    """Date du dernier commentaire de l'issue, ou None si elle est illisible."""
+    code, data = requete(
+        "/repos/%s/issues/%d/comments?per_page=100" % (depot, numero), jeton=jeton)
+    if code != 200 or not isinstance(data, list):
+        return None
+    dates = [date_iso(c.get("created_at")) for c in data if isinstance(c, dict)]
+    dates = [d for d in dates if d is not None]
+    return max(dates) if dates else None
+
+
+def membres_en_echec(depot, workflow, jeton, requete=requete, depuis=None):
+    """(workflows de la même cause encore en échec, état lisible ?).
+
+    `depuis` est la date du dernier commentaire de l'issue : un membre dont le
+    dernier run est plus ancien n'a pas retenté depuis, et son échec d'alors ne
+    doit pas retenir l'issue. Sans quoi un workflow hebdomadaire, tombé une
+    fois, la garderait ouverte jusqu'au lundi suivant.
+    """
     autres = [n for n in membres(workflow) if n != workflow]
     vus = identifiants(depot, jeton, requete)
     if vus is None:
@@ -182,8 +224,12 @@ def membres_en_echec(depot, workflow, jeton, requete=requete):
         etat = dernier_run(depot, vus[nom], jeton, requete)
         if etat is None:
             return [], False
-        if etat and etat != "success":
-            en_echec.append(nom)
+        conclusion, quand = etat
+        if not conclusion or conclusion == "success":
+            continue
+        if depuis and quand and quand < depuis:
+            continue  # pas retenté depuis le dernier commentaire de l'issue
+        en_echec.append(nom)
     return en_echec, True
 
 
@@ -218,8 +264,10 @@ def corps(workflow, url, branche="", quand=None, verdict=None):
         "- passage : %s" % (url or "URL inconnue"),
         "- branche : %s" % (branche or "?"),
         "- constaté le : %s" % quand, "",
-        "L’issue se referme quand tous les workflows de cette cause seront "
-        "repassés au vert. Les journaux restent sur la page du run."]
+        "L’issue se referme quand tous les workflows de cette cause auront "
+        "retenté et seront repassés au vert (celui qui n’a pas retenté depuis "
+        "le dernier commentaire ne la retient pas). Les journaux restent sur "
+        "la page du run."]
     return "\n".join(lignes)
 
 
@@ -238,7 +286,9 @@ def fermer(depot, workflow, jeton, requete=requete):
         # Une cause n'est réparée que quand tous ses workflows sont verts : le
         # canari peut repasser avant l'histoire, et fermer là-dessus enterrait
         # l'incident alors que les notes échouaient encore.
-        restants, lisibles = membres_en_echec(depot, workflow, jeton, requete)
+        restants, lisibles = membres_en_echec(
+            depot, workflow, jeton, requete,
+            depuis=dernier_commentaire(depot, numero, jeton, requete))
         if not lisibles:
             return "issue gardée ouverte : état des autres workflows illisible"
         if restants:

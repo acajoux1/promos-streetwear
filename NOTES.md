@@ -339,7 +339,10 @@ articles), ce qui rend l'extension possible sans devenir aveugle.
 - `incident.yml` + `incident.py` : chaque workflow en échec ouvre **une** issue à son nom
   (`Incident · <workflow>`), commentée une fois par run (déduplication par URL) et refermée quand
   **tous** les workflows de la cause sont repassés au vert (le canari peut repasser avant que les
-  notes n'aient échoué : fermer là-dessus enterrait l'incident trop tôt). Le corps traduit le
+  notes n'aient échoué : fermer là-dessus enterrait l'incident trop tôt). Un membre dont le dernier
+  run est plus ancien que le dernier commentaire de l'issue ne compte pas : il n'a pas retenté
+  depuis, et une structure hebdomadaire tombée le lundi ne garde plus l'issue ouverte une semaine.
+  Le corps traduit le
   statut HTTP lu dans le verdict du canari en action — clé à régénérer (401/403), quota épuisé
   (429), service surchargé (5xx), modèle inconnu (400/404) — et dit quand aucun repli n'est
   configuré. Les quatre workflows qui vivent des
