@@ -248,6 +248,24 @@ class TestDernierCommentaire(unittest.TestCase):
         api = faux([page_de_commentaires(1, 100, self.ANCIEN)])
         self.assertIsNone(incident.dernier_commentaire("x/y", 12, "jeton", api))
 
+    def test_le_compte_de_l_issue_donne_directement_la_derniere_page(self):
+        """Deux cent cinquante commentaires : une page lue, pas trois."""
+        api = faux([page_de_commentaires(3, 50, self.RECENT),
+                    ("/repos/x/y/issues/12", "GET", 200, {"comments": 250})])
+        self.assertEqual(incident.dernier_commentaire("x/y", 12, "jeton", api),
+                         incident.date_iso(self.RECENT))
+        lues = [a[1] for a in api.appels if "comments?" in a[1]]
+        self.assertEqual(len(lues), 1)
+        self.assertIn("&page=3", lues[0])
+
+    def test_un_compte_illisible_repagine(self):
+        """Sans compte lisible (404), la pagination reste le repli."""
+        api = faux([page_de_commentaires(1, 100, self.ANCIEN),
+                    page_de_commentaires(2, 2, self.RECENT)])
+        self.assertEqual(incident.dernier_commentaire("x/y", 12, "jeton", api),
+                         incident.date_iso(self.RECENT))
+        self.assertEqual(len([a for a in api.appels if "comments?" in a[1]]), 2)
+
 
 class TestVerdictLuParLIssue(unittest.TestCase):
     """Un verdict trop vieux ne doit pas se recopier dans l'issue."""
