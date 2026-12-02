@@ -20,9 +20,10 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
+import config_site
 from verifie_sante import age_heures
 
-BASE = "https://acajoux1.github.io/promos-streetwear/"
+BASE = config_site.lire()
 AGE_MAX_H = 3
 MIN_ARTICLES = 500
 WORKFLOW = "maj.yml"
@@ -196,11 +197,14 @@ def main():
         utile, raison = relance_utile(jeton, depot)
         if not utile:
             print("Pas de relance : %s. Le prochain contrôle tranchera." % raison)
-            return 0
+            return 1
         if relancer(depot, jeton):
-            print("Collecte relancée (%s) : le passage suivant devrait rafraîchir les données."
-                  % WORKFLOW)
-            return 0
+            # Une relance partie n'est pas un site réparé : rester rouge tant
+            # que les données sont figées. Sinon la surveillance affichait vert
+            # pendant 26 h alors que le site ne bougeait plus.
+            print("Collecte relancée (%s) : le passage suivant devrait rafraîchir "
+                  "les données, le site reste à vérifier." % WORKFLOW)
+            return 1
     return 1
 
 

@@ -11,6 +11,9 @@ modèle pour autre chose qu'un mot (et un objet JSON de contrat).
 Aucun client n'est réécrit ici : `commun.diagnostic_fournisseurs()` fait déjà un
 seul essai par fournisseur, sans reprise ni attente, et nomme les muets.
 
+Un canari sans clé n'est pas en panne : il le dit et sort en 0, sans ouvrir
+d'issue (les agents, eux, s'arrêtent proprement faute de clé).
+
 Trois états, et trois suites :
 
 - **vert** : tout le monde répond. Le passage est vert et rien ne s'ouvre.
@@ -85,12 +88,16 @@ def main():
     if not c.a_une_cle():
         # Sans clé, la question « qui répond ? » n'a pas de réponse : ce n'est
         # pas une panne, c'est un canari qui ne peut rien contrôler. Le dire
-        # franchement vaut mieux qu'un vert qui ne prouve rien.
+        # franchement, sans ouvrir d'issue ni faire rougir le passage : le
+        # contraire ouvrait un incident quotidien pour une clé absente, alors
+        # que les agents, eux, s'arrêtent proprement.
         c.resumer("## Canari des fournisseurs IA\n\n"
                   "**Aucune clé configurée** (`AI_API_KEY` ni `AI_API_KEY_BACKUP`) : "
-                  "les agents histoire et notes ne produiront rien. "
+                  "les agents histoire et notes ne produiront rien — ce n'est pas "
+                  "une panne, le canari n'a simplement rien à contrôler.\n"
                   "Voir Settings → Secrets and variables → Actions.")
-        return 1
+        c.log("Aucune clé configurée : canari sans objet, passage vert.")
+        return 0
 
     ancien = c.lire_json(VERDICT, {}) or {}
     if not isinstance(ancien, dict):

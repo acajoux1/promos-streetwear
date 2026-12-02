@@ -143,9 +143,9 @@ Mesuré avant d'alléger quoi que ce soit (`node`, V8, 5 passes) :
 
 | Fichier | Taille | gzip | `JSON.parse` |
 | --- | --- | --- | --- |
-| `data/promos.json` | 2,02 Mo | 0,36 Mo | 6,5 ms |
-| `data/tailles_index.json` | 0,74 Mo | 0,13 Mo | 5,4 ms |
-| `data/history.json` | 0,71 Mo | — | 3,6 ms |
+| `data/promos.json` | 2,39 Mo | 0,36 Mo | 6,5 ms |
+| `data/tailles_index.json` | 1,13 Mo | 0,13 Mo | 5,4 ms |
+| `data/history.json` | 1,37 Mo | — | 3,6 ms |
 
 Conclusion : GitHub Pages compresse déjà, le parsing pèse une dizaine de millisecondes. Un découpage
 en plusieurs payloads ne se justifiait pas. Seule optimisation retenue : l'index des tailles part
@@ -189,7 +189,7 @@ articles), ce qui rend l'extension possible sans devenir aveugle.
 
 ## Interface
 
-- Démarrage : `index.html` + `data/promos.json` + `data/tailles_index.json` (~0,8 Mo) ;
+- Démarrage : `index.html` + `data/promos.json` + `data/tailles_index.json` (~3,5 Mo) ;
   `data/prix_tailles.json` (une offre par taille et état) n'est chargé qu'à l'ouverture d'une fiche produit.
 - La fourchette affichée en haut d'une fiche est calculée à partir des mêmes prix par taille que le bloc
   de tailles : `min`/`max` de l'index = minimum et maximum du bloc.

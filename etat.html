@@ -57,7 +57,7 @@ if(h<24)return "il y a "+h+" heure"+(h>1?"s":"");
 var j=Math.round(h/24);
 return "il y a "+j+" jour"+(j>1?"s":"");
 }
-function render(sante,promos,desc){
+function render(sante,etat,desc){
 var box=$("etat");
 if(!box)return;
 var b=(sante&&sante.boutiques)||{};
@@ -69,7 +69,12 @@ return;
 noms.sort(function(a,c){return (b[c].n||0)-(b[a].n||0)});
 var total=0,ko=0;
 noms.forEach(function(n){total+=(b[n].n||0);if(b[n].alerte)ko++});
-var h='<p class="s" style="margin:16px 0 4px">Dernier relevé : <b>'+esc(fdate(sante.maj||(promos&&promos.maj)||""))+'</b> · '+esc(age(sante.maj||(promos&&promos.maj)))+' · '+total+' articles · '+(ko?ko+" boutique"+(ko>1?"s":"")+" en échec":"toutes les boutiques ont répondu")+'</p>';
+/* La page ne télécharge plus promos.json (2,4 Mo) : data/etat.json porte
+   déjà la date, le compte et la prochaine collecte. */
+etat=etat||{};
+var quand=etat.maj||sante.maj||"";
+var h='<p class="s" style="margin:16px 0 4px">Dernier relevé : <b>'+esc(fdate(quand))+'</b> · '+esc(age(quand))+' · '+(etat.articles||total)+' articles · '+(ko?ko+" boutique"+(ko>1?"s":"")+" en échec":"toutes les boutiques ont répondu")+'</p>';
+if(etat.prochaine_collecte)h+='<p class="s" style="margin:0 0 4px">Prochaine collecte attendue : '+esc(fdate(etat.prochaine_collecte))+'</p>';
 var e=(desc&&desc._etat)||{};
 if(e.dernier_code){
 var txt="Notes de style : "+(e.notes||0)+" note"+((e.notes||0)>1?"s":"");
@@ -95,7 +100,7 @@ box.innerHTML=h;
 }
 Promise.all([
 fetch("data/sante.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
-fetch("data/promos.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+fetch("data/etat.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
  fetch("data/descriptions.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
 ]).then(function(res){
 render(res[0],res[1],res[2]);

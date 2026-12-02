@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://acajoux1.github.io/promos-streetwear/sitemap.xml

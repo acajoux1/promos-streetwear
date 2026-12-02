@@ -12,15 +12,24 @@ import shutil
 import unicodedata
 from email.utils import format_datetime
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import quote
 from xml.sax.saxutils import escape
+
+import config_site
 
 PROMOS = "data/promos.json"
 INDEX = "data/tailles_index.json"
 FEED = "feed.xml"
 SITEMAP = "sitemap.xml"
 FICHES = "p"
-SITE = "https://acajoux1.github.io/promos-streetwear/"
+TOP = "data/promos-top.json"
+ROBOTS = "robots.txt"
+# Une seule source pour l'adresse : `site.json`, via config_site.py.
+SITE = config_site.lire()
+ANCIENNE_ADRESSE = config_site.DEFAUT
+PAGES = ("index.html", "methode.html", "etat.html")
+TOP_MAX = 200
 LIMITE = 60
 # Les fiches statiques servent au partage et au référencement : inutile d'en
 # générer des milliers, les meilleures remises suffisent.
@@ -111,7 +120,10 @@ def ecrire_feed(promo):
             "<item>",
             f"<title>{escape(titre(x))}</title>",
             f"<link>{escape(lien)}</link>",
-            f'<guid isPermaLink="false">{escape(lien)}</guid>',
+            # Le guid porte la date et le prix de la baisse : un article qui
+            # baisse deux fois garde le même lien, et le lecteur ne montrait
+            # jamais la seconde baisse.
+            f'<guid isPermaLink="false">{escape(lien)}#{escape(d.strftime("%Y%m%d") + "-" + str(x.get("prix")))}</guid>',
             f"<pubDate>{format_datetime(d)}</pubDate>",
             f"<description>{escape(description(x))}</description>",
             "</item>",
@@ -172,8 +184,8 @@ def fiche_html(x, entree, maj):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#EFE9DD">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
 <meta name="description" content="{html.escape(resume)}">
 <link rel="canonical" href="{canonique}">
 <meta property="og:type" content="product">
@@ -222,6 +234,45 @@ def ecrire_fiches(promo, index):
     return pages
 
 
+def ecrire_top(promo):
+    """Les 200 meilleures baisses, précachées pour une consultation hors ligne."""
+    champs = ("lien", "nom", "marque", "boutique", "prix", "ancien_prix",
+              "remise", "image", "tailles", "chg")
+    best = sorted((x for x in (promo.get("items") or []) if x.get("lien")),
+                  key=lambda x: ((x.get("remise") or 0), -(x.get("prix") or 0)),
+                  reverse=True)[:TOP_MAX]
+    with open(TOP, "w", encoding="utf-8") as f:
+        json.dump({"maj": promo.get("maj"),
+                   "items": [{k: x[k] for k in champs if k in x} for x in best]},
+                  f, ensure_ascii=False, separators=(",", ":"))
+    return len(best)
+
+
+def ecrire_robots(site=None):
+    """`robots.txt`, qui référence le plan du site (il n'existait pas)."""
+    site = site or SITE
+    with open(ROBOTS, "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % site)
+
+
+def aligner_liens(site=None):
+    """Réécrit les adresses absolues des pages HTML depuis `site.json`.
+
+    Les balises canoniques et Open Graph d'`index.html` portaient l'adresse en
+    dur : changer d'hébergeur cassait les aperçus sociaux sans autre signe.
+    """
+    site = site or SITE
+    for nom in PAGES:
+        chemin = Path(nom)
+        try:
+            texte = chemin.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        neuf = texte.replace(ANCIENNE_ADRESSE, site)
+        if neuf != texte:
+            chemin.write_text(neuf, encoding="utf-8")
+
+
 def ecrire_sitemap(promo, pages):
     maj = str(promo.get("maj") or "")[:10]
     entrees = [("", "1.0"), ("methode.html", "0.6"), ("etat.html", "0.4")]
@@ -250,8 +301,12 @@ def main():
     ecrire_feed(promo)
     pages = ecrire_fiches(promo, index)
     ecrire_sitemap(promo, pages)
+    top = ecrire_top(promo)
+    ecrire_robots()
+    aligner_liens()
     n = min(LIMITE, len(promo.get("items") or []))
-    print(f"{FEED} : {n} entrées · {len(pages)} fiches · {SITEMAP} : {3 + len(pages)} pages")
+    print(f"{FEED} : {n} entrées · {len(pages)} fiches · "
+          f"{SITEMAP} : {3 + len(pages)} pages · {TOP} : {top} articles")
     return 0
 
 

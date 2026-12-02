@@ -698,8 +698,13 @@ var st=j.statut||{};
 Object.keys(st).forEach(function(k){
 if(st[k].ok===false)msgs.push(k+" n’a pas pu être mis à jour (données du "+fdate(st[k].depuis)+")");
 });
+/* Même seuil que le chien de garde (3 h) : entre 3 h et 40 h, la page
+   affichait « Mis à jour … · Auto 1h » sans réserve alors que le site était
+   figé. Au-delà de 6 h, les prix sont explicitement datés. */
 var age=(Date.now()-new Date(j.maj).getTime())/3600000;
-if(age>40){var jr=Math.floor(age/24);msgs.push("Données anciennes ("+jr+" jour"+(jr>1?"s":"")+") : la mise à jour automatique semble en panne")}
+var heures=Math.max(1,Math.round(age));
+if(age>3)msgs.push("Données anciennes ("+heures+" h) : la mise à jour automatique semble en panne");
+if(age>6)msgs.push("Prix relevés il y a "+heures+" h : à vérifier chez la boutique avant d’acheter");
 var w=$("warn");
 if(msgs.length){w.style.display="";w.innerHTML="⚠ "+msgs.map(esc).join("<br>⚠ ")}
 else{w.style.display="none"}
@@ -1013,7 +1018,9 @@ var p={};snap.prev.forEach(function(l){p[l]=1});
 D.forEach(function(x){if(!p[x.lien])NEWS[x.lien]=1});
 }
 var d=new Date(j.maj);
-$("maj").textContent="Mis à jour le "+d.toLocaleDateString("fr-FR")+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" · Auto 1h";
+var ageMaj=Math.max(0,(Date.now()-d.getTime())/3600000);
+var relMaj=ageMaj<1?"moins d’une heure":(ageMaj<24?"il y a "+Math.round(ageMaj)+" h":"il y a "+Math.round(ageMaj/24)+" j");
+$("maj").textContent="Mis à jour le "+d.toLocaleDateString("fr-FR")+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" · "+relMaj;
 if(!isAuto){
 var bs=[];D.forEach(function(x){if(bs.indexOf(x.boutique)<0)bs.push(x.boutique)});
 bs.forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b;$("boutique").appendChild(o)});
@@ -1339,7 +1346,7 @@ else keepView(!soft);
    streetwear, rattachés à la marque quand on la connaît, sinon au type.
    ===================================================================== */
 var STORIES=[
-{img:"img/story-vente.jpg",tag:"Black Friday",t:"Jusqu’à −70 % sur le stock",p:"Les cinq boutiques vident les rayons. Sneakers, doudounes, hoodies : on a trié les remises qui tiennent vraiment debout, pas les prix barrés de façade.",cta:"Foncer sur les remises",f:{r:50}},
+{img:"img/story-vente.jpg",tag:"Remises",t:"Les plus fortes baisses du jour",p:"Les cinq boutiques soldent une partie du stock. Sneakers, doudounes, hoodies : on a trié les remises qui tiennent vraiment debout, pas les prix barrés de façade.",cta:"Voir les plus grosses remises",f:{r:50}},
 {img:"img/story-rue.jpg",tag:"Sneakers",t:"La paire qui fait le look",p:"Une silhouette, une semelle, et tout le reste suit. Les runners et les basses sont descendues sous les 100 € chez plusieurs boutiques — de quoi changer de paire sans pleurer.",cta:"Voir les sneakers en promo",f:{cat:"chau",type:"sneaker",r:20}},
 {img:"img/story-basket.jpg",tag:"Basket & ciné",t:"Du parquet à la rue",p:"Jordan a fait d’une chaussure de basket un objet de cinéma. Les rééditions sont là, et certaines ne resteront pas longtemps à ce prix.",cta:"Le vestiaire Jordan",f:{q:"jordan"}},
 {img:"img/story-anime.jpg",tag:"Manga & néon",t:"Tokyo dans tes pieds",p:"Les runners japonaises ont la cote dans les mangas et les clips. Gel, mesh, coloris gris : la paire parfaite pour les journées où tu ne veux pas choisir.",cta:"Explorer le Japon",f:{q:"asics"}},
@@ -2413,10 +2420,21 @@ if(!b)return;
 $("remise").value=b.getAttribute("data-r");
 apply(true);
 });
+/* Bandeau piloté par data/promo_band.json : plus de texte saisonnier codé en
+   dur (le « Black Friday » restait affiché toute l’année). Fichier absent ou
+   vide = pas de bandeau. */
 var band=$("promoBand");
 if(band){
 if(ls("promoOff")===1)band.remove();
-else $("promoX").addEventListener("click",function(){ls("promoOff",1);band.remove()});
+else fetch("data/promo_band.json?t="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(b){
+var t=b&&typeof b.texte==="string"?b.texte.trim():"";
+if(!t){band.remove();return}
+var fin=b.jusqua?new Date(b.jusqua):null;
+if(fin&&!isNaN(fin)&&fin<new Date()){band.remove();return}
+$("promoText").textContent=t;
+band.hidden=false;
+$("promoX").addEventListener("click",function(){ls("promoOff",1);band.remove()});
+}).catch(function(){band.remove()});
 }
 function tab(id,fn){var b=document.getElementById(id);if(b)b.addEventListener("click",fn)}
 tab("bnHome",function(){PROFILE_TAB=false;resetAll();window.scrollTo({top:0,behavior:"auto"})});

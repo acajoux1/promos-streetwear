@@ -1,13 +1,17 @@
-var V="promos-2a01a381";
+var V="promos-e3e8a0d2";
 // Ne pas précacher les gros JSON : l’installation du service worker ne doit pas
 // échouer lorsque les données produits dépassent le quota de cache disponible.
-var SHELL=["./","index.html","app.js","veille.js","style.css","manifest.json","methode.html","etat.html","icone-192.png","img/story-rue.jpg","img/story-anime.jpg","img/story-skate.jpg","img/story-vente.jpg","img/story-basket.jpg"];
+var SHELL=["./","index.html","app.js","veille.js","style.css","manifest.json","methode.html","etat.html","fonts/archivo-400.woff2","fonts/archivo-700.woff2","icone-192.png","img/story-rue.jpg","img/story-anime.jpg","img/story-skate.jpg","img/story-vente.jpg","img/story-basket.jpg"];
+// Précachés à part : la version du cache ne suit que la coquille, donc ces
+// fichiers changent à chaque relevé sans créer de nouveau cache. Ils rendent
+// l’application réellement consultable hors ligne.
+var HORS_LIGNE=["data/promos-top.json","data/etat.json"];
 
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(V).then(function(c){
     // Fichier par fichier : un seul échec ne condamne plus toute l’installation,
     // et le service worker peut prendre la main dès que la coquille est là.
-    return Promise.all(SHELL.map(function(u){
+    return Promise.all(SHELL.concat(HORS_LIGNE).map(function(u){
       return c.add(u).catch(function(){});
     }));
   }).then(function(){return self.skipWaiting()}));

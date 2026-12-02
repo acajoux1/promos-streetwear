@@ -459,9 +459,19 @@ def run_size_prices(input_path: str = "data/promos.json", output_path: str = "da
     records = [collect_article_prices(item, fetch_remote_shopify, delay,
                                       snapshot.get(item.get("lien")) or item.get("variantes"))
                for item in items if isinstance(item, dict)]
-    by_link = {record["lien"]: record for record in records if record["lien"]}
+    # Une fiche par lien : le fichier publié est indexé par lien, donc son
+    # compte total doit être le nombre de fiches, pas le nombre d'articles
+    # collectés (les deux ont divergé de deux unités et ont bloqué le site).
+    by_link = {}
+    for record in records:
+        lien = record.get("lien")
+        if lien and lien not in by_link:
+            by_link[lien] = record
+    doublons = len(records) - len(by_link)
+    if doublons:
+        print("{} fiche(s) de prix en double écartée(s) par lien.".format(doublons))
     payload = {"maj": source.get("maj") if isinstance(source, dict) else None,
-               "total": len(records), "by_link": by_link}
+               "total": len(by_link), "by_link": by_link}
     with open(output_path, "w", encoding="utf-8") as output_file:
         json.dump(payload, output_file, ensure_ascii=False, separators=(",", ":"))
     if index_path:

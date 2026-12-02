@@ -59,12 +59,14 @@ class TestCanariFournisseursIa(unittest.TestCase):
         self.assertIn("aucune clé configurée", res["resume"])
 
     def test_sans_aucune_cle_le_canari_n_appelle_personne(self):
-        # Un canari sans clé ne prouve rien : il le dit, mais il n'invente pas
-        # une panne de fournisseur en interrogeant des adresses sans jeton.
+        # Un canari sans clé ne prouve rien : il le dit, reste vert et n'ouvre
+        # pas d'issue. C'est l'absence de clé, pas une panne de fournisseur.
         res = self.lancer([], cle=False)
-        self.assertEqual(res["code"], 1)
+        self.assertEqual(res["code"], 0)
         self.assertIn("Aucune clé configurée", res["resume"])
+        self.assertIn("ce n'est pas une panne", res["resume"])
         res["diag"].assert_not_called()
+        res["annot"].assert_not_called()
 
     def test_le_detail_est_echappe_pour_le_tableau(self):
         res = self.lancer([essai("Z.ai", False, "HTTP 500 | bizarre"),

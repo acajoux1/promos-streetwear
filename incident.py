@@ -270,16 +270,32 @@ def membres_en_echec(depot, workflow, jeton, requete=requete, depuis=None):
     return en_echec, True
 
 
+def titres(workflow):
+    """Titres acceptés pour la cause : le courant, puis ceux d'avant le regroupement.
+
+    Avant « Fournisseurs IA », chaque workflow ouvrait sa propre issue
+    (« Incident · Agent histoire », « Incident · Notes de style »). Depuis le
+    regroupement, `trouver` ne cherchait que le nouveau titre : ces deux issues
+    ne pouvaient plus se refermer, jamais. On les accepte donc encore.
+    """
+    noms = [titre(workflow)]
+    for membre in membres(workflow):
+        ancien = TITRE % membre
+        if ancien not in noms:
+            noms.append(ancien)
+    return noms
+
+
 def trouver(depot, workflow, jeton, requete=requete):
     """Numéro de l'issue d'incident ouverte pour la cause de ce workflow, sinon None."""
-    attendu = titre(workflow)
+    attendus = titres(workflow)
     recherche = urllib.parse.quote("repo:%s is:issue is:open label:%s" % (depot, LABEL),
                                    safe=":%")
     code, data = requete("/search/issues?q=" + recherche + "&per_page=50", jeton=jeton)
     if code != 200 or not isinstance(data, dict):
         return None
     for issue in data.get("items") or []:
-        if (issue.get("title") or "").strip() == attendu:
+        if (issue.get("title") or "").strip() in attendus:
             return issue.get("number")
     return None
 

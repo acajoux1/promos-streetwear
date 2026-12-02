@@ -294,6 +294,25 @@ def charger(chemin, defaut):
     except Exception:
         return defaut
 
+def dedoublonner(items):
+    """Un seul article par lien, dans l'ordre de collecte.
+
+    Une collection Shopify peut lister deux fois le même produit (pagination
+    qui se recouvre, produit publié dans deux collections fusionnées). Le
+    contrat des données refuse alors le fichier entier et la publication
+    s'arrête : mieux vaut garder la première occurrence, qui porte le même
+    prix, que bloquer le site pour un doublon de la boutique.
+    """
+    vus, sortie = set(), []
+    for x in items:
+        lien = x.get("lien") if isinstance(x, dict) else None
+        if not lien or lien in vus:
+            continue
+        vus.add(lien)
+        sortie.append(x)
+    return sortie
+
+
 def rapport_sante(statut, anciens_items, seuil=0.5):
     """Repère une boutique dont la collecte s'effondre par rapport au relevé précédent."""
     avant = {}
@@ -391,6 +410,12 @@ def main():
             items += reprise
             depuis = ancien_statut.get(nom, {}).get("depuis", ancien.get("maj", maj))
             statut[nom] = {"ok": False, "n": len(reprise), "depuis": depuis}
+
+    avant_dedoublonnage = len(items)
+    items = dedoublonner(items)
+    if len(items) != avant_dedoublonnage:
+        print("%d doublon(s) de lien écarté(s) avant écriture."
+              % (avant_dedoublonnage - len(items)))
 
     liens = set()
     for x in items:

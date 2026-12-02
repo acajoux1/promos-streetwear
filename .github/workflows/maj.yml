@@ -14,9 +14,21 @@ on:
       - "boutiques.json"
       - "feed.py"
       - "pipeline.py"
+      - "etat.py"
+      - "config_site.py"
+      - "site.json"
       - "version_sw.py"
       - "requirements-ci.txt"
       - ".github/workflows/maj.yml"
+      # La version du cache du service worker suit le contenu de la coquille :
+      # un changement de l'interface doit aussi déclencher le passage.
+      - "index.html"
+      - "methode.html"
+      - "etat.html"
+      - "app.js"
+      - "veille.js"
+      - "style.css"
+      - "sw.js"
 
 permissions:
   contents: write
@@ -55,21 +67,45 @@ jobs:
       # d'interface de test_interface.py seraient ignorés.
       - name: Installation de Chromium
         run: python -m playwright install --with-deps chromium
+      # Tests unitaires sur fixtures, avant la collecte. `test_data_integrity`
+      # en est exclu : il lit les données publiées, donc il tourne après la
+      # collecte (plus bas). C'est lui qui bloquait tout le pipeline quand un
+      # relevé de la veille était hors contrat : il échouait avant la collecte
+      # qui devait le remplacer.
       - name: Tests
-        run: python -m unittest discover -p 'test*.py' -v
+        run: python -m unittest $(ls test_*.py | grep -v '^test_data_integrity.py$' | sed 's/\.py$//') -v
       # Un seul passage, dans l'ordre tenu par pipeline.py : collecte, prix par
       # taille, contrat des données, flux. Une étape critique en échec arrête
       # tout ; une étape non critique laisse les suivantes tourner sur les
       # fichiers précédents, et le run rougit en fin de job.
-      - name: Collecte, prix par taille et flux
+      # Le passage distingue trois cas : 0 tout va bien, 2 passage dégradé
+      # (des étapes non critiques ont échoué, les données valides sont
+      # publiées), 1 étape critique en échec (les fichiers livrés ont été
+      # restaurés, rien ne doit être publié).
+      - name: Collecte, prix par taille, flux et état
         id: collecte
-        continue-on-error: true
-        run: python pipeline.py
+        run: |
+          set +e
+          python pipeline.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 0 ] || [ "$code" -eq 2 ]; then exit 0; fi
+          exit "$code"
+      # Les tests qui lisent les données livrées tournent après la collecte,
+      # sur les fichiers du jour : ils ne peuvent plus bloquer la collecte en
+      # lisant un relevé de la veille. Un fichier hors contrat ne sort pas.
+      - name: Tests des données livrées
+        if: steps.collecte.outcome == 'success'
+        run: python -m unittest test_data_integrity -v
       # La version du cache du service worker suit le contenu de la coquille :
       # plus de bump à retenir à la main.
       - name: Version du cache du service worker
         run: python version_sw.py
+      # Publication conditionnelle : seulement si la collecte a abouti (0 ou 2).
+      # Avant, elle était inconditionnelle : un fichier hors contrat refusé
+      # par le contrat était quand même commité et publié.
       - name: Publication des données
+        if: steps.collecte.outcome == 'success'
         run: |
           git config user.name "promos-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -91,8 +127,9 @@ jobs:
         run: python couverture.py
       # Les données valides ont été publiées ; le passage reste rouge pour que
       # l'incident soit visible et signalé (incident.yml).
-      - name: Signalement d'une collecte dégradée
-        if: steps.collecte.outcome == 'failure'
+      - name: Signalement d'un passage dégradé
+        if: steps.collecte.outputs.code == '2'
         run: |
-          echo "Collecte ou contrat des données en échec : voir l'étape « Collecte, prix par taille et flux »."
+          echo "Passage dégradé : une étape non critique a échoué, les données valides sont publiées."
+          echo "Voir l'étape « Collecte, prix par taille, flux et état »."
           exit 1
