@@ -194,15 +194,34 @@ def dernier_run(depot, ident, jeton, requete=requete):
     return (run.get("conclusion") or "").lower(), date_iso(quand)
 
 
-def dernier_commentaire(depot, numero, jeton, requete=requete):
-    """Date du dernier commentaire de l'issue, ou None si elle est illisible."""
-    code, data = requete(
-        "/repos/%s/issues/%d/comments?per_page=100" % (depot, numero), jeton=jeton)
-    if code != 200 or not isinstance(data, list):
-        return None
-    dates = [date_iso(c.get("created_at")) for c in data if isinstance(c, dict)]
-    dates = [d for d in dates if d is not None]
-    return max(dates) if dates else None
+# Pages de commentaires lues au plus avant de renoncer : 5 000 commentaires,
+# bien au-delà de ce qu'une issue d'incident peut accumuler.
+PAGES_MAX = 50
+
+
+def dernier_commentaire(depot, numero, jeton, requete=requete, taille=100):
+    """Date du dernier commentaire de l'issue, ou None si elle est illisible.
+
+    L'API rend les commentaires du plus ancien au plus récent : une seule page
+    de cent ne donne le vrai dernier que sur une issue courte, et sur une longue
+    panne l'issue en compte davantage (un commentaire par run en échec). La date
+    retenue serait alors trop ancienne, et un membre en échec retiendrait
+    l'issue indéfiniment. On avance donc jusqu'à la dernière page.
+    """
+    derniere = None
+    for page in range(1, PAGES_MAX + 1):
+        code, data = requete(
+            "/repos/%s/issues/%d/comments?per_page=%d&page=%d"
+            % (depot, numero, taille, page), jeton=jeton)
+        if code != 200 or not isinstance(data, list):
+            return None
+        dates = [date_iso(c.get("created_at")) for c in data if isinstance(c, dict)]
+        dates = [d for d in dates if d is not None]
+        if dates:
+            derniere = max(dates)
+        if len(data) < taille:
+            return derniere
+    return derniere
 
 
 def membres_en_echec(depot, workflow, jeton, requete=requete, depuis=None):

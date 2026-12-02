@@ -156,6 +156,12 @@ def commentaires(date):
             [{"body": "autre", "created_at": date}])
 
 
+def page_de_commentaires(page, nombre, date):
+    """Une page de commentaires, tous à la même date."""
+    return ("/repos/x/y/issues/12/comments?per_page=100&page=%d" % page, "GET", 200,
+            [{"body": "run %d" % i, "created_at": date} for i in range(nombre)])
+
+
 class TestFermetureDeLaCause(unittest.TestCase):
     """Une cause n'est réparée que quand tous ses workflows sont verts."""
 
@@ -194,6 +200,16 @@ class TestFermetureDeLaCause(unittest.TestCase):
         self.assertEqual(resultat, "fermé")
         self.assertEqual(len(patchs), 1)
 
+    def test_une_issue_longue_utilise_son_vrai_dernier_commentaire(self):
+        """Cent commentaires ne sont qu'une page : la suite porte la bonne date."""
+        resultat, patchs = self.lancer([
+            EXISTE_IA, page_de_commentaires(1, 100, quand(8)),
+            page_de_commentaires(2, 3, quand(1)),
+            run(2, "success", quand(0)), run(3, "success", quand(0)),
+            run(4, "failure", quand(5))])
+        self.assertEqual(resultat, "fermé")
+        self.assertEqual(len(patchs), 1)
+
     def test_un_membre_retente_depuis_le_commentaire_retient_l_issue(self):
         resultat, patchs = self.lancer([
             EXISTE_IA, commentaires(quand(2)),
@@ -202,6 +218,35 @@ class TestFermetureDeLaCause(unittest.TestCase):
         self.assertIn("gardée ouverte", resultat)
         self.assertIn("Agent structure", resultat)
         self.assertEqual(patchs, [])
+
+
+class TestDernierCommentaire(unittest.TestCase):
+    """La pagination de l'API ne doit pas faire passer un vieux commentaire
+    pour le dernier."""
+
+    ANCIEN, MILIEU, RECENT = ("2026-11-01T05:00:00+00:00",
+                              "2026-11-15T05:00:00+00:00",
+                              "2026-11-30T05:00:00+00:00")
+
+    def test_la_derniere_page_donne_la_date(self):
+        api = faux([page_de_commentaires(1, 100, self.ANCIEN),
+                    page_de_commentaires(2, 100, self.MILIEU),
+                    page_de_commentaires(3, 2, self.RECENT)])
+        self.assertEqual(incident.dernier_commentaire("x/y", 12, "jeton", api),
+                         incident.date_iso(self.RECENT))
+        lues = [a[1] for a in api.appels if "comments?" in a[1]]
+        self.assertEqual(len(lues), 3, "une page pleine doit être suivie")
+
+    def test_une_page_incomplete_arrete_la_lecture(self):
+        api = faux([page_de_commentaires(1, 1, self.MILIEU),
+                    page_de_commentaires(2, 1, self.RECENT)])
+        self.assertEqual(incident.dernier_commentaire("x/y", 12, "jeton", api),
+                         incident.date_iso(self.MILIEU))
+        self.assertEqual(len([a for a in api.appels if "comments?" in a[1]]), 1)
+
+    def test_une_page_illisible_ne_donne_aucune_date(self):
+        api = faux([page_de_commentaires(1, 100, self.ANCIEN)])
+        self.assertIsNone(incident.dernier_commentaire("x/y", 12, "jeton", api))
 
 
 class TestVerdictLuParLIssue(unittest.TestCase):
