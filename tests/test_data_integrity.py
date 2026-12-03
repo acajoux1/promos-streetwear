@@ -2,10 +2,11 @@ import json
 import os
 import unittest
 
+from promo import RACINE
 from promo.size_prices import build_size_index, offer_size_key
 
-PARIS = "data/prix_tailles.json"
-INDEX = "data/tailles_index.json"
+PARIS = RACINE / "data" / "prix_tailles.json"
+INDEX = RACINE / "data" / "tailles_index.json"
 
 
 def charger(chemin):

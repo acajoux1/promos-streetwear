@@ -9,9 +9,10 @@ En local :
 """
 import functools
 import http.server
-import os
 import threading
 import unittest
+
+from promo import RACINE
 
 try:
     from playwright.sync_api import sync_playwright
@@ -19,9 +20,6 @@ try:
     HAS_PW = True
 except Exception:  # pragma: no cover - dépend de l'environnement
     HAS_PW = False
-
-RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
 
 class _Silencieux(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
