@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from promo import RACINE
 from promo import canary
 from promo import scraper
 
@@ -59,7 +60,7 @@ class TestCanari(unittest.TestCase):
 
 class TestConfigBoutiques(unittest.TestCase):
     def test_le_fichier_du_depot_est_complet(self):
-        boutiques = scraper.charger_boutiques()
+        boutiques = scraper.charger_boutiques(RACINE / "boutiques.json")
         self.assertGreaterEqual(len(boutiques), 5)
         for b in boutiques:
             if b["type"] == "shopify":
