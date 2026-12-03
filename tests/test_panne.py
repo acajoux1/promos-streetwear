@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "agents"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "agents"))
 import commun  # noqa: E402
 
 REPONSE_OK = b'{"choices":[{"message":{"content":"ok"},"finish_reason":"stop"}]}'

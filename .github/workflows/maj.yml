@@ -56,7 +56,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('requirements-ci.txt') }}
       # Chromium et ses bibliothèques système : sans cela les tests
-      # d'interface de test_interface.py seraient ignorés.
+      # d'interface de tests/test_interface.py seraient ignorés.
       - name: Installation de Chromium
         run: python -m playwright install --with-deps chromium
       # Tests unitaires sur fixtures, avant la collecte. `test_data_integrity`
@@ -65,7 +65,10 @@ jobs:
       # relevé de la veille était hors contrat : il échouait avant la collecte
       # qui devait le remplacer.
       - name: Tests
-        run: python -m unittest $(ls test_*.py | grep -v '^test_data_integrity.py$' | sed 's/\.py$//') -v
+        run: |
+          modules=$(ls tests/test_*.py | grep -v '/test_data_integrity\.py$' \
+                    | sed 's|^tests/||; s|\.py$||; s|^|tests.|')
+          python -m unittest $modules -v
       # Un seul passage, dans l'ordre tenu par pipeline.py : collecte, prix par
       # taille, contrat des données, flux. Une étape critique en échec arrête
       # tout ; une étape non critique laisse les suivantes tourner sur les
@@ -88,7 +91,7 @@ jobs:
       # lisant un relevé de la veille. Un fichier hors contrat ne sort pas.
       - name: Tests des données livrées
         if: steps.collecte.outcome == 'success'
-        run: python -m unittest test_data_integrity -v
+        run: python -m unittest tests.test_data_integrity -v
       # La version du cache du service worker suit le contenu de la coquille :
       # plus de bump à retenir à la main.
       - name: Version du cache du service worker

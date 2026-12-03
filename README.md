@@ -41,6 +41,7 @@ dépendance), données collectées chaque heure par GitHub Actions et publiées 
   clé, ils s’arrêtent sans rien changer. Les notes de style ont leur propre tâche
   (`agent-notes.yml`), et les PR d’agents sans activité depuis trente jours sont fermées.
 - `data/` : promos, historique, prix par taille, index des tailles, état des collectes.
+- `tests/` : la suite `unittest` (un fichier par module testé, fixtures et serveur local).
 
 ## Vérifier en local
 

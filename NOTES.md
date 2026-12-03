@@ -170,21 +170,22 @@ articles), ce qui rend l'extension possible sans devenir aveugle.
 
 ## Tests
 
-`python -m unittest discover -p 'test*.py'` tourne dans `maj.yml` et dans `tests.yml` (push sur une
-  branche, pull request, lancement manuel). Les dépendances de test sont épinglées dans
+Les tests vivent dans `tests/` (paquet, lancé depuis la racine) :
+`python -m unittest discover -p 'test*.py'`. La commande tourne dans `maj.yml` et dans `tests.yml`
+  (push sur une branche, pull request, lancement manuel). Les dépendances de test sont épinglées dans
   `requirements-ci.txt` (Playwright fixe aussi la version de Chromium). La suite couvre :
-- les prix par taille (`test_size_prices.py`)
-- le choix d'offre et les marques du scraper (`test_scraper.py`)
+- les prix par taille (`tests/test_size_prices.py`)
+- le choix d'offre et les marques du scraper (`tests/test_scraper.py`)
 - l'intégrité des JSON livrés : bornes = variantes disponibles, `articles`/`by_link` cohérents,
-  index identique aux bornes (`test_data_integrity.py`)
-- le diagnostic de santé des collectes (`test_verifie_sante.py`, sans réseau)
-- l'interface dans un vrai navigateur (`test_interface.py`, ignoré si Playwright est absent) : grille
+  index identique aux bornes (`tests/test_data_integrity.py`)
+- le diagnostic de santé des collectes (`tests/test_verifie_sante.py`, sans réseau)
+- l'interface dans un vrai navigateur (`tests/test_interface.py`, ignoré si Playwright est absent) : grille
   remplie, aucun débordement horizontal, tiroir et fiche qui s'ouvrent et se ferment, recherche
   tolérante, lien profond `#p=`, et aucune erreur console. En local :
   `python -m pip install -r requirements-ci.txt && python -m playwright install --with-deps chromium`,
-  puis `python -m unittest test_interface`.
-- la version du cache du service worker (`test_version_sw.py`), l'orchestrateur (`test_pipeline.py`)
-  et le contrôle du site publié (`test_verifie_site.py`).
+  puis `python -m unittest tests.test_interface`.
+- la version du cache du service worker (`tests/test_version_sw.py`), l'orchestrateur (`tests/test_pipeline.py`)
+  et le contrôle du site publié (`tests/test_verifie_site.py`).
 - Les deux workflows qui en ont besoin (horaire et tests) installent Playwright et Chromium ; le
   navigateur est mis en cache sur `~/.cache/ms-playwright`, la clé suivant `requirements-ci.txt`.
 

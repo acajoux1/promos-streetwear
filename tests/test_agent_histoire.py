@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "agents"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "agents"))
 import histoire  # noqa: E402
 
 PAGE = ("kardo est une marque de pantalons fondée en 2019 à Paris. " * 20)

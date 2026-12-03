@@ -30,7 +30,7 @@ SEUIL = {
 }
 AUTORISES = ["index.html", "methode.html", "etat.html", "style.css", "NOTES.md"]
 JAMAIS = ("sw.js", "app.js", "promo/", "agents/", ".github/", "data/",
-          "test_")
+          "tests/", "test_")
 PROTEGE = [
     '<link rel="stylesheet" href="style.css">',
     'id="q"', 'id="g"', 'id="resH"', 'id="drawer"', 'id="bar"',

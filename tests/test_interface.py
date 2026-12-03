@@ -5,7 +5,7 @@ tests ; le module reste ignoré si Playwright est absent de l'environnement.
 En local :
 
     pip install playwright && python -m playwright install --with-deps chromium
-    python -m unittest test_interface
+    python -m unittest tests.test_interface
 """
 import functools
 import http.server
@@ -20,7 +20,7 @@ try:
 except Exception:  # pragma: no cover - dépend de l'environnement
     HAS_PW = False
 
-RACINE = os.path.dirname(os.path.abspath(__file__))
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class _Silencieux(http.server.SimpleHTTPRequestHandler):
