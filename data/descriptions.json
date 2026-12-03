@@ -3,7 +3,9 @@
   "couverture_top": 0.03,
   "dernier_code": "panne",
   "derniere_reussite": "2026-12-01T08:29:18+00:00",
-  "notes": 9
+  "notes": 9,
+  "panne_depuis": "2026-12-03T08:32:34+00:00",
+  "repli": true
  },
  "_maj": "2026-12-01T08:29:18+00:00",
  "items": {
