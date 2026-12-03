@@ -28,11 +28,11 @@ import tempfile
 import time
 
 ETAPES = (
-    ("Collecte des promos", ("scraper.py",), True),
-    ("Prix par taille", ("size_prices.py",), False),
-    ("Contrat des données", ("schema.py",), True),
-    ("Flux RSS, fiches et plan du site", ("feed.py",), False),
-    ("État publié", ("etat.py",), False),
+    ("Collecte des promos", ("-m", "promo.scraper"), True),
+    ("Prix par taille", ("-m", "promo.size_prices"), False),
+    ("Contrat des données", ("-m", "promo.schema"), True),
+    ("Flux RSS, fiches et plan du site", ("-m", "promo.feed"), False),
+    ("État publié", ("-m", "promo.etat"), False),
 )
 
 # Tout ce que le pipeline écrit et que le site sert : sauvegardé avant, restauré
@@ -107,7 +107,7 @@ def executer(etapes=ETAPES, python=None, racine=None, securiser=True):
 
 
 def main():
-    return executer(racine=os.path.dirname(os.path.abspath(__file__)) or ".")
+    return executer(racine=os.path.dirname(os.path.dirname(os.path.abspath(__file__))) or ".")
 
 
 if __name__ == "__main__":

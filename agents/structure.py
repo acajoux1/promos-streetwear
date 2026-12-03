@@ -29,8 +29,8 @@ SEUIL = {
     "croissance_pct": 15,
 }
 AUTORISES = ["index.html", "methode.html", "etat.html", "style.css", "NOTES.md"]
-JAMAIS = ("sw.js", "app.js", "enrich.py", "agents/", ".github/", "data/",
-          "test_", "scraper.py", "size_prices.py", "feed.py")
+JAMAIS = ("sw.js", "app.js", "promo/", "agents/", ".github/", "data/",
+          "test_")
 PROTEGE = [
     '<link rel="stylesheet" href="style.css">',
     'id="q"', 'id="g"', 'id="resH"', 'id="drawer"', 'id="bar"',

@@ -28,6 +28,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Syntaxe
-        run: python3 -m py_compile scraper.py canary.py
+        run: python3 -m py_compile promo/scraper.py promo/canary.py
       - name: Forme des sources
-        run: python3 canary.py
+        run: python3 -m promo.canary

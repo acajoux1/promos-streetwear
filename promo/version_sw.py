@@ -8,8 +8,8 @@ version dérive du contenu des fichiers listés dans `SHELL` : elle change
 exactement quand l'un d'eux change, et reste stable sinon — le relevé horaire
 ne crée donc aucun commit inutile.
 
-Usage : `python3 version_sw.py` (écrit `sw.js` si besoin) ou
-`python3 version_sw.py --verifier` (code 1 si la version ne suit plus `SHELL`).
+Usage : `python3 -m promo.version_sw` (écrit `sw.js` si besoin) ou
+`python3 -m promo.version_sw --verifier` (code 1 si la version ne suit plus `SHELL`).
 """
 import hashlib
 import json
@@ -17,7 +17,7 @@ import re
 import sys
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parent
+RACINE = Path(__file__).resolve().parent.parent
 SW = "sw.js"
 SHELL_RE = re.compile(r"var SHELL=(\[.*?\]);", re.S)
 V_RE = re.compile(r'var V="[^"]*";')

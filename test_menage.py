@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-import menage
+from promo import menage
 
 MAINTENANT = datetime(2026, 11, 26, 12, 0, tzinfo=timezone.utc)
 

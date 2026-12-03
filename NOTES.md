@@ -26,7 +26,8 @@
   passage **échoue** quand ce nombre dépasse à la fois 50 et 0,5 % des variantes : quelques
   pièces d'archive à 2 000 € sont normales, un parsing cassé en produit des milliers. Le
   seuil est dans `aberrantes_bloquantes()`.
-  Pour ne régénérer que l'index sans refaire de réseau : `python3 size_prices.py --index-seulement`
+  Pour ne régénérer que l'index sans refaire de réseau :
+  `python3 -m promo.size_prices --index-seulement`
 - Prix par taille : `size_prices.py` lit `data/variantes.json` en priorité ; chaque taille garde le prix
   de ses propres variantes (chez Dimension Stores, chaque pointure est une pièce unique avec son prix).
   Les variantes indisponibles sont ignorées pour les bornes (repli sur toutes si aucune n'est disponible) ;
@@ -45,7 +46,7 @@
   workflow avant la publication). Elle dérive du contenu des fichiers de `SHELL` (`sw.js` ; index,
   `app.js`, `veille.js`, `style.css`, `manifest.json`, pages méthode et état, icône 192 et les cinq
   visuels éditoriaux `img/story-*.jpg`) : elle change exactement quand l'un d'eux change, et
-  `python3 version_sw.py --verifier` dit si elle a pris du retard.
+  `python3 -m promo.version_sw --verifier` dit si elle a pris du retard.
 - `feed.py` : écrit `feed.xml` (RSS 2.0, 60 dernières baisses) et `sitemap.xml` (accueil, méthode, état)
   à partir des JSON déjà livrés, sans réseau. Lancé par le workflow juste après `size_prices.py`.
   Il écrit aussi les fiches `p/<modèle>-<hash>.html` des 40 meilleures remises : page statique

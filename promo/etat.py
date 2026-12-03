@@ -27,8 +27,8 @@ import json
 import sys
 from datetime import datetime, timedelta, timezone
 
-import config_site
-import version_sw
+from . import config_site
+from . import version_sw
 
 PROMOS = "data/promos.json"
 SANTE = "data/sante.json"

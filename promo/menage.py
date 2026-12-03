@@ -11,7 +11,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
-from incident import requete
+from .incident import requete
 
 PREFIXE = "agents/"
 JOURS = 30

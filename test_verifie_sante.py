@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from verifie_sante import diagnostic
+from promo.verifie_sante import diagnostic
 
 MAINTENANT = datetime(2026, 11, 21, 12, 0, tzinfo=timezone.utc)
 

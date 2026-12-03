@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-import canari_ia
+from promo import canari_ia
 
 
 def essai(nom, ok=True, detail="—", duree=0.4, contrat=None, code=None):

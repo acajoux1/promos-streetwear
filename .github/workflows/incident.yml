@@ -45,5 +45,5 @@ jobs:
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: >-
-          python3 incident.py --workflow "$WORKFLOW" --url "$RUN_URL"
+          python3 -m promo.incident --workflow "$WORKFLOW" --url "$RUN_URL"
           --conclusion "$CONCLUSION" --branche "$BRANCH"

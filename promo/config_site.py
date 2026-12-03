@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 DEFAUT = "https://acajoux1.github.io/promos-streetwear/"
-FICHIER = Path(__file__).resolve().parent / "site.json"
+FICHIER = Path(__file__).resolve().parent.parent / "site.json"
 
 
 def lire(chemin=FICHIER):

@@ -28,9 +28,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Syntaxe
-        run: python3 -m py_compile incident.py menage.py
+        run: python3 -m py_compile promo/incident.py promo/menage.py
       - name: Fermeture des propositions périmées
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python3 menage.py
+        run: python3 -m promo.menage

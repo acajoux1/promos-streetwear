@@ -7,17 +7,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "scraper.py"
-      - "size_prices.py"
-      - "schema.py"
-      - "couverture.py"
+      - "promo/**"
       - "boutiques.json"
-      - "feed.py"
-      - "pipeline.py"
-      - "etat.py"
-      - "config_site.py"
       - "site.json"
-      - "version_sw.py"
       - "requirements-ci.txt"
       - ".github/workflows/maj.yml"
       # La version du cache du service worker suit le contenu de la coquille :
@@ -86,7 +78,7 @@ jobs:
         id: collecte
         run: |
           set +e
-          python pipeline.py
+          python -m promo.pipeline
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" -eq 0 ] || [ "$code" -eq 2 ]; then exit 0; fi
@@ -100,7 +92,7 @@ jobs:
       # La version du cache du service worker suit le contenu de la coquille :
       # plus de bump à retenir à la main.
       - name: Version du cache du service worker
-        run: python version_sw.py
+        run: python -m promo.version_sw
       # Publication conditionnelle : seulement si la collecte a abouti (0 ou 2).
       # Avant, elle était inconditionnelle : un fichier hors contrat refusé
       # par le contrat était quand même commité et publié.
@@ -120,11 +112,11 @@ jobs:
       # Après la publication : les données valides sont déjà en ligne, et un
       # échec ici prévient le propriétaire par le courriel de GitHub.
       - name: Contrôle de santé des collectes
-        run: python verifie_sante.py
+        run: python -m promo.verifie_sante
       # Images, prix barrés, prix par taille : ce qui manque *dans* les
       # articles, pas seulement leur nombre.
       - name: Contrôle de couverture
-        run: python couverture.py
+        run: python -m promo.couverture
       # Les données valides ont été publiées ; le passage reste rouge pour que
       # l'incident soit visible et signalé (incident.yml).
       - name: Signalement d'un passage dégradé

@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import version_sw
+from promo import version_sw
 
 SW = """var V="promos-v39";
 var SHELL=["./","index.html","app.js"];

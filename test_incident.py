@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-import incident
+from promo import incident
 
 
 def faux(reponses):

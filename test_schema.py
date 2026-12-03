@@ -1,6 +1,6 @@
 import unittest
 
-import schema
+from promo import schema
 
 
 def promo(articles=None, maj="2026-11-26T10:00:00Z"):

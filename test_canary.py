@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import canary
-import scraper
+from promo import canary
+from promo import scraper
 
 SHOPIFY = {
     "nom": "X",

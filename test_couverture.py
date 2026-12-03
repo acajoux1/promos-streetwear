@@ -1,6 +1,6 @@
 import unittest
 
-import couverture
+from promo import couverture
 
 
 def promo(n=10, images=True, remise=True):

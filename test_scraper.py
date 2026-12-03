@@ -1,6 +1,6 @@
 import unittest
 
-import scraper
+from promo import scraper
 
 
 class TestChoixOffre(unittest.TestCase):

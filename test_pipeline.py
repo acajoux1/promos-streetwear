@@ -2,7 +2,7 @@ import os
 import tempfile
 import unittest
 
-import pipeline
+from promo import pipeline
 
 
 class TestPipeline(unittest.TestCase):

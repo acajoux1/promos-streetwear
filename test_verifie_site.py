@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
-import verifie_site
+from promo import verifie_site
 
 MAINTENANT = datetime(2026, 11, 26, 12, 0, tzinfo=timezone.utc)
 ACCUEIL = "<title>PROMOS. — radar des promos streetwear</title>"

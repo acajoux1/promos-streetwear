@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from size_prices import (
+from promo.size_prices import (
     aberrantes_bloquantes,
     collect_article_prices,
     deduplicate_entries,
@@ -86,8 +86,8 @@ class TestGeneralSizePrices(unittest.TestCase):
         }
         fake_html = '<script>{"id": 53467188199752, "price": "259.00"}</script>'
 
-        with patch("size_prices.fetch_json", return_value=fake_js), patch(
-            "size_prices.fetch_text", return_value=fake_html
+        with patch("promo.size_prices.fetch_json", return_value=fake_js), patch(
+            "promo.size_prices.fetch_text", return_value=fake_html
         ):
             rec = collect_article_prices(item, fetch_remote_shopify=True, delay=0)
 
@@ -110,7 +110,7 @@ class TestGeneralSizePrices(unittest.TestCase):
             ]
         }
 
-        with patch("size_prices.fetch_json", return_value=fake_js):
+        with patch("promo.size_prices.fetch_json", return_value=fake_js):
             rec = collect_article_prices(item, fetch_remote_shopify=True, delay=0)
 
         self.assertEqual(rec["prix_min"], 199.0)

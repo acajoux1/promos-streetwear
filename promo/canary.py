@@ -13,7 +13,7 @@ Aucune donnée n'est écrite : le canari ne fait que lire.
 import json
 import sys
 
-import scraper
+from . import scraper
 
 # Une page de products.json plafonne à 250 : le plancher porte sur la première.
 MIN_PAGE = 10

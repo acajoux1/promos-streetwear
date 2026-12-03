@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
-import config_site
+from . import config_site
 
 PROMOS = "data/promos.json"
 INDEX = "data/tailles_index.json"

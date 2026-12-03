@@ -3,7 +3,7 @@ import sys
 import unittest
 from unittest import mock
 
-import enrich
+from promo import enrich
 
 NOTE = "Une paire sobre en cuir grainé, coupée large et montée sur une semelle épaisse."
 

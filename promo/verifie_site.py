@@ -20,8 +20,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
-import config_site
-from verifie_sante import age_heures
+from . import config_site
+from .verifie_sante import age_heures
 
 BASE = config_site.lire()
 AGE_MAX_H = 3

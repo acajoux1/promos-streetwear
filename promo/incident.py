@@ -43,7 +43,7 @@ CAUSES = {
 
 # Verdict écrit par `canari_ia.py` et commité par `canari-ia.yml` : il porte le
 # statut HTTP du dernier muet, donc l'action à écrire dans l'issue.
-VERDICT = Path(__file__).resolve().parent / "data" / "verdict_ia.json"
+VERDICT = Path(__file__).resolve().parent.parent / "data" / "verdict_ia.json"
 
 # Ce que le statut HTTP veut dire pour la personne qui lit l'issue. Un code seul
 # ne dit pas s'il faut régénérer une clé, attendre ou changer de modèle.
