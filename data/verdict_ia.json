@@ -1,0 +1,25 @@
+{
+ "code": 503,
+ "contrat": {},
+ "degrade": false,
+ "detail": "Z.ai (HTTP 429 : {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}) ; Gemini (HTTP 503 : [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again l",
+ "durees": {
+  "Gemini": [
+   4.11
+  ],
+  "Z.ai": [
+   0.58
+  ]
+ },
+ "fournisseur": "Gemini",
+ "muets": [
+  "Z.ai",
+  "Gemini"
+ ],
+ "panne": true,
+ "quand": "2026-12-03T07:23:18+00:00",
+ "repli": true,
+ "repondants": [],
+ "suites_degrade": 0,
+ "total": 2
+}
