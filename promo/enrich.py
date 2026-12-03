@@ -45,14 +45,14 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "agents"))
+from . import RACINE
+
+sys.path.insert(0, str(RACINE / "agents"))
 import commun  # noqa: E402 — le module partagé porte l'appel et son repli
 
-PROMOS = ROOT / "data" / "promos.json"
-CACHE = ROOT / "data" / "descriptions.json"
+PROMOS = RACINE / "data" / "promos.json"
+CACHE = RACINE / "data" / "descriptions.json"
 
 MIN_LEN, MAX_LEN = 60, 320
 # Politique de couverture : les articles à la plus forte remise d'abord.

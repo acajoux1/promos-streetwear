@@ -17,7 +17,8 @@ import re
 import sys
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parent.parent
+from . import RACINE
+
 SW = "sw.js"
 SHELL_RE = re.compile(r"var SHELL=(\[.*?\]);", re.S)
 V_RE = re.compile(r'var V="[^"]*";')

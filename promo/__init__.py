@@ -2,8 +2,8 @@
 
 Le paquet ne contient que du code ; les fichiers livrés (`data/`, pages HTML,
 flux, plan du site) restent à la racine du dépôt, que chaque module adresse
-depuis le répertoire courant. `RACINE` sert aux rares chemins construits
-depuis `__file__` (config, service worker, verdict).
+depuis le répertoire courant. `RACINE` est la seule définition du chemin de
+cette racine : les modules qui en ont besoin l'importent d'ici.
 
 Usage, depuis la racine du dépôt : `python3 -m promo.pipeline`.
 """

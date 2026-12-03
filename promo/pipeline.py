@@ -27,6 +27,8 @@ import sys
 import tempfile
 import time
 
+from . import RACINE
+
 ETAPES = (
     ("Collecte des promos", ("-m", "promo.scraper"), True),
     ("Prix par taille", ("-m", "promo.size_prices"), False),
@@ -107,7 +109,7 @@ def executer(etapes=ETAPES, python=None, racine=None, securiser=True):
 
 
 def main():
-    return executer(racine=os.path.dirname(os.path.dirname(os.path.abspath(__file__))) or ".")
+    return executer(racine=str(RACINE))
 
 
 if __name__ == "__main__":

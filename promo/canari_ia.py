@@ -31,9 +31,10 @@ HTTP pour traduire la panne en action.
 """
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "agents"))
+from . import RACINE
+
+sys.path.insert(0, str(RACINE / "agents"))
 import commun as c
 
 VERDICT = "data/verdict_ia.json"

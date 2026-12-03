@@ -6,10 +6,11 @@ flux, le plan du site, les aperçus sociaux et le chien de garde sans prévenir.
 Ici tout le monde lit le même fichier.
 """
 import json
-from pathlib import Path
+
+from . import RACINE
 
 DEFAUT = "https://acajoux1.github.io/promos-streetwear/"
-FICHIER = Path(__file__).resolve().parent.parent / "site.json"
+FICHIER = RACINE / "site.json"
 
 
 def lire(chemin=FICHIER):
