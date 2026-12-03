@@ -1,4 +1,4 @@
-var V="promos-e3e8a0d2";
+var V="promos-d6b42c28";
 // Ne pas précacher les gros JSON : l’installation du service worker ne doit pas
 // échouer lorsque les données produits dépassent le quota de cache disponible.
 var SHELL=["./","index.html","app.js","veille.js","style.css","manifest.json","methode.html","etat.html","fonts/archivo-400.woff2","fonts/archivo-700.woff2","icone-192.png","img/story-rue.jpg","img/story-anime.jpg","img/story-skate.jpg","img/story-vente.jpg","img/story-basket.jpg"];
