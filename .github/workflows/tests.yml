@@ -20,7 +20,9 @@ concurrency:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    # Le même runner que maj.yml : le Chromium épinglé y démarre, alors que
+    # l'image de `ubuntu-latest` peut manquer des bibliothèques système.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

@@ -31,7 +31,11 @@ concurrency:
 
 jobs:
   maj:
-    runs-on: ubuntu-latest
+    # Épinglé : `ubuntu-latest` a glissé vers une image dont les bibliothèques
+    # système ne correspondent plus au Chromium de Playwright épinglé, et les
+    # tests d'interface ont fait échouer la collecte horaire pendant deux jours
+    # sans qu'aucun commit ne l'annonce.
+    runs-on: ubuntu-24.04
     # Une boutique qui ne répond plus ne doit pas retenir la file horaire
     # indéfiniment derrière un passage bloqué.
     timeout-minutes: 30
@@ -64,11 +68,22 @@ jobs:
       # collecte (plus bas). C'est lui qui bloquait tout le pipeline quand un
       # relevé de la veille était hors contrat : il échouait avant la collecte
       # qui devait le remplacer.
+      # `test_interface` en est exclu : il lui faut un navigateur, et un
+      # navigateur qui ne démarre pas ne doit pas arrêter la collecte. Il tourne
+      # à l'étape suivante, en visible mais sans bloquer le passage.
       - name: Tests
         run: |
-          modules=$(ls tests/test_*.py | grep -v '/test_data_integrity\.py$' \
+          modules=$(ls tests/test_*.py \
+                    | grep -v -e '/test_data_integrity\.py$' -e '/test_interface\.py$' \
                     | sed 's|^tests/||; s|\.py$||; s|^|tests.|')
           python -m unittest $modules -v
+      # Non bloquant : Chromium peut manquer de bibliothèques système sur une
+      # image de runner, et une régression d'interface doit être vue sans
+      # priver le site de son relevé horaire. Une vraie régression reste
+      # signalée ici, et bloquante dans tests.yml sur les branches et les PR.
+      - name: Tests d'interface (non bloquants)
+        continue-on-error: true
+        run: python -m unittest tests.test_interface -v
       # Un seul passage, dans l'ordre tenu par pipeline.py : collecte, prix par
       # taille, contrat des données, flux. Une étape critique en échec arrête
       # tout ; une étape non critique laisse les suivantes tourner sur les
