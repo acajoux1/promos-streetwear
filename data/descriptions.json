@@ -4,7 +4,7 @@
   "dernier_code": "panne",
   "derniere_reussite": "2026-12-01T08:29:18+00:00",
   "notes": 9,
-  "panne_code": 503,
+  "panne_code": null,
   "panne_depuis": "2026-12-03T08:32:34+00:00",
   "panne_fournisseur": "Gemini",
   "repli": true
