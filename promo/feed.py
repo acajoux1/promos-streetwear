@@ -13,7 +13,7 @@ import unicodedata
 from email.utils import format_datetime
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, parse_qs, urlencode, urlsplit, urlunsplit
 from xml.sax.saxutils import escape
 
 from . import config_site
@@ -28,6 +28,29 @@ BANDEAU = "data/promo_band.json"
 ROBOTS = "robots.txt"
 # Une seule source pour l'adresse : `site.json`, via config_site.py.
 SITE = config_site.lire()
+
+
+def lien_suivi(url):
+    """Ajoute des paramètres UTM au lien de la boutique pour mesurer les clics.
+
+    Garde l'adresse d'origine si elle est vide ou illisible ; n'écrase pas les
+    paramètres UTM déjà présents.
+    """
+    url = str(url or "").strip()
+    if not url:
+        return url
+    try:
+        parts = urlsplit(url)
+        if not parts.scheme or not parts.netloc:
+            return url
+        query = parse_qs(parts.query, keep_blank_values=True)
+        query.setdefault("utm_source", ["promos"])
+        query.setdefault("utm_medium", ["fiche"])
+        query.setdefault("utm_campaign", ["deal"])
+        return urlunsplit((parts.scheme, parts.netloc, parts.path,
+                           urlencode(query, doseq=True), parts.fragment))
+    except ValueError:
+        return url
 ANCIENNE_ADRESSE = config_site.DEFAUT
 PAGES = ("index.html", "methode.html", "etat.html")
 TOP_MAX = 200
@@ -242,7 +265,7 @@ def fiche_html(x, entree, maj):
 <p class="fiche-prix"><span class="big">{prix}</span>{ancien_html} <span class="pct2">−{remise} %</span></p>
 <img class="sh-img" src="{image}" alt="" referrerpolicy="no-referrer">
 {tailles}
-<p><a class="go" href="{lien}" target="_blank" rel="noopener">Voir l’offre chez {boutique}</a></p>
+<p><a class="go" href="{html.escape(lien_suivi(x.get('lien')))}" target="_blank" rel="noopener">Voir l’offre chez {boutique}</a></p>
 <p><a href="{profond}">Ouvrir la fiche complète : historique du prix et autres boutiques</a></p>
 <div class="hist-warn">Prix relevé le {maj} lors du suivi horaire de cinq boutiques. La remise affichée est recoupée avec les prix observés : voir la <a href="../methode.html">méthode</a>.</div>
 <a class="back" href="../">← Toutes les promos</a>
