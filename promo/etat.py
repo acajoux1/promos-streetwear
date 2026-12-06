@@ -9,13 +9,20 @@ lire une URL) tout ce qu'il faut pour alerter sans jeton ni API GitHub.
 Contenu, volontairement minimal et stable :
 
     {
-      "maj": "2026-12-01T06:08:58Z",      # date du relevé
+      "maj": "2026-12-01T06:08:58Z",      # dernier relevé complet
+      "collecte": "2026-12-01T06:08:58Z",  # dernière tentative
       "articles": 5299,                    # articles servis
       "boutiques_ok": 5,                   # boutiques qui ont répondu
       "boutiques": 5,
       "prochaine_collecte": "2026-12-01T07:08:58Z",
       "version": "promos-1e6dfcc9"
     }
+
+`maj` ne bouge que si **toutes** les boutiques ont répondu : une boutique
+muette republie ses anciens prix, et les dater de l'heure du passage ferait
+paraître frais ce qui ne l'est pas. `collecte` avance à chaque tentative,
+qu'elle ait ramené du neuf ou non : c'est elle qu'un cron extérieur doit
+surveiller, avec la part `boutiques_ok` / `boutiques`.
 
 `boutiques_ok` compte les boutiques qui ont répondu sans alerte de volume
 (une boutique en échec garde ses anciens prix, datés). `version` est celle
@@ -61,15 +68,19 @@ def construire(promo, sante, version=None, site=None):
     boutiques = (sante or {}).get("boutiques") if isinstance(sante, dict) else None
     boutiques = boutiques if isinstance(boutiques, dict) else {}
     maj = promo.get("maj")
+    # La prochaine collecte se compte depuis la tentative : un relevé partiel
+    # garde une vieille date `maj` et annoncerait sinon une heure déjà passée.
+    collecte = promo.get("collecte") or maj
     return {
         "site": site or config_site.lire(),
         "maj": maj,
+        "collecte": collecte,
         "articles": len(promo.get("items") or []),
         "boutiques_ok": sum(1 for e in boutiques.values()
                             if isinstance(e, dict) and e.get("n")
                             and not e.get("alerte")),
         "boutiques": len(boutiques) or None,
-        "prochaine_collecte": prochaine(maj),
+        "prochaine_collecte": prochaine(collecte),
         # La version du cache suit la coquille : version_sw.py tourne juste
         # après le pipeline, donc on publie la valeur attendue, pas l'ancienne.
         "version": version if version is not None else version_sw.empreinte(),

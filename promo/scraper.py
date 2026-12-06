@@ -376,9 +376,36 @@ def maj_historique(history, items, jour):
     return history
 
 
+def releve_complet(statut, noms):
+    """Vrai quand chaque boutique configurée a répondu lors du passage."""
+    return bool(noms) and all((statut.get(nom) or {}).get("ok") for nom in noms)
+
+
+def date_publiee(ancien_maj, tentative, complet):
+    """Date du dernier relevé complet, jamais celle d'un passage incomplet.
+
+    `maj` sert partout à dire « voici quand ces prix ont été vus ». Quand une
+    boutique ne répond pas, ses anciens articles sont republiés tels quels :
+    les dater de l'heure du passage ferait passer des prix de plusieurs jours
+    pour un relevé frais, et le bandeau « données anciennes » ne s'allumerait
+    jamais. La date reste donc celle du dernier relevé complet ; l'heure de la
+    tentative part à part, dans `collecte`, pour que l'état des collectes et le
+    chien de garde voient malgré tout que la tâche tourne.
+
+    Sans relevé complet précédent (premier passage), il n'y a rien de mieux à
+    publier que l'heure de la tentative : le statut par boutique dit alors que
+    tout est en échec.
+    """
+    if complet or not ancien_maj:
+        return tentative
+    return ancien_maj
+
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
-    maj = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Heure de la tentative : c'est aussi l'heure de collecte des boutiques qui
+    # ont répondu. `maj` (dernier relevé complet) est calculé après la boucle.
+    tentative = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     jour = now.strftime("%Y-%m-%d")
 
     boutiques = sources()
@@ -403,13 +430,20 @@ def main():
         if r:
             print(nom, ":", len(r), "articles")
             items += r
-            statut[nom] = {"ok": True, "n": len(r), "depuis": maj}
+            statut[nom] = {"ok": True, "n": len(r), "depuis": tentative}
         else:
             reprise = [x for x in anciens_items if x.get("boutique") == nom]
             print(nom, ": aucun article, reprise de", len(reprise), "anciens")
             items += reprise
-            depuis = ancien_statut.get(nom, {}).get("depuis", ancien.get("maj", maj))
+            depuis = ancien_statut.get(nom, {}).get("depuis",
+                                                  ancien.get("maj", tentative))
             statut[nom] = {"ok": False, "n": len(reprise), "depuis": depuis}
+
+    complet = releve_complet(statut, [nom for nom, _ in boutiques])
+    maj = date_publiee(ancien.get("maj"), tentative, complet)
+    if not complet:
+        print("Relevé incomplet : la date publiée reste celle du dernier relevé "
+              "complet (%s), la tentative est publiée séparément." % maj)
 
     avant_dedoublonnage = len(items)
     items = dedoublonner(items)
@@ -434,13 +468,17 @@ def main():
 
     os.makedirs("data", exist_ok=True)
     with open("data/promos.json", "w", encoding="utf-8") as f:
-        json.dump({"maj": maj, "statut": statut, "items": items}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"maj": maj, "collecte": tentative, "statut": statut,
+                   "items": items}, f, ensure_ascii=False,
+                  separators=(",", ":"))
     with open("data/history.json", "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, separators=(",", ":"))
     with open("data/sante.json", "w", encoding="utf-8") as f:
-        json.dump({"maj": maj, "boutiques": sante}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"maj": tentative, "boutiques": sante}, f, ensure_ascii=False,
+                  separators=(",", ":"))
     with open("data/variantes.json", "w", encoding="utf-8") as f:
-        json.dump({"maj": maj, "by_link": variantes}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"maj": tentative, "by_link": variantes}, f, ensure_ascii=False,
+                  separators=(",", ":"))
     print("TOTAL", len(items))
     return 0
 

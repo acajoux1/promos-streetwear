@@ -9,6 +9,17 @@
   étape non critique (prix par taille, flux) laisse les suivantes tourner sur les fichiers
   précédents, puis le workflow rougit en fin de job — les données valides sont publiées sans
   que le passage passe pour vert.
+- **Deux dates, et non une.** `promos.json` porte `maj` (dernier relevé
+  **complet**, celui où toutes les boutiques ont répondu) et `collecte` (heure
+  de la dernière tentative, qui avance à chaque passage). Une boutique muette
+  republie ses anciens articles : les dater de l'heure du passage ferait passer
+  des prix de plusieurs jours pour un relevé frais, et le bandeau « données
+  anciennes » ne s'allumerait jamais. `maj` reste donc en arrière tant que le
+  relevé est partiel, le bandeau le dit et nomme la boutique fautive, et
+  `etat.json` publie les deux dates — la prochaine collecte se compte depuis
+  `collecte`. Chien de garde et contrôle de santé jugent sur `maj` : une
+  boutique muette plus de trois heures se voit donc, même quand les quatre
+  autres collectent.
 - **La suite de tests ne bloque plus la collecte.** Elle tourne toujours
   avant, mais son échec n'arrête plus la publication : une erreur console dans
   l'interface (un fichier de données absent, `data/promo_band.json`, par

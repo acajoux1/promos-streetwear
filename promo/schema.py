@@ -13,6 +13,7 @@ reste en place et n'est pas une faute.
 """
 import json
 import sys
+from datetime import datetime
 
 PROMOS = "data/promos.json"
 INDEX = "data/tailles_index.json"
@@ -27,6 +28,14 @@ def prix_valide(valeur):
             and valeur > 0)
 
 
+def date_valide(valeur):
+    """Horodatage ISO tel que publié (``2026-12-06T06:17:52Z``)."""
+    try:
+        return datetime.strptime(str(valeur)[:19], "%Y-%m-%dT%H:%M:%S")
+    except (TypeError, ValueError):
+        return None
+
+
 def valider_promos(promo):
     """Problèmes bloquants d'un `promos.json` ; liste vide = publiable."""
     if not isinstance(promo, dict):
@@ -34,6 +43,17 @@ def valider_promos(promo):
     problemes = []
     if not promo.get("maj"):
         problemes.append("date de relevé absente")
+    # `maj` date le dernier relevé complet, `collecte` la dernière tentative :
+    # l'un ne peut pas précéder l'autre, et une collecte illisible empêcherait
+    # de distinguer un relevé partiel d'un site figé.
+    if "collecte" in promo:
+        collecte = date_valide(promo.get("collecte"))
+        if collecte is None:
+            problemes.append("date de collecte illisible")
+        else:
+            releve = date_valide(promo.get("maj"))
+            if releve is not None and releve > collecte:
+                problemes.append("relevé daté après la collecte")
     items = promo.get("items")
     if not isinstance(items, list) or not items:
         return problemes + ["aucun article"]

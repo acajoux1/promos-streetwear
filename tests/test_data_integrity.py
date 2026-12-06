@@ -2,12 +2,14 @@ import json
 import os
 import re
 import unittest
+from datetime import datetime
 
 from promo import RACINE
 from promo.size_prices import build_size_index, offer_size_key
 
 PARIS = RACINE / "data" / "prix_tailles.json"
 INDEX = RACINE / "data" / "tailles_index.json"
+PROMOS = RACINE / "data" / "promos.json"
 
 
 def charger(chemin):
@@ -75,6 +77,25 @@ class TestIntegriteDonnees(unittest.TestCase):
                        if " / " in variante["taille"] else "")
                 self.assertNotIn(cle, vus, "taille en double pour %s" % lien)
                 vus.add(cle)
+
+
+@unittest.skipUnless(os.path.exists(PROMOS), "données promos.json absentes")
+class TestDateDuReleve(unittest.TestCase):
+    """`maj` date le dernier relevé complet, `collecte` la dernière tentative.
+
+    Les deux sont publiés : un site frais les a égaux, un relevé partiel garde
+    `maj` en arrière. `maj` ne peut jamais être plus récent que la tentative.
+    """
+
+    def test_maj_pas_plus_recent_que_la_collecte(self):
+        promo = charger(PROMOS)
+        self.assertTrue(promo.get("maj"))
+        collecte = promo.get("collecte")  # absent des relevés antérieurs
+        if collecte is None:
+            self.skipTest("relevé publié avant l'ajout de `collecte`")
+        maj = datetime.strptime(str(promo["maj"])[:19], "%Y-%m-%dT%H:%M:%S")
+        tentative = datetime.strptime(str(collecte)[:19], "%Y-%m-%dT%H:%M:%S")
+        self.assertLessEqual(maj, tentative)
 
 
 @unittest.skipUnless(os.path.exists(PARIS) and os.path.exists(INDEX),

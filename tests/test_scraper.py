@@ -3,6 +3,43 @@ import unittest
 from promo import scraper
 
 
+class TestDatePubliee(unittest.TestCase):
+    """`maj` ne doit dater que les relevés réellement complets.
+
+    Quand une boutique ne répond pas, ses anciens prix sont republiés : les
+    dater de l'heure du passage ferait passer du vieux pour du frais.
+    """
+
+    ANCIEN = "2026-12-01T09:32:31Z"
+    TENTATIVE = "2026-12-06T06:17:52Z"
+
+    def test_releve_complet_avance_la_date(self):
+        statut = {"A": {"ok": True}, "B": {"ok": True}}
+        self.assertTrue(scraper.releve_complet(statut, ["A", "B"]))
+        self.assertEqual(
+            scraper.date_publiee(self.ANCIEN, self.TENTATIVE, True), self.TENTATIVE)
+
+    def test_une_boutique_muette_garde_la_date_du_dernier_releve_complet(self):
+        statut = {"A": {"ok": True}, "B": {"ok": False}}
+        self.assertFalse(scraper.releve_complet(statut, ["A", "B"]))
+        self.assertEqual(
+            scraper.date_publiee(self.ANCIEN, self.TENTATIVE, False), self.ANCIEN)
+
+    def test_toutes_les_boutiques_muettes_gardent_la_date(self):
+        statut = {"A": {"ok": False}, "B": {"ok": False}}
+        self.assertFalse(scraper.releve_complet(statut, ["A", "B"]))
+        self.assertEqual(
+            scraper.date_publiee(self.ANCIEN, self.TENTATIVE, False), self.ANCIEN)
+
+    def test_premier_passage_en_echec_publie_la_tentative(self):
+        self.assertEqual(scraper.date_publiee(None, self.TENTATIVE, False),
+                         self.TENTATIVE)
+
+    def test_boutique_absente_du_statut_compte_comme_muette(self):
+        self.assertFalse(scraper.releve_complet({"A": {"ok": True}}, ["A", "B"]))
+        self.assertFalse(scraper.releve_complet({}, []))
+
+
 class TestChoixOffre(unittest.TestCase):
     def test_prix_barre_vient_de_la_meme_variante(self):
         variantes = [

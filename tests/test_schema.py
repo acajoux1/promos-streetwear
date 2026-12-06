@@ -39,6 +39,23 @@ class TestPromos(unittest.TestCase):
     def test_aucun_article(self):
         self.assertTrue(schema.valider_promos(promo([])))
 
+    def test_collecte_posterieure_au_releve(self):
+        p = promo()
+        p["collecte"] = "2026-11-26T10:30:00Z"
+        self.assertEqual(schema.valider_promos(p), [])
+
+    def test_releve_date_apres_la_collecte(self):
+        p = promo()
+        p["collecte"] = "2026-11-26T09:00:00Z"
+        self.assertTrue(any("après la collecte" in probleme
+                            for probleme in schema.valider_promos(p)))
+
+    def test_collecte_illisible(self):
+        p = promo()
+        p["collecte"] = "hier"
+        self.assertTrue(any("collecte illisible" in probleme
+                            for probleme in schema.valider_promos(p)))
+
 
 class TestIndex(unittest.TestCase):
     def test_index_valide(self):

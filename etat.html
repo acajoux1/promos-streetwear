@@ -73,7 +73,11 @@ noms.forEach(function(n){total+=(b[n].n||0);if(b[n].alerte)ko++});
    déjà la date, le compte et la prochaine collecte. */
 etat=etat||{};
 var quand=etat.maj||sante.maj||"";
-var h='<p class="s" style="margin:16px 0 4px">Dernier relevé : <b>'+esc(fdate(quand))+'</b> · '+esc(age(quand))+' · '+(etat.articles||total)+' articles · '+(ko?ko+" boutique"+(ko>1?"s":"")+" en échec":"toutes les boutiques ont répondu")+'</p>';
+var h='<p class="s" style="margin:16px 0 4px">Dernier relevé complet : <b>'+esc(fdate(quand))+'</b> · '+esc(age(quand))+' · '+(etat.articles||total)+' articles · '+(ko?ko+" boutique"+(ko>1?"s":"")+" en échec":"toutes les boutiques ont répondu")+'</p>';
+/* Une tentative peut avoir lieu sans ramener de données neuves (boutique
+   muette) : les prix restent datés du dernier relevé complet, la tentative est
+   annoncée à part pour que la panne se voie. */
+if(etat.collecte&&etat.collecte!==quand)h+='<p class="s" style="margin:0 0 4px">Dernière tentative : '+esc(fdate(etat.collecte))+' · '+esc(age(etat.collecte))+'</p>';
 if(etat.prochaine_collecte)h+='<p class="s" style="margin:0 0 4px">Prochaine collecte attendue : '+esc(fdate(etat.prochaine_collecte))+'</p>';
 var e=(desc&&desc._etat)||{};
 if(e.dernier_code){

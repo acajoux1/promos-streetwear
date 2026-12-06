@@ -695,15 +695,21 @@ function openAlertsFromPanel(){hidePanel();openAlerts()}
 function showWarn(j){
 var msgs=[];
 var st=j.statut||{};
+var muettes=[];
 Object.keys(st).forEach(function(k){
-if(st[k].ok===false)msgs.push(k+" n’a pas pu être mis à jour (données du "+fdate(st[k].depuis)+")");
+if(st[k].ok===false){muettes.push(k);msgs.push(k+" n’a pas pu être mis à jour (données du "+fdate(st[k].depuis)+")")}
 });
 /* Même seuil que le chien de garde (3 h) : entre 3 h et 40 h, la page
    affichait « Mis à jour … · Auto 1h » sans réserve alors que le site était
    figé. Au-delà de 6 h, les prix sont explicitement datés. */
 var age=(Date.now()-new Date(j.maj).getTime())/3600000;
 var heures=Math.max(1,Math.round(age));
-if(age>3)msgs.push("Données anciennes ("+heures+" h) : la mise à jour automatique semble en panne");
+/* `maj` date le dernier relevé complet : une boutique muette fige la date
+   sans que la collecte soit en panne, il faut le dire autrement. */
+if(age>3){
+if(muettes.length)msgs.push("Dernier relevé complet il y a "+heures+" h : "+muettes.join(", ")+(muettes.length>1?" n’ont":" n’a")+" pas répondu depuis");
+else msgs.push("Données anciennes ("+heures+" h) : la mise à jour automatique semble en panne");
+}
 if(age>6)msgs.push("Prix relevés il y a "+heures+" h : à vérifier chez la boutique avant d’acheter");
 var w=$("warn");
 if(msgs.length){w.style.display="";w.innerHTML="⚠ "+msgs.map(esc).join("<br>⚠ ")}
@@ -1020,7 +1026,8 @@ D.forEach(function(x){if(!p[x.lien])NEWS[x.lien]=1});
 var d=new Date(j.maj);
 var ageMaj=Math.max(0,(Date.now()-d.getTime())/3600000);
 var relMaj=ageMaj<1?"moins d’une heure":(ageMaj<24?"il y a "+Math.round(ageMaj)+" h":"il y a "+Math.round(ageMaj/24)+" j");
-$("maj").textContent="Mis à jour le "+d.toLocaleDateString("fr-FR")+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" · "+relMaj;
+var enPanne=Object.keys(j.statut||{}).filter(function(k){return j.statut[k].ok===false}).length;
+$("maj").textContent="Dernier relevé complet le "+d.toLocaleDateString("fr-FR")+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" · "+relMaj+(enPanne?" · "+enPanne+" boutique"+(enPanne>1?"s":"")+" en échec":"");
 if(!isAuto){
 var bs=[];D.forEach(function(x){if(bs.indexOf(x.boutique)<0)bs.push(x.boutique)});
 bs.forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b;$("boutique").appendChild(o)});
