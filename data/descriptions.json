@@ -1,23 +1,341 @@
 {
  "_etat": {
-  "couverture_top": 0.027,
-  "dernier_code": "panne",
-  "derniere_reussite": "2026-12-01T08:29:18+00:00",
-  "notes": 9,
-  "panne_code": null,
-  "panne_depuis": "2026-12-03T08:32:34+00:00",
-  "panne_fournisseur": "Gemini",
+  "couverture_top": 1.0,
+  "dernier_code": "ok",
+  "derniere_reussite": "2026-12-06T14:05:46+00:00",
+  "fournisseur": "Z.ai",
+  "notes": 309,
   "repli": true
  },
- "_maj": "2026-12-01T08:29:18+00:00",
+ "_maj": "2026-12-06T14:05:46+00:00",
  "items": {
+  "https://dimension-stores.com/products/001fwh701001-org-a": {
+   "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
+   "t": "2026-12-06T14:10:27+00:00"
+  },
+  "https://dimension-stores.com/products/10808971-69758": {
+   "d": "Sac à main Travel Line MM en cuir beige, silhouette classique avec chaîne métallique. Pièce emblématique de la maroquinerie Chanel, alliant fonctionnalité et élégance intemporelle.",
+   "t": "2026-12-06T14:12:46+00:00"
+  },
+  "https://dimension-stores.com/products/1203a961-101": {
+   "d": "La silhouette iconique des Gel-Kayano revisitée par JJJJound, avec un mélange de cuir et de mesh dans des tons blancs et bleus. Cette collaboration maintient l'ADN technique d'Asics tout en adoptant une esthétique minimaliste distinctive.",
+   "t": "2026-12-06T14:12:05+00:00"
+  },
+  "https://dimension-stores.com/products/136027-133": {
+   "d": "La silhouette iconique Air Jordan 5 revisitée pour les Jeux Olympiques de 2016, en cuir et mesh avec la caractéristique semelle translucide et la lacière élastique. Un hommage au patrimote sportif avec les couleurs emblématiques du drapeau américain.",
+   "t": "2026-12-06T14:11:45+00:00"
+  },
+  "https://dimension-stores.com/products/1431871-68066": {
+   "d": "Pochette en cuir bordeaux de Cartier, silhouette compacte avec détails métalliques emblématiques. Pièce iconique de la maroquinerie française, alliant savoir-faire artisanal et élégance intemporelle.",
+   "t": "2026-12-06T14:10:11+00:00"
+  },
+  "https://dimension-stores.com/products/14cmpa131a-005694g": {
+   "d": "Pantalon cargo CP Company en noir avec coupe Ergonomic Fit. Matière technique typique de la marque, avec multiples poches fonctionnelles.",
+   "t": "2026-12-06T14:16:54+00:00"
+  },
+  "https://dimension-stores.com/products/183c432a4462": {
+   "d": "Bomber reversible Dior en nylon technique, coupe Oblique. Pièce emblématique de la ligne streetwear, reconnaissable à son motif Oblique discret.",
+   "t": "2026-12-06T14:10:16+00:00"
+  },
+  "https://dimension-stores.com/products/1a8pua": {
+   "d": "Sneaker Louis Vuitton Trainer Monogram Noir, silhouette sportive revisitant le motif iconique. Cuir et nylon pour un équilibre entre héritage et modernité.",
+   "t": "2026-12-06T14:09:23+00:00"
+  },
+  "https://dimension-stores.com/products/1a8wb9": {
+   "d": "Sneaker signature Louis Vuitton en toile blanche avec logo contrasté. Silhouette minimaliste revisitant le sportswear luxueux de la maison.",
+   "t": "2026-12-06T14:06:48+00:00"
+  },
+  "https://dimension-stores.com/products/1a9ada": {
+   "d": "Sneaker LV Trainer Black White Signature 54 de Louis Vuitton, silhouette emblématique en cuir avec signature monogramme, marque l'évolution du style sportif de la maison.",
+   "t": "2026-12-06T14:09:11+00:00"
+  },
+  "https://dimension-stores.com/products/1a9jer": {
+   "d": "Sneaker Louis Vuitton Runner Tatic Green, silhouette sportive revisitée en cuir verni vert, signature de la maison dans l'univers lifestyle.",
+   "t": "2026-12-06T14:09:13+00:00"
+  },
+  "https://dimension-stores.com/products/1a9jhb-1a9jhf": {
+   "d": "Sneaker Louis Vuitton en cuir gris, silhouette basse avec design minimaliste. Pièce emblématique de la maison, alliant savoir-faire artisanal et esthétique contemporaine.",
+   "t": "2026-12-06T14:13:33+00:00"
+  },
+  "https://dimension-stores.com/products/1a9uoc": {
+   "d": "Sneaker Louis Vuitton Runner Tatic Moka, silhouette sportive en cuir moka avec détails signature. Pièce emblématique de la collection streetwear de la maison.",
+   "t": "2026-12-06T14:16:24+00:00"
+  },
+  "https://dimension-stores.com/products/1aa6t1": {
+   "d": "Sneakers Louis Vuitton en cuir et mesh, silhouette athlétique avec détails signature de la maison. Pièce emblématique de la ligne streetwear de la marque.",
+   "t": "2026-12-06T14:06:46+00:00"
+  },
+  "https://dimension-stores.com/products/1aa6x4-1aa6x3-1aa6x1-1aa6yk": {
+   "d": "Sneaker basse Louis Vuitton en cuir blanc avec détails bleus ciel, silhouette minimaliste emblématique de la marque.",
+   "t": "2026-12-06T14:09:21+00:00"
+  },
+  "https://dimension-stores.com/products/1aarqh": {
+   "d": "Sneakers Louis Vuitton en toile beige et blanc, silhouette skate classique avec logo contrasté. Pièce emblématique de l'entrée de la maison dans le streetwear.",
+   "t": "2026-12-06T14:06:43+00:00"
+  },
+  "https://dimension-stores.com/products/1abnis": {
+   "d": "Sneaker Louis Vuitton en cuir blanc avec signature vert pomme, silhouette sportive emblématique de la maison. Pièce signature réinterprétant le style urbain avec le savoir-faire artisanal de la marque.",
+   "t": "2026-12-06T14:09:16+00:00"
+  },
   "https://dimension-stores.com/products/1ac520": {
    "d": "Silhouette de skate à lâche, cuir vert profond avec l'insigne LV en relief. Accessoire iconique des collections récentes de Louis Vuitton, jouant sur le contraste entre le luxe et l'urbain.",
    "t": "2026-12-01T08:29:20+00:00"
   },
+  "https://dimension-stores.com/products/1adf58": {
+   "d": "Sneakers Louis Vuitton en denim gris et blanc, silhouette sportive réinterprétée par la maison. Détail signature de la marque sur cette version décontractée de la Trainer.",
+   "t": "2026-12-06T14:09:19+00:00"
+  },
+  "https://dimension-stores.com/products/1adg87": {
+   "d": "Sneakers en cuir noir avec semelle vulcanisée, design épuré inspiré du skateboard. Pièce emblématique de la collection streetwear de la maison parisienne.",
+   "t": "2026-12-06T14:13:31+00:00"
+  },
+  "https://dimension-stores.com/products/2eg293-3kzu-f0004": {
+   "d": "Sneakers Prada Cloudbust thunder knit en coloris Danube Blue, silhouette sportive avec technologie thunder knit et emblème Prada discret.",
+   "t": "2026-12-06T14:11:06+00:00"
+  },
+  "https://dimension-stores.com/products/2x10b671q-01ec": {
+   "d": "T-shirt blanc Celine avec logo dégradé. Coupe standard en coton, signature minimaliste de la maison.",
+   "t": "2026-12-06T14:10:48+00:00"
+  },
+  "https://dimension-stores.com/products/2x10b671q-09me": {
+   "d": "Tissu coton avec dégradé du logo Celine. Coupe droite, emblématique de l'esthétique minimaliste de la maison.",
+   "t": "2026-12-06T14:10:57+00:00"
+  },
+  "https://dimension-stores.com/products/2x10b671q-09me-1": {
+   "d": "Tissu coton avec estampage dégradé du logo Celine. Coupe ample, signature minimaliste de la maison revisitée.",
+   "t": "2026-12-06T14:10:55+00:00"
+  },
+  "https://dimension-stores.com/products/2x10b71q-38no": {
+   "d": "Tissu coton épais avec dégradé subtil du logo Celine. Silhouette ample, signature de la maison depuis 2018.",
+   "t": "2026-12-06T14:10:51+00:00"
+  },
+  "https://dimension-stores.com/products/2x681671q-01cc": {
+   "d": "T-shirt blanc en coton avec logo Celine, coupe ample classique. Pièce emblématique de la griffe, minimaliste et reconnaissable.",
+   "t": "2026-12-06T14:10:53+00:00"
+  },
+  "https://dimension-stores.com/products/304292-402": {
+   "d": "La Nike SB Dunk Low Diamond Supply Co. propose une silhouette emblématique en cuir premium avec détails contrastants. Cette collaboration historique entre Nike et le magasin new-yorkais incarne l'union du skate et de la mode street.",
+   "t": "2026-12-06T14:15:45+00:00"
+  },
+  "https://dimension-stores.com/products/308497-060-408452-060-bq7669-060-bq7670-060": {
+   "d": "La silhouette iconique des Air Jordan 4 revisitée dans le coloris Bred emblématique. Cuir premium avec détails mesh et semelle amortie, héritage du design de 1989.",
+   "t": "2026-12-06T14:18:36+00:00"
+  },
+  "https://dimension-stores.com/products/308497-117": {
+   "d": "La silhouette emblématique Air Jordan 4 revisitée en version Motorsports, avec son design distinctif et son amorti réactif, rappelant l'héritage de la marque dans le sport automobile.",
+   "t": "2026-12-06T14:17:22+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yao-h061": {
+   "d": "Sneakers Dior B22 Yellow Red, silhouette sportive revisitant le style de la marque. Matériaux premium et coloris contrastés typiques de l'esthétique contemporaine de la maison.",
+   "t": "2026-12-06T14:09:01+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yap-h963": {
+   "d": "Sneakers Dior B22 Black Red, silhouette emblématique du luxe revisité, cuir noir et détails rouges signature de la maison.",
+   "t": "2026-12-06T14:06:30+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yee-h969": {
+   "d": "Sneakers Dior B22 Black Grey, silhouette sportive en cuir et mesh, détails contrastés typiques de l'esthétique contemporaine de la maison.",
+   "t": "2026-12-06T14:08:39+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yix-h963": {
+   "d": "Sneakers Dior B22 Reflective Black en cuir noir avec détails réfléchissants. Silhouette emblématique de la marque, revisitation contemporaine du style sportif de luxe.",
+   "t": "2026-12-06T14:12:54+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yiz-h161": {
+   "d": "Sneakers Dior B22 Green Silver en cuir avec détails argentés. Silhouette emblématique de la marque, revisitée dans une teinte verte distinctive.",
+   "t": "2026-12-06T14:08:51+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yjg-h000": {
+   "d": "Sneakers Dior B22 en gris et blanc, silhouette sportive réinterprétée par la maison. Matériaux premium et design épuré signature de la marque.",
+   "t": "2026-12-06T14:08:36+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yka-h062": {
+   "d": "Sneakers Dior B22 en cuir blanc avec inserts orange, silhouette sportswear réinterprétée par la maison parisienne. Élégance technique et signature colorée caractéristique de la collection masculine.",
+   "t": "2026-12-06T14:08:56+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231ykb-h069": {
+   "d": "Sneakers Dior B22 en gris rose pâle, silhouette sportswear revisitant le style running. Cuir de qualité avec détails signature de la maison, héritage de l'expertise du luxe dans le domaine du sneaker.",
+   "t": "2026-12-06T14:10:14+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231ykb-h561": {
+   "d": "Sneakers Dior B22 Yellow Blue, silhouette sportive revisitée avec coloris contrasté jaune et bleu. Matériaux premium et design signature de la maison, héritage de l'expertise footwear du luxe.",
+   "t": "2026-12-06T14:08:59+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231ykb-h661": {
+   "d": "Sneakers Dior B22 en toile et cuir khaki pistache, silhouette épurée typique de la ligne masculine. Édition limitée représentative de l'approche minimaliste de la maison depuis 2021.",
+   "t": "2026-12-06T14:19:03+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231ykc-h565": {
+   "d": "Sneakers Dior B22 Blue Deep Green, silhouette sportive revisitant le style de la marque. Matériaux premium et design épuré pour cette édition limitée.",
+   "t": "2026-12-06T14:19:05+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231ykc-h663": {
+   "d": "Sneakers Dior B22 en toile et cuir, silhouette sportive revisitée. Signature de la maison sur le côté, coloris kaki orange contrastant.",
+   "t": "2026-12-06T14:07:43+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231ykd-h960": {
+   "d": "Sneakers Dior B22 Black/White, silhouette sportive reprise par la maison, en cuir et nylon technique. Édition signature aux couleurs contrastées, héritière de l'ADN streetwear de la marque.",
+   "t": "2026-12-06T14:08:45+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yoyo-h065": {
+   "d": "Sneakers Dior B22 en toile bleue avec détails tricolores. Silhouette sportive revisitée dans l'héritage de la maison.",
+   "t": "2026-12-06T14:06:38+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yrk-h267": {
+   "d": "Sneakers Dior B22 Yellow White Ebony Camel, silhouette sportive rehaussée de cuir et d'élégance, signature de l'expertise marquière dans le streetwear de luxe.",
+   "t": "2026-12-06T14:12:58+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yrk-h865": {
+   "d": "Sneakers Dior B22 aux couleurs tricolores, silhouette sportive revisitée par la maison. Matériaux premium et design signature pour une pièce iconique de la collection lifestyle.",
+   "t": "2026-12-06T14:06:41+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yxx-h769-3sn231yxx769415": {
+   "d": "Sneakers Dior B22 en cuir violet et noir, silhouette sport-chic emblématique de la marque. Détail signature de la semelle crème, héritage du design iconique de la collection B22.",
+   "t": "2026-12-06T14:06:35+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yxx-h861": {
+   "d": "Sneakers Dior B22 Lavender Cream en toile et cuir, silhouette emblématique revisitée avec une teinte lavande distinctive. Pièce signature de la collection lifestyle de la maison, alliant savoir-faire artisanal et design contemporain.",
+   "t": "2026-12-06T14:07:18+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yxx-h865": {
+   "d": "Sneakers Dior B22 White Blue, silhouette sportive en cuir blanc avec détails bleus. Modèle emblématique de la collection masculine, alliant héritage et innovation technique.",
+   "t": "2026-12-06T14:08:53+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231zcq-h561": {
+   "d": "Sneakers Dior B22 Blue Yellow, silhouette sportive en cuir avec contraste bleu-jaune. Édition limitée dans l'héritage de la ligne masculine Dior B.",
+   "t": "2026-12-06T14:06:33+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231zkz-h365": {
+   "d": "Sneakers Dior B22 en toile rose fluo violet avec semelle épaisse. Silhouette sportive revisitée dans l'esthétique streetwear de la marque.",
+   "t": "2026-12-06T14:12:56+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231zng-h969-3sn231zng969-3sn231zng96944": {
+   "d": "Sneakers Dior B22 Black Silver, silhouette sportive revisitant le style de la marque avec un mélange de noir et d'argent. Matériaux premium et design minimaliste caractéristique de l'esthétique contemporaine de Dior.",
+   "t": "2026-12-06T14:11:24+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231zrz-h865": {
+   "d": "Sneakers Dior B22 en maille technique bleu, argent et blanc. Silhouette minimaliste avec détails de la signature de la marque, emblématique de l'esthétique contemporaine de la maison.",
+   "t": "2026-12-06T14:08:48+00:00"
+  },
+  "https://dimension-stores.com/products/3sn249yjp-h069": {
+   "d": "Sneakers Dior B23 Low Top Logo Oblique en cuir avec logo oblique, silhouette basse emblématique de la ligne streetwear de la maison.",
+   "t": "2026-12-06T14:09:03+00:00"
+  },
   "https://dimension-stores.com/products/3sn272zij-h068": {
    "d": "Silhouette basse et volume galbé, la B27 Low Oblique Galaxy White dévoile un cuir verni blanc éclatant. Une signature Dior revisitée, fluide et audacieuse.",
    "t": "2026-11-25T13:59:53+00:00"
+  },
+  "https://dimension-stores.com/products/3sn272zij-h861": {
+   "d": "Sneakers Dior B27 Low en cuir avec imprimé oblique gris et beige. Silhouette emblématique revisitée avec signature distinctive de la maison.",
+   "t": "2026-12-06T14:11:00+00:00"
+  },
+  "https://dimension-stores.com/products/3sn272zir-h165": {
+   "d": "Sneakers Dior B27 Faible Gris Blanc, silhouette emblématique revisitéée en cuir et nylon, signature du luxe minimaliste de la maison.",
+   "t": "2026-12-06T14:17:40+00:00"
+  },
+  "https://dimension-stores.com/products/3sn272zir-h965": {
+   "d": "Sneakers Dior B27 Low en cuir noir et beige, silhouette basse avec semelle épaisse. Pièce iconique de la gamme streetwear de la maison, fusionnant luxe et sportswear.",
+   "t": "2026-12-06T14:07:47+00:00"
+  },
+  "https://dimension-stores.com/products/3sn279zan44042": {
+   "d": "Collaboration entre Dior et Stone Island, la B30 Dark Pink présente une silhouette de sneaker en cuir avec détail de la signature thermosensible de Stone Island. Pièce emblématique de la fusion entre luxe et streetwear.",
+   "t": "2026-12-06T14:13:13+00:00"
+  },
+  "https://dimension-stores.com/products/3sn279zma-h161": {
+   "d": "Sneakers Dior B30 Cream, silhouette réinterprétée de la basket emblématique en cuir souple, détail signature sur le talon.",
+   "t": "2026-12-06T14:13:00+00:00"
+  },
+  "https://dimension-stores.com/products/3sn279zmb-h969": {
+   "d": "Dior B30 Noir : silhouette réinterprétée de la B30 classique en cuir noir lisse, détail signature sur le talon, héritage de l'expertise marquière dans le luxe sportif.",
+   "t": "2026-12-06T14:13:05+00:00"
+  },
+  "https://dimension-stores.com/products/3sn279znd-h000": {
+   "d": "Sneakers Dior B30 White en toile blanche avec semelle épaisse, signature du style streetwear de la maison depuis sa réinterprétation des baskets classiques.",
+   "t": "2026-12-06T14:09:06+00:00"
+  },
+  "https://dimension-stores.com/products/3sn279zrb-h568": {
+   "d": "Sneakers Dior B30 Reflective CD30 Blue Grey, silhouette réinterprétée avec détails réfléchis, marquant l'évolution du design iconique de la maison.",
+   "t": "2026-12-06T14:13:07+00:00"
+  },
+  "https://dimension-stores.com/products/3sn279zrd-h680": {
+   "d": "Sneakers Dior B30 Kaki en cuir, silhouette sport réinterprétée avec signature contrastée. Pièce emblématique de la ligne streetwear de la maison.",
+   "t": "2026-12-06T14:13:03+00:00"
+  },
+  "https://dimension-stores.com/products/3sn279zyk-h882": {
+   "d": "Sneakers Dior B30 Silver Dark Grey, silhouette réinterprétée de la basket emblématique avec un upper en cuir gris anthracite et semelle épaisse signature.",
+   "t": "2026-12-06T14:13:10+00:00"
+  },
+  "https://dimension-stores.com/products/433c529b1581-c503": {
+   "d": "Chemise Dior Bleu Ciel en coton, coupe standard avec logo brodé sur la poitrine. Pièce signature de la ligne streetwear de la maison.",
+   "t": "2026-12-06T14:11:22+00:00"
+  },
+  "https://dimension-stores.com/products/517319w07u01000": {
+   "d": "Sneakers Balenciaga Speed Trainer avec lacets, silhouette distinctive en cuir noir et blanc. Pièce iconique de la marque, reconnaissable à son design épuré et technologique.",
+   "t": "2026-12-06T14:10:42+00:00"
+  },
+  "https://dimension-stores.com/products/528892-drw00-9522": {
+   "d": "Sneakers Rhyton de Gucci avec logo vintage. Silhouette rétro en cuir, emblématique de l'héritage de la maison.",
+   "t": "2026-12-06T14:07:49+00:00"
+  },
+  "https://dimension-stores.com/products/530351w05g01000": {
+   "d": "Sneakers Speed Trainer de Balenciaga en cuir noir avec inserts rouges. Silhouette distinctive emblématique de l'esthétique contemporaine de la marque.",
+   "t": "2026-12-06T14:16:16+00:00"
+  },
+  "https://dimension-stores.com/products/538416-700": {
+   "d": "Sneakers Nike Air Max 95 en coloris wheat, silhouette emblématique avec son design inspiré de l'anatomie. Technologie Air Max visible à l'arrière, marque d'une innovation récurrente chez Nike.",
+   "t": "2026-12-06T14:15:29+00:00"
+  },
+  "https://dimension-stores.com/products/553558-034-553560-034": {
+   "d": "La Air Jordan 1 Low Crimson Tint adopte la silhouette classique rétro avec un upper en cuir souple et détail perforé. Cette version low incarne l'héritage Jordan avec une teinte distinctive qui renforce son statut de pièce iconique.",
+   "t": "2026-12-06T14:18:57+00:00"
+  },
+  "https://dimension-stores.com/products/553558-174": {
+   "d": "La silhouette basse de la Air Jordan 1 Low Aquatone présente un cuir texturé dans des tons aquatiques, rappelant les premières coloris de la Jordan Brand. Ce modèle réinterprète l'icônaire avec une approche plus décontractée tout en conservant l'ADN de la série.",
+   "t": "2026-12-06T14:10:06+00:00"
+  },
+  "https://dimension-stores.com/products/554724-078-554725-078-640734-078-640735-078": {
+   "d": "La silhouette emblématique Air Jordan 1 revisité en version Mid avec un mélange de cuir et de mesh. La coloris Smoke Grey Anthracite offre une interprétation contemporaine du modèle iconique.",
+   "t": "2026-12-06T14:12:12+00:00"
+  },
+  "https://dimension-stores.com/products/555088-026-575441-026": {
+   "d": "La silhouette iconique des Air Jordan 1 Retro High OG Top 3 revisite le modèle emblématique avec un mélange de cuirs premium et de détails distinctifs, fidèle à l'héritage de Jordan Brand.",
+   "t": "2026-12-06T14:18:30+00:00"
+  },
+  "https://dimension-stores.com/products/555088-028-575441-028": {
+   "d": "La silhouette emblématique de Jordan revisitée avec un design inspiré du panneau cassé de 1985. Cuir premium et détails rétro pour un modèle collector qui rend hommage à l'histoire de la marque.",
+   "t": "2026-12-06T14:11:09+00:00"
+  },
+  "https://dimension-stores.com/products/555088-063-aq2664-063-575441-063-aq2665-063": {
+   "d": "Jordan Air Jordan 1 Retro High OG Patent Bred, silhouette emblématique en cuir verni noir et rouge, détail signature de la Nike Air sur la semelle, réédition respectant l'héritage de la légende du basketball.",
+   "t": "2026-12-06T14:12:18+00:00"
+  },
+  "https://dimension-stores.com/products/555088-134-575441-134-aq2665-134-aq2664-134": {
+   "d": "Sneakers Jordan Air Jordan 1 Retro High silhouette emblématique en cuir blanc avec accents université bleu et noir. Détails rétro fidèle au modèle original de 1985, icône de la culture sneaker.",
+   "t": "2026-12-06T14:14:56+00:00"
+  },
+  "https://dimension-stores.com/products/555088-161-575441-161-aq2664-161-aq2665-161": {
+   "d": "La silhouette emblématique de la Jordan Air 1 revisitée en cuir premium avec coloris Heritage. Un modèle iconique qui incarne l'héritage du basket et l'influence culturelle de la marque.",
+   "t": "2026-12-06T14:12:15+00:00"
+  },
+  "https://dimension-stores.com/products/555088-404-575441-404-aq2664-404-aq2665-404": {
+   "d": "La silhouette iconique de la Jordan 1 Retro High OG revisitéée dans un coloris Dark Marina Blue. Un classique revisité qui conserve l'ADN fondateur de la Jordan Brand avec son cuir premium et son design emblématique.",
+   "t": "2026-12-06T14:11:34+00:00"
+  },
+  "https://dimension-stores.com/products/580603-004": {
+   "d": "La silhouette basse des Air Jordan Son of Mars Low Grey Cement reprend l'esthétique rétro de la lignée Jordan avec son mélange de cuir et de nubuck. Ce modèle incarne l'héritage de la marque tout en adoptant une approche contemporaine du design iconique.",
+   "t": "2026-12-06T14:12:37+00:00"
+  },
+  "https://dimension-stores.com/products/583d182a3010": {
+   "d": "Pantalons en denim blanc, coupe slim signature Dior. Collaboration avec Hylton Nel pour une édition limitée, reprenant l'ADN tailleur de la maison.",
+   "t": "2026-12-06T14:11:47+00:00"
+  },
+  "https://dimension-stores.com/products/605942w05ge1015": {
+   "d": "Sneakers Balenciaga Speed Graffiti en toile blanche avec détails noirs et logo emblématique. Silhouette emblématique de la marque revisitée avec une estétique urbale distinctive.",
+   "t": "2026-12-06T14:05:51+00:00"
+  },
+  "https://dimension-stores.com/products/617214w2db11013": {
+   "d": "Sneakers Balenciaga Speed 2.0 Lace Up Black, silhouette épurée en cuir noir avec lacets techniques. Évolution contemporaine du modèle emblématique de la maison.",
+   "t": "2026-12-06T14:10:40+00:00"
   },
   "https://dimension-stores.com/products/630607-drw00-9522": {
    "d": "Silhouette de gabarit large et matériau synthétique, ces Rython Disk marquent l'entrée de Gucci dans le terrain de jeu de la sneaker urbaine.",
@@ -27,17 +345,661 @@
    "d": "Silhouette volumineuse et rétro, l'Air Max 98 Cool Grey Volt associe un gris mat au néon électrique. Un classique de la marque, revisité pour son côté futuriste.",
    "t": "2026-11-25T14:00:29+00:00"
   },
+  "https://dimension-stores.com/products/640744-011": {
+   "d": "Sneakers Nike Air Max 98 Vast Grey Fresh Mint. Silhouette emblématique avec unité Air Max visible, mélange de gris et de mint, signature du design rétro de la marque.",
+   "t": "2026-12-06T14:07:23+00:00"
+  },
   "https://dimension-stores.com/products/741512207": {
    "d": "Chemise Stone Island en coton éponge, coupe ajustée, fermeture boutonnée. Textures marquées par des lavages variés, signature Stone Island Shadow Project.",
    "t": "2026-11-30T07:39:43+00:00"
+  },
+  "https://dimension-stores.com/products/759986-070": {
+   "d": "Sneakers Nike Air Max 95 OG Néon 3M en cuir et mesh, silhouette iconique avec unité Air visible et détails réfléchissants. Pièce emblématique de l'histoire Nike, réinterprétation moderne du design original de 1995.",
+   "t": "2026-12-06T14:18:04+00:00"
+  },
+  "https://dimension-stores.com/products/761596-t1673-1070": {
+   "d": "Sweater en laine imprimé all-over, silhouette ample. Pièce emblématique de l'esthétique déconstructiviste de Balenciaga, signature du directeur créatif Demna.",
+   "t": "2026-12-06T14:12:39+00:00"
+  },
+  "https://dimension-stores.com/products/764235-tqvi5-1569": {
+   "d": "Tissu coton noir avec pochoir de campagne politique. Silhouette ample, signature du style déconstructiviste de Balenciaga depuis les années 2000.",
+   "t": "2026-12-06T14:08:34+00:00"
+  },
+  "https://dimension-stores.com/products/857692tpq384140": {
+   "d": "Veste Balenciaga en bleu marine, coupe oversized caractéristique de la marque. Détails minimalistes typiques de l'esthétique contemporaine de la maison.",
+   "t": "2026-12-06T14:06:14+00:00"
+  },
+  "https://dimension-stores.com/products/924462-800": {
+   "d": "La Nike Air Max 98 Cone revisite le design emblématique avec une silhouette épurée et un amorti visible caractéristique, incarnant l'héritage technologique de la marque dans un style contemporain.",
+   "t": "2026-12-06T14:15:32+00:00"
+  },
+  "https://dimension-stores.com/products/aa3830-002": {
+   "d": "Sneakers Nike Air Presto en collaboration Off-White, silhouette emblématique avec empiècements noirs et détails caractéristiques de la marque.",
+   "t": "2026-12-06T14:14:04+00:00"
+  },
+  "https://dimension-stores.com/products/aa3832-001": {
+   "d": "Sneaker Blazer Mid en cuir blanc avec détails noirs et semireversibles, signature de la collaboration entre Nike et Off-White.",
+   "t": "2026-12-06T14:11:29+00:00"
+  },
+  "https://dimension-stores.com/products/aa3832-700": {
+   "d": "Sneaker Blazer Mid en cuir blanc avec détails noirs et orange, silhouette emblématique revisitée par Off-Allow's Eve pour une édition limitée.",
+   "t": "2026-12-06T14:09:31+00:00"
+  },
+  "https://dimension-stores.com/products/aa7293-001-bv0852-001": {
+   "d": "Sneakers Nike Air Max 90 en collaboration Off-White, silhouette emblématique avec unité Air visible et détails caractéristiques de la marque.",
+   "t": "2026-12-06T14:13:54+00:00"
+  },
+  "https://dimension-stores.com/products/aa7293-100": {
+   "d": "Silhouette iconique Nike revisitée par Off-White avec son système Air Max visible et ses caractéristiques bandes orange. Sneakers premium mêlant héritage sportif et esthétique streetwear contemporain.",
+   "t": "2026-12-06T14:08:00+00:00"
+  },
+  "https://dimension-stores.com/products/aa7293-200-bv0852-200": {
+   "d": "Sneakers Nike Air Max 90 x Off-White 'Desert Ore' en cuir et mesh, avec la signature bandage orange et la semelle Air visible. Collaboration iconique entre Nike et Virgil Abloh, réinterprétation moderne d'un classique.",
+   "t": "2026-12-06T14:16:35+00:00"
+  },
+  "https://dimension-stores.com/products/aj2614-200": {
+   "d": "Sneakers Nike Air Max 97 avec camouflage tricolore, silhouette emblématique revisitée en édition limitée. Matières premium et amorti Air signature pour une fusion entre héritage et innovation.",
+   "t": "2026-12-06T14:18:06+00:00"
+  },
+  "https://dimension-stores.com/products/aj4219-400-bq1670-400-bq1670-400": {
+   "d": "Sneakers hybride Air Max 1/97 de Sean Wotherspoon, silhouette réinterprétée avec double semelle Air et mélange de cuirs. Collaboration emblématique pour la marque, fusionnant deux modèles iconiques dans un design vintage réinventé.",
+   "t": "2026-12-06T14:15:20+00:00"
+  },
+  "https://dimension-stores.com/products/aj4585-100": {
+   "d": "Sneakers Nike Air Max 97 Off-White, silhouette emblématique revisitée avec un design minimaliste et des lignes fluides. Matière premium et détails distinctifs caractéristiques de la collaboration entre Nike et Off-White.",
+   "t": "2026-12-06T14:05:48+00:00"
+  },
+  "https://dimension-stores.com/products/ao4606-001": {
+   "d": "Sneakers Nike Air Force 1 Low en collaboration Off-White, silhouette classique en cuir noir et blanc avec détails caractéristiques de la marque. Pièce iconique revisitée par Virgil Abloh, marquant l'histoire du streetwear contemporain.",
+   "t": "2026-12-06T14:07:57+00:00"
+  },
+  "https://dimension-stores.com/products/aq0818-148": {
+   "d": "La silhouette iconique de la Jordan 1 Retro High revisitée par Off-White dans un bleu universitaire distinctif. Ce modèle fusionne l'héritage du basket avec l'esthétique avant-gardiste de la marque italienne.",
+   "t": "2026-12-06T14:06:27+00:00"
+  },
+  "https://dimension-stores.com/products/aq2567-100": {
+   "d": "Sneakers Nike Air Max Tailwind 4 avec silhouette emblématique, mesh et cuir blancs, touches Volt et noir. Technologie Air Max visible à l'arrière, héritage des running des années 90.",
+   "t": "2026-12-06T14:11:27+00:00"
+  },
+  "https://dimension-stores.com/products/aq9129-001": {
+   "d": "La Air Jordan 4 Retro Frozen Moments arbore une silhouette emblématique en cuir premium avec détails réfléchis, rappelant un moment marquant de l'histoire de Jordan.",
+   "t": "2026-12-06T14:12:28+00:00"
   },
   "https://dimension-stores.com/products/aq9129-103": {
    "d": "Sneaker de la collection Air Jordan 4 Retro Seafoam, cette version rétro adopte une teinte pastel évoquant l'eau et rappelle le style néon des années 90. La silhouette en cuir renforcé se distingue par son mesh bleu pâle et son cache-œil jaune.",
    "t": "2026-11-30T07:40:01+00:00"
   },
+  "https://dimension-stores.com/products/aq9129-500": {
+   "d": "La Air Jordan 4 Retro Canyon Purple arbore une silhouette emblématique en cuir avec des détails rétro. Cette réinterprétation colorée perpétue l'héritage iconique de la Jordan Brand.",
+   "t": "2026-12-06T14:08:26+00:00"
+  },
+  "https://dimension-stores.com/products/at3854-001": {
+   "d": "Sneakers Nike Air Max Tailwind 4 silhouette running avec unité Air visible, cuir et mesh noir. Réinterprétation premium de la légère Tailwind des années 90.",
+   "t": "2026-12-06T14:18:08+00:00"
+  },
+  "https://dimension-stores.com/products/av3595-005": {
+   "d": "Sneakers Nike Shox TL Wolf en gris avec détails lime blast. Silhouette emblématique de la ligne Shox, technologie d'amortissement caractéristique.",
+   "t": "2026-12-06T14:15:47+00:00"
+  },
+  "https://dimension-stores.com/products/bq6472-031": {
+   "d": "La Air Jordan 1 Mid Altitude Green adopte la silhouette classique avec un upper en cuir et détail de Swoosh. Cette version mid s'inscrit dans l'héritage de la marque avec une couleur distinctive.",
+   "t": "2026-12-06T14:12:09+00:00"
+  },
+  "https://dimension-stores.com/products/bq6817-401": {
+   "d": "Dunk SB Low à silhouette classique en cuir perforé, inspirée des couleurs du golf. Détail signature Swoosh sur le côté, modèle emblématique de la ligne skate de Nike.",
+   "t": "2026-12-06T14:14:12+00:00"
+  },
+  "https://dimension-stores.com/products/bv0073-001": {
+   "d": "Sneaker hybride Nike x sacai avec double semelle Waffle et design dédoublé. Silhouette distinctive mêlant héritage running et esthétique avant-gardiste.",
+   "t": "2026-12-06T14:11:57+00:00"
+  },
+  "https://dimension-stores.com/products/bv0073-002-ch-1717": {
+   "d": "Sneakers hybrides Nike x sacai avec silhouette dédoublée et semelle Waffle en nylon noir. Collaboration iconique repensant les codes classiques de Nike avec une approche avant-gardiste.",
+   "t": "2026-12-06T14:14:19+00:00"
+  },
+  "https://dimension-stores.com/products/bv0073-100": {
+   "d": "Sacai x Nike LD Waffle en collaboration fusionnant silhouettes classiques avec dédoublement de détails. Matériaux mixtes et construction audacieuse marquant l'union des deux univers.",
+   "t": "2026-12-06T14:14:23+00:00"
+  },
+  "https://dimension-stores.com/products/bv0073-101": {
+   "d": "Collaboration Nike x sacai, silhouette dédoublée avec empeigne et semelle distinctes. Nylon blanc et détails techniques caractéristiques de la fusion entre les deux marques.",
+   "t": "2026-12-06T14:16:50+00:00"
+  },
+  "https://dimension-stores.com/products/bv0073-300": {
+   "d": "Collaboration sacai x Nike, silhouette dédoublée avec Swoosh asymétrique. Coloris Green Multi sur empeigne en nylon et cuir, semelle Waffle iconique réinterprétée.",
+   "t": "2026-12-06T14:14:21+00:00"
+  },
+  "https://dimension-stores.com/products/bv0073-301": {
+   "d": "Collaboration Nike x sacai, silhouette dédoublée en cuir et mesh vert sapin. Réinterprétation iconique de la LD Waffle avec design asymétrique et semelle Waffle distincte.",
+   "t": "2026-12-06T14:18:26+00:00"
+  },
+  "https://dimension-stores.com/products/bv0073-400": {
+   "d": "Collaboration Nike x sacai revisitant la silhouette LD Waffle avec double Swoosh et semelle intercalaire dédoublée. Version multicolore affirmant l'audace esthétique de la collection.",
+   "t": "2026-12-06T14:16:48+00:00"
+  },
+  "https://dimension-stores.com/products/bv1300-106": {
+   "d": "La silhouette iconique Air Jordan 1 Retro High dans une version collaborative Union Los Angeles Black Toe, mêlant cuir et nubuck pour un rendu texturé, marquant une étape distinctive dans l'histoire de la Jordan Brand.",
+   "t": "2026-12-06T14:19:00+00:00"
+  },
+  "https://dimension-stores.com/products/cd0461-016": {
+   "d": "La Air Jordan 1 Retro High Satin Black Toe revisite le modèle emblématique avec un satin noir sur le bout, conservant la silhouette iconique et l'ADN de la Jordan Brand.",
+   "t": "2026-12-06T14:17:09+00:00"
+  },
+  "https://dimension-stores.com/products/cd0461-100-cu0449-100-cu0450-100": {
+   "d": "La Air Jordan 1 Retro High Tie Dye arbore une silhouette haute avec un motif tie-dye caractéristique. Cette édition réinterprète le modèle iconique dans une version colorée et audacieuse, fidèle à l'ADN de Jordan.",
+   "t": "2026-12-06T14:07:37+00:00"
+  },
+  "https://dimension-stores.com/products/cd6578-006": {
+   "d": "La Air Jordan 1 Retro High OG Defiant SB NYC to Paris présente une silhouette emblématique en cuir premium avec un détail contrasté rendant hommage à la culture skate new-yorkaise et parisienne, pièce iconique de l'histoire Jordan Brand.",
+   "t": "2026-12-06T14:16:04+00:00"
+  },
+  "https://dimension-stores.com/products/cj0546-100": {
+   "d": "Sneakers Nike Shox TL en collaboration Comme des Garçons, silhouette emblématique avec amorti Shox visible, édition blanche exclusive pour Dimension Stores.",
+   "t": "2026-12-06T14:07:28+00:00"
+  },
+  "https://dimension-stores.com/products/ck5692-600": {
+   "d": "La silhouette emblématique des Air Jordan 3 revisitée en édition limitée avec un détail distinctif, rappelant l'héritage iconique de la Jordan Brand.",
+   "t": "2026-12-06T14:15:01+00:00"
+  },
+  "https://dimension-stores.com/products/ck9246-102": {
+   "d": "La silhouette iconique des Air Jordan 3 revisité dans une palette de couleurs Neapolitan Dark Mocha, mêlant cuir et suède pour un rendu texturé distinctif. Cette édition perpétue l'héritage design emblématique de la Jordan Brand avec une approche contemporaine.",
+   "t": "2026-12-06T14:11:39+00:00"
+  },
+  "https://dimension-stores.com/products/cn1084-200-cn1085-200-cq3565-200-cq3567-200": {
+   "d": "Silhouette emblématique revisitée par Travis Scott avec un coloris olive. Détails signature et construction premium dans l'héritage Jordan.",
+   "t": "2026-12-06T14:18:43+00:00"
+  },
+  "https://dimension-stores.com/products/cp9366": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 en cuir blanc, silhouette emblématique avec boost technologique. Modèle signature de la collaboration Kanye West, réputé pour son confort minimaliste et son design épuré.",
+   "t": "2026-12-06T14:06:19+00:00"
+  },
+  "https://dimension-stores.com/products/cp9654": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 Zebra. Silhouette emblématique avec matière Primeknit distinctive, motif zebra iconique de la collaboration Kanye West.",
+   "t": "2026-12-06T14:07:15+00:00"
+  },
+  "https://dimension-stores.com/products/ct0856-600": {
+   "d": "Dunk Low en cuir verni rouge vif, détails de la signature Off-White, emblème de la collaboration entre Nike et Virgil Abloh. Silhouette classique revisitée avec la bride latérale iconique.",
+   "t": "2026-12-06T14:16:43+00:00"
+  },
+  "https://dimension-stores.com/products/ct0856-700": {
+   "d": "Dunk Low revisitée par Off-White avec coloris universitaire, or et marine. Silhouette classique avec détails signatures de la marque, emblématique de la collaboration streetwear premium.",
+   "t": "2026-12-06T14:18:50+00:00"
+  },
+  "https://dimension-stores.com/products/ct2550-600": {
+   "d": "Dunk SB Low à silhouette classique en cuir avec détail \"Skate Habibi\", emblématique de la ligne skate de Nike aux coloris uniques.",
+   "t": "2026-12-06T14:18:52+00:00"
+  },
+  "https://dimension-stores.com/products/ct2552-800": {
+   "d": "Dunk SB Low en collaboration avec StrangeLove Skateboards, silhouette basse avec détails rétro et amorti Zoom Air. Pièce emblématique de la ligne skate Nike, reconnaissable à son design iconique et son confort technique.",
+   "t": "2026-12-06T14:16:45+00:00"
+  },
+  "https://dimension-stores.com/products/ct2864-200-cv2414-200-cv2413-200": {
+   "d": "Sneakers Nike Air Max 270 React ENG Travis Scott Cactus Trails, silhouette fusionnant technologie et style signature. Détails cactus et branding exclusif pour une pièce emblématique de la collaboration.",
+   "t": "2026-12-06T14:10:18+00:00"
+  },
+  "https://dimension-stores.com/products/ct8527-016-408452-016": {
+   "d": "La silhouette iconique Air Jordan 4 revisitée dans une coloration Red Thunder. Cuir et mesh pour ce modèle emblématique de la Jordan Brand, célèbre pour son design innovant et son héritage dans le streetwear.",
+   "t": "2026-12-06T14:07:12+00:00"
+  },
+  "https://dimension-stores.com/products/ct8527-112-408452-112": {
+   "d": "La silhouette iconique des Air Jordan 4 revisitée dans un éclatant Metallic Red. Ce modèle emblématique conserve sa structure distinctive avec un revêtement métallique audacieux, rappelant l'héritage de Jordan dans le streetwear.",
+   "t": "2026-12-06T14:16:07+00:00"
+  },
+  "https://dimension-stores.com/products/ct8527-118": {
+   "d": "La Air Jordan 4 Retro Metallic Orange adopte la silhouette emblématique de la ligne avec son revêtement en cuir et son système d'amorti visible. Cette version revisitée présente une finition métallique orange vif, rappelant les coloris audacieux de l'héritage Jordan.",
+   "t": "2026-12-06T14:17:17+00:00"
+  },
+  "https://dimension-stores.com/products/ct8527-400-bq7669-400-408452-400-bq7670-400": {
+   "d": "Silhouette emblématique de la Jordan Brand, la Air Jordan 4 Retro University Blue revisite le modèle iconique avec son upper en cuir et mesh, signature du design de Tinker Hatfield.",
+   "t": "2026-12-06T14:11:20+00:00"
+  },
+  "https://dimension-stores.com/products/ct8527-700-408452-700-bq7669-700-bq7670-700": {
+   "d": "Sneakers Jordan Air Jordan 4 Retro Lightning, silhouette emblématique revisitée en cuir premium avec détails inspirés de l'éclair. Édition moderne qui célèbre l'héritage iconique de la Jordan Brand.",
+   "t": "2026-12-06T14:10:31+00:00"
+  },
+  "https://dimension-stores.com/products/ct8532-106": {
+   "d": "Silhouette iconique du basket revisité en gris ciment, cuir et daim. Détails perforés et logo Jumpman sur la cheville, héritage de la légende Jordan de 1988.",
+   "t": "2026-12-06T14:10:08+00:00"
+  },
+  "https://dimension-stores.com/products/ct8532-145-398614-145-832033-145-429487-145": {
+   "d": "Sneakers Jordan Air Jordan 3 Retro Racer Blue en cuir, avec système d'amortissement visible et logo Jumpman sur languette. Version rééditée d'un modèle emblématique des années 90.",
+   "t": "2026-12-06T14:12:24+00:00"
+  },
+  "https://dimension-stores.com/products/cu1854-001": {
+   "d": "Sneaker Nike Air Zoom Spiridon Cage 2 Stüssy platine pur, silhouette emblématique revisité avec cage renforcée et semelle Zoom Air, collaboration iconique entre Nike et Stüssy.",
+   "t": "2026-12-06T14:07:26+00:00"
+  },
+  "https://dimension-stores.com/products/cu3244-100-cu3244-100": {
+   "d": "Sneaker Dunk SB Low à silhouette basse en cuir, collaboration avec Ben & Jerry's aux couleurs du Chunky Dunky. Pièce emblématique de la série SB, mêlant streetwear et pop culture.",
+   "t": "2026-12-06T14:18:16+00:00"
+  },
+  "https://dimension-stores.com/products/cu6015-100-cw7410-100-cw7444-100": {
+   "d": "Dunk revisitée par Off-White avec silhouette emblématique et détails caractéristiques de la collaboration. Upper en cuir et caoutchouc, marque distinctive de la série Nike Rubber Dunk.",
+   "t": "2026-12-06T14:18:10+00:00"
+  },
+  "https://dimension-stores.com/products/cu6015-700": {
+   "d": "Dunk revisitée par Off-White avec silhouette emblématique et détails en cuir perforé. Version University Gold dans la lignée des collaborations Nike x Virgil Abloh.",
+   "t": "2026-12-06T14:18:13+00:00"
+  },
+  "https://dimension-stores.com/products/cu9981-002": {
+   "d": "La Air Jordan 4 Retro Golf Bred reprend la silhouette emblématique de la basket avec un upper en cuir et mesh noir et rouge, conçue pour le golf tout en conservant l'héritage de la Jordan Brand.",
+   "t": "2026-12-06T14:12:31+00:00"
+  },
+  "https://dimension-stores.com/products/cv0152-401": {
+   "d": "La silhouette Jordan Air Jordan 1 Mid Sisterhood revisite le modèle iconique avec un coloris dédié à la solidarité féminine. Conçue en cuir premium, cette version maintient l'héritage de la marque tout en affirmant une identité contemporaine.",
+   "t": "2026-12-06T14:06:24+00:00"
+  },
+  "https://dimension-stores.com/products/cv1363-001": {
+   "d": "Collaboration Nike Sacai avec une silhouette Vaporwaffle fusionnant design waffle et dédoublement. Matière mixte cuir et mesh, signature de la réinterprétation contemporaine de la marque.",
+   "t": "2026-12-06T14:07:03+00:00"
+  },
+  "https://dimension-stores.com/products/cv1363-100": {
+   "d": "Collaboration Nike sacai revisitant la Vaporwaffle avec une double semelle et un design asymétrique. Fuchsia et Game Royal pour une silhouette audacieuse dans l'héritage des expériences de design de la marque.",
+   "t": "2026-12-06T14:09:53+00:00"
+  },
+  "https://dimension-stores.com/products/cv1363-700": {
+   "d": "Sneakers Vaporwaffle sacai en collaboration, silhouette déstructurée avec double Swoosh, mélange de couleurs vives. Pièce iconique de la collection sacai x Nike, revisitant les codes de la running.",
+   "t": "2026-12-06T14:07:06+00:00"
+  },
+  "https://dimension-stores.com/products/cv3524-361": {
+   "d": "T-shirt Jordan x Off-White en coton avec logo emblématique. Pièce iconique de la collaboration streetwear, silhouette ajustée pour une coupe moderne.",
+   "t": "2026-12-06T14:17:38+00:00"
+  },
+  "https://dimension-stores.com/products/cv7668-001": {
+   "d": "Sneaker Nike Air Force 1 Low silhouette classique en cuir noir, ornée de cristaux Swarovski rétro-réfléchissents. Pièce premium dans l'héritage de la marque, revisitant l'emblématique AF1 avec touche de luxe.",
+   "t": "2026-12-06T14:13:52+00:00"
+  },
   "https://dimension-stores.com/products/cv9388-100": {
    "d": "Silhouette Air Jordan 4 en cuir blanc Sail, l'hybridation Off-White réinterprète la silhouette emblématique avec son signature V-Reflex et son talon en cuir noir. La collaboration avec Virgil Abloh célèbre le crossover high-street et streetwear.",
    "t": "2026-11-25T13:59:51+00:00"
+  },
+  "https://dimension-stores.com/products/cz5725-700": {
+   "d": "La silhouette iconique Air Jordan 5 revisitée dans une version What The, assemblant plusieurs colorways emblématiques de la lignée. Un hommage à l'histoire de la Jordan Brand à travers son modèle le plus reconnaissable.",
+   "t": "2026-12-06T14:15:08+00:00"
+  },
+  "https://dimension-stores.com/products/db0732-200-dj6249-200": {
+   "d": "La silhouette iconique des Air Jordan 4 revisitée en coloris Taupe Haze, avec son emblématique système de lacets croisés et son amorti Air visible. Un modèle emblématique de l'héritage Jordan, revisité dans une palette terre discrète.",
+   "t": "2026-12-06T14:07:40+00:00"
+  },
+  "https://dimension-stores.com/products/db6537-113": {
+   "d": "Sneakers Jordan 13 Retro 'Lucky Green' en cuir nubuck avec semelle amortie et motif panthale. Édition rétro iconique de la ligne signature de Michael Jordan.",
+   "t": "2026-12-06T14:08:21+00:00"
+  },
+  "https://dimension-stores.com/products/dc3481-900": {
+   "d": "La silhouette emblématique de la Jordan 1 revisité par J Balvin, cuir verni multicolore et détails audacieux. Collaboration marquant l'union du streetwear et de la musique latine.",
+   "t": "2026-12-06T14:10:29+00:00"
+  },
+  "https://dimension-stores.com/products/dc7294-103-dc7248-103-dc7249-103-dc7250-103": {
+   "d": "La silhouette iconique de la Jordan Air Jordan 1 Mid revisitée dans une teinte gris-vert sobre, mêlant cuir et daim pour un équilibre entre héritage et modernité.",
+   "t": "2026-12-06T14:14:53+00:00"
+  },
+  "https://dimension-stores.com/products/dc7770-160-408452-160-bq7669-160-bq7670-160": {
+   "d": "Sneakers Jordan 4 silhouette haute en cuir blanc avec détails rouges emblématiques, réinterprétation du modèle iconique de 1989.",
+   "t": "2026-12-06T14:12:26+00:00"
+  },
+  "https://dimension-stores.com/products/dc9533-001": {
+   "d": "La silhouette iconique des Air Jordan 4 revisitée par Union en cuir de qualité avec un traitement mate sobre. Cette collaboration exclusive représente un moment fort dans l'histoire de la Jordan Brand, alliant héritage et streetwear contemporain.",
+   "t": "2026-12-06T14:12:34+00:00"
+  },
+  "https://dimension-stores.com/products/dc9533-800": {
+   "d": "La silhouette emblématique de la Jordan 4 revisitée par Union en teinte guave glaciale, conservant sa structure distinctive et son amorti Air. Cette collaboration fusionne l'héritage du basket-ball avec une esthétique contemporaine minimaliste.",
+   "t": "2026-12-06T14:18:38+00:00"
+  },
+  "https://dimension-stores.com/products/dd1391-700-cw1590-700-cw1588-700-cw1589-700": {
+   "d": "Dunk Low rehaussée de satin bleu universitaire, hommage à Michigan State. Silhouette classique revisitée avec un matériau inédit pour la ligne, conservant l'ADN Nike.",
+   "t": "2026-12-06T14:05:57+00:00"
+  },
+  "https://dimension-stores.com/products/dd1875-001": {
+   "d": "Collaboration sacai x Nike Vaporwaffle, silhouette dédoublée avec semelle Waffle et amorti Air. Fusion de design entre les deux marques, emblème de la mode streetwear contemporain.",
+   "t": "2026-12-06T14:14:25+00:00"
+  },
+  "https://dimension-stores.com/products/dd1875-100": {
+   "d": "Collaboration Nike x sacai revisitant la Vaporwaffle avec double semelle et design asymétrique. Silhouette déstructurée en toile et mesh, fusion de deux modèles iconiques dans une esthétique avant-gardiste.",
+   "t": "2026-12-06T14:11:59+00:00"
+  },
+  "https://dimension-stores.com/products/dd1875-200": {
+   "d": "Collaboration Nike sacai, silhouette Vaporwaffle en toile et mesh. Fusion de deux Nike emblématiques avec construction double et détail de couture visible.",
+   "t": "2026-12-06T14:06:11+00:00"
+  },
+  "https://dimension-stores.com/products/dd1875-500": {
+   "d": "Collaboration sacai x Nike Vaporwaffle, silhouette dédoublée et asymétrique. Matière mesh et cuir, emblème de la fusion entre les deux marques.",
+   "t": "2026-12-06T14:11:31+00:00"
+  },
+  "https://dimension-stores.com/products/dd1877-100": {
+   "d": "Collaboration sacai x Nike, silhouette Blazer Low revisitée en cuir blanc avec accents magma orange. Design déstructuré, double Swoosh, emblématique de la fusion esthétique entre les deux marques.",
+   "t": "2026-12-06T14:06:57+00:00"
+  },
+  "https://dimension-stores.com/products/dd3035-200": {
+   "d": "Sneakers hybrides Vaporwaffle sacai avec silhouette dédoublée en cuir et mesh. Collaboration iconique entre Nike et sacai, reprenant l'ADN des deux marques dans une esthétique avant-gardiste.",
+   "t": "2026-12-06T14:07:09+00:00"
+  },
+  "https://dimension-stores.com/products/dh0690-200-dh0693-200-dh0692-200": {
+   "d": "Sneakers Jordan Air Jordan 6 Retro Travis Scott British Khaki, silhouette emblématique revisité en cuir velouté beige avec détails signature et lacets camo. Collaboration exclusive entre Jordan et Travis Scott, marquant une fusion entre heritage streetwear et design premium.",
+   "t": "2026-12-06T14:10:37+00:00"
+  },
+  "https://dimension-stores.com/products/dh1348-001": {
+   "d": "Sneaker Nike Air Max 1 revisitée par Patta avec motif waves et détails dorés. Silhouette iconique de la marque, associée à une collaboration exclusive.",
+   "t": "2026-12-06T14:06:54+00:00"
+  },
+  "https://dimension-stores.com/products/dh2684-400": {
+   "d": "Sacai et Nike collaborent sur cette silhouette LD Waffle SF, fusionnant design rétro et innovation. Détails déstructurés et coloris bleu nuit caractérisent cette édition limitée.",
+   "t": "2026-12-06T14:14:17+00:00"
+  },
+  "https://dimension-stores.com/products/dh3434-110": {
+   "d": "La silhouette emblématique de la Air Jordan 3 revisitée avec un motif \"A Ma Manière\", conservant son esprit original tout offrant une touche personnelle distinctive.",
+   "t": "2026-12-06T14:11:11+00:00"
+  },
+  "https://dimension-stores.com/products/dh3434-111": {
+   "d": "La silhouette iconique Air Jordan 3 revisité dans une édition exclusive pour Dimension Stores, conservant son amorti visible et son logo sautant sur le talon.",
+   "t": "2026-12-06T14:08:23+00:00"
+  },
+  "https://dimension-stores.com/products/dh4402-200": {
+   "d": "Dunk Low revisitée avec un upper en cuir grainé et un design déstructuré. La silhouette conserve l'essentiel du modèle original tout adoptant une esthétique contemporaine.",
+   "t": "2026-12-06T14:18:48+00:00"
+  },
+  "https://dimension-stores.com/products/dh4692-002": {
+   "d": "Sneakers Nike Hot Step Air Terra Drake Nocta, silhouette running inspirée de la culture street, avec amorti Air et détails réfléchissants. Version coloris noir et jaune de la collaboration Nocta.",
+   "t": "2026-12-06T14:09:46+00:00"
+  },
+  "https://dimension-stores.com/products/dh6927-017-bq7669-017-408452-017-bq7670-017": {
+   "d": "La silhouette emblématique des Air Jordan 4 revisitée dans un coloris Thunder caractéristique. Cuir premium avec détails mesh, emblématique de l'héritage Jordan.",
+   "t": "2026-12-06T14:16:14+00:00"
+  },
+  "https://dimension-stores.com/products/dh6927-061-408452-061-bq7670-061-bq7669-061": {
+   "d": "La silhouette iconique des Air Jordan 4 revisitée en coloris Infrared, avec son empièrement en mesh et son système d'amorti visible. Un modèle emblématique de la Jordan Brand, réédité avec fidélité à son design originel.",
+   "t": "2026-12-06T14:08:29+00:00"
+  },
+  "https://dimension-stores.com/products/dh6927-111-408452-111": {
+   "d": "La silhouette emblématique des Air Jordan 4 revisitée en noir militaire, avec son système d' amortissement visible et son design iconique. Cette réédition maintient l'héritage de la Jordan Brand tout en adoptant une estétique sobre et moderne.",
+   "t": "2026-12-06T14:06:00+00:00"
+  },
+  "https://dimension-stores.com/products/dh6927-140-408452-141": {
+   "d": "Silhouette emblématique du basket réinterprétée en cuir blanc avec inserts marine. Quatrième signature de Jordan, reconnaissable à ses boucles de lacets distinctives.",
+   "t": "2026-12-06T14:18:41+00:00"
+  },
+  "https://dimension-stores.com/products/dh6927-161-408452-161": {
+   "d": "La silhouette iconique des Air Jordan 4 revisitée dans son coloris Red Cement emblématique, avec son mesh respirant et son amorti Air visible. Un modèle phare de l'héritage Jordan, mêlant héritage et innovation.",
+   "t": "2026-12-06T14:08:32+00:00"
+  },
+  "https://dimension-stores.com/products/dh7687-400": {
+   "d": "Dunk SB Low Pro à silhouette classique en cuir avec détail FTC. Collaboration emblématique pour le skate, aux couleurs vives de la collection Lagoon Pulse.",
+   "t": "2026-12-06T14:11:02+00:00"
+  },
+  "https://dimension-stores.com/products/dj0675-200": {
+   "d": "Sneakers Jordan 4 silhouette emblématique en cuir avec effet irisé, détails mesh et signature Jumpman sur le talon. Retour d'un modèle iconique revisité avec finitions métallisées.",
+   "t": "2026-12-06T14:17:35+00:00"
+  },
+  "https://dimension-stores.com/products/dj0950-102": {
+   "d": "Dunk Low revisitée par Off-White, cuir perforé et Swoosh contrasté. Collaboration iconique entre Nike et Virgil Abloh, pièce maîtresse de la culture streetwear.",
+   "t": "2026-12-06T14:09:35+00:00"
+  },
+  "https://dimension-stores.com/products/dj0950-107": {
+   "d": "Dunk Low revisitée par Off-White, silhouette iconique en cuir blanc avec détails signature. Pièce emblématique de la collaboration entre Nike et Virgil Abloh, Lot 36.",
+   "t": "2026-12-06T14:14:10+00:00"
+  },
+  "https://dimension-stores.com/products/dj4877-600": {
+   "d": "Collaboration sacai x Nike, silhouette dédoublée avec semelle Waffle, couleur night maroon et team royal, pièce iconique de la série LD Waffle.",
+   "t": "2026-12-06T14:09:48+00:00"
+  },
+  "https://dimension-stores.com/products/dj5718-300": {
+   "d": "La Air Jordan 4 Retro SP 30th Anniversary Union Desert Moss arbore une silhouette emblématique revisité en daim vert sauvage, avec un traitement spécial célébrant le 30e anniversaire de la collaboration Jordan x Union.",
+   "t": "2026-12-06T14:11:42+00:00"
+  },
+  "https://dimension-stores.com/products/dm0012-600": {
+   "d": "Sneakers Nike Air Max 95 revisitées avec design luminescent. Silhouette iconique combinant mesh et cuir, emblème de l'innovation technique de la marque.",
+   "t": "2026-12-06T14:13:57+00:00"
+  },
+  "https://dimension-stores.com/products/dm0807-300": {
+   "d": "Modèle Dunk SB Low Green Apple de Nike, silhouette emblématique revisitée en cuir verni vert pomme. Détail premium caractéristique de la ligne SB, héritière de l'histoire skate de la marque.",
+   "t": "2026-12-06T14:18:21+00:00"
+  },
+  "https://dimension-stores.com/products/dm0807-400": {
+   "d": "Nike Dunk SB Low Blue Raspberry, silhouette skate iconique en cuir avec dégradé framboise. Réédition récente de la ligne SB, conservant son design emblématique.",
+   "t": "2026-12-06T14:18:18+00:00"
+  },
+  "https://dimension-stores.com/products/dm0879-600": {
+   "d": "Sneakers Nike NOCTA Glide silhouette basse en maille respirante avec détails réfléchissants. Collaboration entre Nike et Drake, caractéristique de la ligne lifestyle NOCTA.",
+   "t": "2026-12-06T14:16:52+00:00"
+  },
+  "https://dimension-stores.com/products/dm1602-105": {
+   "d": "Dunk Low revisitée par Off-White, silhouette emblématique rehaussée de détails signatures comme la bride Swoosh et l'écriture \"AIR\". Pièce iconique de la collaboration entre Nike et Virgil Abloh, représentative de l'esthétique déconstructiviste de la marque.",
+   "t": "2026-12-06T14:10:22+00:00"
+  },
+  "https://dimension-stores.com/products/dm1602-119": {
+   "d": "Dunk Low en collaboration Off-White, silhouette classique avec détails signatures. Édition limitée Lot 24, marque de l'héritage Nike fusionné avec l'esthétique minimaliste de Virgil Abloh.",
+   "t": "2026-12-06T14:06:06+00:00"
+  },
+  "https://dimension-stores.com/products/dm1602-123": {
+   "d": "Dunk Low rehaussée par l'esthétique minimaliste d'Off-White, avec sa signature en bandes noires sur blanc. Silhouette classique revisitée par la collaboration iconique entre Nike et Virgil Abloh.",
+   "t": "2026-12-06T14:06:09+00:00"
+  },
+  "https://dimension-stores.com/products/dm1602-124": {
+   "d": "Dunk Low revisitée par Off-White avec son emblématique estampillage \"ZIP\" et sa semaire translucide. Pièce iconique de la collaboration entre Nike et Virgil Abloh, marquant l'histoire du streetwear.",
+   "t": "2026-12-06T14:09:33+00:00"
+  },
+  "https://dimension-stores.com/products/dm1602-128": {
+   "d": "Dunk Low revisitée par Off-White, silhouette iconique en cuir blanc avec détails signatures. Pièce collector de la collaboration Nike x Virgil Abloh, référence incontournable du streetwear.",
+   "t": "2026-12-06T14:15:34+00:00"
+  },
+  "https://dimension-stores.com/products/dm2362-001": {
+   "d": "Sneakers Nike Air Max Plus Black White, silhouette emblématique avec unité Air visible et design TPU caractéristique. Matière synthétique et mesh, modèle iconique de la gamme Air Max.",
+   "t": "2026-12-06T14:16:38+00:00"
+  },
+  "https://dimension-stores.com/products/dm6443-100": {
+   "d": "La silhouette Blazer Low revisitée par sacai en cuir blanc brillant, fusion de deux esthétiques iconiques. Édition limitée qui célèbre la collaboration entre les deux marques.",
+   "t": "2026-12-06T14:08:13+00:00"
+  },
+  "https://dimension-stores.com/products/dm8150-100": {
+   "d": "Sneakers Nike Air More Uptempo Peace Love Swoosh, silhouette emblématique revisitée avec un motif Peace Love Swoosh sur tige en cuir, marque de l'engagement pacifique de la marque.",
+   "t": "2026-12-06T14:05:54+00:00"
+  },
+  "https://dimension-stores.com/products/dm9036-104-cu0449-104-cu0450-104": {
+   "d": "La Air Jordan 1 Retro High OG Denim revisite le modèle iconique avec un upper en denim bleu, conservant la silhouette emblématique et le système Air-Sole original pour un rendu vintage authentique.",
+   "t": "2026-12-06T14:17:06+00:00"
+  },
+  "https://dimension-stores.com/products/do9392-700": {
+   "d": "Sneaker Nike Air Max 1 en collaboration avec Travis Scott Cactus Jack, version Saturn Gold. Silhouette iconique avec unité Air visible, détails dorés et esthétique vintage revisitée.",
+   "t": "2026-12-06T14:09:26+00:00"
+  },
+  "https://dimension-stores.com/products/do9395-400-dn3675-401-dn3673-401": {
+   "d": "Dunk SB Low aux couleurs des Dodgers, silhouette emblématique revisitée avec le logo de l'équipe de baseball, marque l'engagement de Nike dans le sport et la culture urbaine.",
+   "t": "2026-12-06T14:15:42+00:00"
+  },
+  "https://dimension-stores.com/products/dq4040-400-dn3675-400-dn3673-400": {
+   "d": "Dunk SB Low Philadelphia Phillies de Nike, silhouette emblématique revisitée avec les couleurs de l'équipe de baseball, cuir verni et détails contrastants. Collaboration emblématique entre Nike et la culture streetwear, marquant l'engagement de la marque dans les univers sportifs et urbains.",
+   "t": "2026-12-06T14:09:39+00:00"
+  },
+  "https://dimension-stores.com/products/dq4909-100": {
+   "d": "La silhouette iconique de l'Air Jordan 4 revisitée dans une version minimaliste avec un upper en cuir blanc uni, conservant les détails caractéristiques de la saga Jordan.",
+   "t": "2026-12-06T14:11:13+00:00"
+  },
+  "https://dimension-stores.com/products/dr5415-100": {
+   "d": "La Jordan Air Jordan 4 Retro SB Navy arbore une silhouette emblématique avec son design emblématique et son cuir premium. Cette réinterprétation conserve l'essence historique de la ligne Air Jordan 4 tout en adoptant une teinte marine distinctive.",
+   "t": "2026-12-06T14:10:34+00:00"
+  },
+  "https://dimension-stores.com/products/dr5415-103": {
+   "d": "Silhouette emblématique des Jordan avec son design rétro et son amorti Air, revisité ici dans un coloris vert pin caractéristique de la collection. Détails de mesh et de cuir qui rappellent l'héritage de la marque tout en offrant un confort moderne.",
+   "t": "2026-12-06T14:16:11+00:00"
+  },
+  "https://dimension-stores.com/products/dr7515-200": {
+   "d": "Sneakers Nike Air Trainer 1 SP Travis Scott Wheat en cuir grainé, silhouette emblématique revisitée avec détails signature de l'artiste. Pièce collector dans l'histoire des collaborations Nike.",
+   "t": "2026-12-06T14:08:10+00:00"
+  },
+  "https://dimension-stores.com/products/dr8868-400": {
+   "d": "Sneakers Jordan Air Jordan 1 Mid SE Craft Obsidian en cuir premium avec détail de semelle intermédiaire visible. Version revisitée de l'icône basketball avec silhouette Mid et coloris obsidian.",
+   "t": "2026-12-06T14:14:49+00:00"
+  },
+  "https://dimension-stores.com/products/dv1748-601-dv1753-601": {
+   "d": "La silhouette emblématique de la Jordan 1 Retro High OG revisité avec une inspiration Spider-Man Across the Spider-Verse. Cuir premium avec détails colorés rendant hommage au multivers.",
+   "t": "2026-12-06T14:08:18+00:00"
+  },
+  "https://dimension-stores.com/products/dv3742-021-dv2262-021": {
+   "d": "La silhouette emblématique de la Jordan 4 revisitée en cuir premium avec un traitement artisanal. Cette édition Craft met en avant un savoir-faire raffiné tout en conservant l'ADN historique de la légende du basket.",
+   "t": "2026-12-06T14:17:29+00:00"
+  },
+  "https://dimension-stores.com/products/dx9999-600": {
+   "d": "Sneakers Nike Air Humara LX en collaboration Jacquemus, silhouette rétro avec détails en cuir rose vif. Réédition moderne d'un modèle emblématique des années 90.",
+   "t": "2026-12-06T14:11:54+00:00"
+  },
+  "https://dimension-stores.com/products/dz4137-106": {
+   "d": "La Air Jordan 1 Retro Low OG SP Travis Scott Olive propose une silhouette basse en cuir olive avec détails signature de la collaboration. Cette édition limitée incarne le style distinct de Travis Scott au sein de l'héritage Jordan.",
+   "t": "2026-12-06T14:14:59+00:00"
+  },
+  "https://dimension-stores.com/products/dz4507-600": {
+   "d": "Sneakers Nike Air Max Plus Bred Reflective, silhouette emblématique avec unité Air visible et détails réfléchis, emblème du design streetwear des années 90.",
+   "t": "2026-12-06T14:09:28+00:00"
+  },
+  "https://dimension-stores.com/products/dz7293-001": {
+   "d": "Sneakers Nike Hot Step 2 en collaboration avec Drake sous la ligne NOCTA, silhouette sportive en cuir noir avec détails contrastants. Édition limitée marquant l'engagement créatif de la marque avec l'artiste.",
+   "t": "2026-12-06T14:09:41+00:00"
+  },
+  "https://dimension-stores.com/products/dz7293-100": {
+   "d": "Sneakers Nike Hot Step 2 silhouette running réinterprétée avec mesh et détails réfléchissants. Collaboration Drake NOCTA, marque de streetwear premium.",
+   "t": "2026-12-06T14:15:15+00:00"
+  },
+  "https://dimension-stores.com/products/dz7293-700": {
+   "d": "Sneakers Nike Hot Step 2 silhouette basse en cuir synthétique jaune vif, détails réfléchis NOCTA. Collaboration Drake pour la ligne NOCTA, évolution du modèle Hot Step.",
+   "t": "2026-12-06T14:09:44+00:00"
+  },
+  "https://dimension-stores.com/products/eg6463": {
+   "d": "Sneakers Adidas Yeezy Desert BootOil en toile huilée, silhouette montante avec lacets traditionnels. Collaboration emblématique entre Adidas et Kanye West, réinterprétation d'un modèle classique.",
+   "t": "2026-12-06T14:08:16+00:00"
+  },
+  "https://dimension-stores.com/products/eg7487": {
+   "d": "Sneakers Adidas Yeezy Boost 700 Salt en nylon et mesh, avec amorti Boost et semaire translucide. Modèle emblématique de la collaboration Kanye West x Adidas, reconnaissable à son design futuriste et sa palette monochrome.",
+   "t": "2026-12-06T14:15:54+00:00"
+  },
+  "https://dimension-stores.com/products/fb8482-100": {
+   "d": "Dunk High en cuir Light Orewood Brown, silhouette iconique revisitée avec une teinte terre cuite. Édition limitée chez Dimension Stores, conservant l'ADN Nike tout en apportant une touche discrète.",
+   "t": "2026-12-06T14:18:46+00:00"
+  },
+  "https://dimension-stores.com/products/fb9927-200": {
+   "d": "Sneakers Jordan Air Jordan 4 Retro SE Craft olive en cuir de qualité avec détails rétro, emblématique silhouette de la Jordan Brand revisitée dans une teinte olive distinctive.",
+   "t": "2026-12-06T14:17:32+00:00"
+  },
+  "https://dimension-stores.com/products/fd1437-612-dz5485-612": {
+   "d": "Jordan Air Jordan 1 Retro High OG Chicago Lost and Found, silhouette emblématique en cuir blanc et rouge, réédition d'une version découverte dans un entrepôt.",
+   "t": "2026-12-06T14:16:01+00:00"
+  },
+  "https://dimension-stores.com/products/fd2631-600-fz3351-600": {
+   "d": "Sneaker Nike Dunk SB Low inspirée de Blossom des Powerpuff Girls, avec coloris rose dominante et détails caractéristiques de la série. Silhouette basse emblématique de la ligne SB, revisitée avec l'univers pop de la série animée.",
+   "t": "2026-12-06T14:14:14+00:00"
+  },
+  "https://dimension-stores.com/products/fd7855-002": {
+   "d": "Sneakers Nike Air Max Plus A-COLD-WALL Platinum Tint, silhouette emblématique revisité en collaboration avec A-COLD-WALL, featuring la technologie Air Max et un design épuré dans un ton platine.",
+   "t": "2026-12-06T14:14:02+00:00"
+  },
+  "https://dimension-stores.com/products/fd8776-800": {
+   "d": "Sneaker Dunk SB à silhouette basse en cuir avec détail homard orange. Édition limitée de la ligne Concepts, marquant une collaboration iconique entre Nike et le créateur de mode.",
+   "t": "2026-12-06T14:15:40+00:00"
+  },
+  "https://dimension-stores.com/products/fd8777-100": {
+   "d": "Sneaker Nike Dunk SB Low Sandy Bodecker, silhouette emblématique revisitée en cuir premium. Détail signature hommage au cofondateur de SB, pièce culte de la skatewear.",
+   "t": "2026-12-06T14:07:00+00:00"
+  },
+  "https://dimension-stores.com/products/fm-skrk11-drlx-a2210": {
+   "d": "Sneakers Lanvin en cuir noir avec semelle gum. Silhouette classique avec détails de la marque, héritage du savoir-faire français.",
+   "t": "2026-12-06T14:09:08+00:00"
+  },
+  "https://dimension-stores.com/products/fm-skrk11-holo-h22214": {
+   "d": "Sneakers Lanvin en cuir métallique bleu majorelle, silhouette basique avec détails de couture caractéristiques. Pièce signature de la maison parisienne revisitant le classique sneaker.",
+   "t": "2026-12-06T14:08:08+00:00"
+  },
+  "https://dimension-stores.com/products/fn0344-001-ch-1724": {
+   "d": "Sneakers Jordan Air Jordan 3 Rétro J Balvin Rio. Silhouette emblématique revisitée avec détails colorés, hommage à la culture colombienne et à l'artiste J Balvin.",
+   "t": "2026-12-06T14:17:12+00:00"
+  },
+  "https://dimension-stores.com/products/fn7819-400": {
+   "d": "Sneaker Dunk SB Low au design minimaliste avec motif graphique subtil sur le talon. Référence signature de la collection Born X Raised, incarnant l'authenticité culturelle de la marque.",
+   "t": "2026-12-06T14:15:37+00:00"
+  },
+  "https://dimension-stores.com/products/fq2397-100": {
+   "d": "Sneakers Nike Air Max Plus en silhouette emblématique avec technologie visible et design inspiré de Marseille. Matériaux respirants et amorti réactif pour un confort quotidien signature de la marque.",
+   "t": "2026-12-06T14:16:40+00:00"
+  },
+  "https://dimension-stores.com/products/fq7928-001": {
+   "d": "La silhouette emblématique de l'Air Jordan 4 revisitée dans un coloris Wet Cement inspiré des Jeux Olympiques de Paris. Un modèle collector qui perpétue l'héritage de la Jordan Brand avec son design iconique et son esthétique distinctive.",
+   "t": "2026-12-06T14:17:26+00:00"
+  },
+  "https://dimension-stores.com/products/fq8138-002": {
+   "d": "La Air Jordan 4 Fear présente une silhouette emblématique en cuir avec des détails contrastants noirs et gris, rappelant les coloris originaux de la Jordan 4 de 1989.",
+   "t": "2026-12-06T14:11:16+00:00"
+  },
+  "https://dimension-stores.com/products/fq8155-010": {
+   "d": "La silhouette emblématique de la Jordan 1 revisitée en version CMFT avec Zoom Air pour un confort optimal. Décorée de motifs inspirés du Día De Muertos, cette édition rend hommage à la culture mexicaine tout en restant fidèle à l'héritage de la marque.",
+   "t": "2026-12-06T14:12:20+00:00"
+  },
+  "https://dimension-stores.com/products/fv0393-001": {
+   "d": "Sneakers Nike Air Max Plus 25th Anniversary, silhouette emblématique avec technologie visible et design caractéristique, célébrant un quart de siècle d'innovation iconique.",
+   "t": "2026-12-06T14:13:59+00:00"
+  },
+  "https://dimension-stores.com/products/fv5029-006-fq8213-006": {
+   "d": "La silhouette emblématique de l'Air Jordan 4 revisitée dans la coloration Bred classique. Cuir premium avec détails rétro pour une interprétation moderne du légendaire modèle Jordan.",
+   "t": "2026-12-06T14:18:33+00:00"
+  },
+  "https://dimension-stores.com/products/fv5029-200": {
+   "d": "La silhouette iconique de l'Air Jordan 4 revisitée dans une teinte discrète Cave Stone. Un modèle emblématique de la Jordan Brand, reconnaissable à son système d'attache et son amorti visible.",
+   "t": "2026-12-06T14:17:15+00:00"
+  },
+  "https://dimension-stores.com/products/fw17j50-blk": {
+   "d": "Veste en cuir noir avec broderie Scarface, silhouette classique de la marque. Pièce iconique dans l'histoire de Supreme, réinterprétation d'un motif culte.",
+   "t": "2026-12-06T14:07:31+00:00"
+  },
+  "https://dimension-stores.com/products/fz8117-204": {
+   "d": "Sneakers Jordan Jumpman Jack TR Travis Scott Dark Mocha, silhouette montante en cuir avec détails rétro. Collaboration emblématique entre Jordan et Travis Scott, marquant l'histoire streetwear.",
+   "t": "2026-12-06T14:16:22+00:00"
+  },
+  "https://dimension-stores.com/products/fz8320-400": {
+   "d": "Dunk SB Low au coloris Bubblegum, silhouette classique avec amorti Zoom Air. Collaboration emblématique rendant hommage au personnage iconique de la série animée.",
+   "t": "2026-12-06T14:18:23+00:00"
+  },
+  "https://dimension-stores.com/products/gep351-12k8-f0557-s-231": {
+   "d": "Jeans Prada en denim noir, coupe droite emblématique de la marque. Détails minimalistes typiques de l'esthétique milanais, sans logo apparent.",
+   "t": "2026-12-06T14:09:55+00:00"
+  },
+  "https://dimension-stores.com/products/gw2869": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 Mono Ice en toile monochrome avec sem Boost. Silhouette emblématique de la collaboration Kanye West x Adidas, reconnue pour son confort et son design minimaliste.",
+   "t": "2026-12-06T14:17:01+00:00"
+  },
+  "https://dimension-stores.com/products/gw3773": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 MX Oat, silhouette emblématique avec boost et primeknit, couleur cendrée caractéristique de la série Yeezy.",
+   "t": "2026-12-06T14:12:07+00:00"
+  },
+  "https://dimension-stores.com/products/gw5001-s58ws0200-p4372-t8013": {
+   "d": "Sneakers Reebok Question Mid en collaboration avec Maison Margiela, silhouette haute en cuir avec détails signature. Édition limitée revisitant le modèle iconique de 1996.",
+   "t": "2026-12-06T14:08:05+00:00"
+  },
+  "https://dimension-stores.com/products/h526y27x46-1100-030": {
+   "d": "Pantalon de jogging en coton noir avec logo brodé sur la jambe. Silhouette ample, emblématique de l'esthétique contemporaine de Loewe.",
+   "t": "2026-12-06T14:17:44+00:00"
+  },
+  "https://dimension-stores.com/products/h616y50x11-8727": {
+   "d": "Veste anagramme en coton sage, silhouette ample, collaboration emblématique avec Paula's Ibiza, pièce iconique de l'univers créatif de Loewe.",
+   "t": "2026-12-06T14:17:47+00:00"
+  },
+  "https://dimension-stores.com/products/hp5425": {
+   "d": "Sneakers Adidas Yeezy 700 V3 Mono Safflower, silhouette volumineuse en mesh et Primeknit, détails réfléchis en Safflower, emblématique de la collaboration Kanye West.",
+   "t": "2026-12-06T14:16:57+00:00"
+  },
+  "https://dimension-stores.com/products/hp7870-hp7872-hp7871": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 Slate en primeknit avec sem Boost. Modèle iconique de la collaboration Kanye West, reconnaissable à son design minimaliste et son amortissement réactif.",
+   "t": "2026-12-06T14:10:00+00:00"
+  },
+  "https://dimension-stores.com/products/hq6979": {
+   "d": "Sneakers Adidas Yeezy Boost 700 en cuir rouge vif, silhouette trapue avec amorti Boost et détails réfléchissants. Pièce emblématique de la collaboration Kanye West x Adidas, sortie en 2017.",
+   "t": "2026-12-06T14:06:21+00:00"
+  },
+  "https://dimension-stores.com/products/id4133": {
+   "d": "Sandale Yeezy Slide en EVA monochrome, silhouette minimaliste avec texture striée. Pièce emblématique de la collaboration Yeezy, alliant confort et design épuré.",
+   "t": "2026-12-06T14:17:03+00:00"
+  },
+  "https://dimension-stores.com/products/ie1663": {
+   "d": "Sneakers Adidas Yeezy Knit RNR Fade Onyx, silhouette minimaliste en tricot technique. Détail subtil de dégradé anthracite, signature de la collaboration Kanye West.",
+   "t": "2026-12-06T14:10:03+00:00"
+  },
+  "https://dimension-stores.com/products/ih8313": {
+   "d": "Sneaker Adidas Originals Campus 00s revisité avec un design cargo et coloris blanc. Silhouette emblématique de la marque revisitée avec une touche contemporaine.",
+   "t": "2026-12-06T14:18:28+00:00"
   },
   "https://dimension-stores.com/products/jaune24evt001": {
    "d": "Jean Evisu Stone Wash Jaune, silhouette large et lourde, matière coton brute. Pièce emblématique de la fin des années 90, signature Evisu sur l'arrière.",
@@ -46,6 +1008,242 @@
   "https://dimension-stores.com/products/jeandiorblck": {
    "d": "Jean Dior Black, la pièce emblématique de la collection Homme. Coupe oversize, tissu stretch noir mat, détails en cuir verni. Une pièce iconique, essentielle à la silhouette streetwear du label.",
    "t": "2026-11-25T13:59:25+00:00"
+  },
+  "https://dimension-stores.com/products/jeanslvviolet": {
+   "d": "Jeans slim en denim stretch, signature de la maison Louis Vuitton. Coupe ajustée avec détails discrets, héritage du savoir-faire artisanal de la marque.",
+   "t": "2026-12-06T14:11:49+00:00"
+  },
+  "https://dimension-stores.com/products/jeanyslbla2": {
+   "d": "Jean slim en coton noir, signature YSL discrète sur la jambe. Silhouette épurée héritée de l'heritage minimaliste de la maison.",
+   "t": "2026-12-06T14:18:54+00:00"
+  },
+  "https://dimension-stores.com/products/jr1256": {
+   "d": "Sneakers Samba OG revisitées avec un imprimé vachette caractéristique, conservant leur silhouette classique et leur emblématique tige en cuir souple.",
+   "t": "2026-12-06T14:06:16+00:00"
+  },
+  "https://dimension-stores.com/products/m1906db": {
+   "d": "Sneakers New Balance 1906D Protection Pack en coloris Turtledove, silhouette emblématique revisité avec renforts techniques. Matériaux premium et design signature de la ligne Protection Pack.",
+   "t": "2026-12-06T14:17:56+00:00"
+  },
+  "https://dimension-stores.com/products/m1906rbg": {
+   "d": "Sneakers New Balance 1906R en toile grise, silhouette rétro avec détails techniques emblématiques de la ligne 1906. Version Castlerock Rain Cloud, collaboration avec Dimension Stores revisitant un modèle iconique.",
+   "t": "2026-12-06T14:13:38+00:00"
+  },
+  "https://dimension-stores.com/products/m2002rdd": {
+   "d": "Sneakers New Balance 2002R Protection Pack Mirage Grey, silhouette réinterprétée avec mesh et nubuck, détails réfléchis pour la collection Protection Pack.",
+   "t": "2026-12-06T14:17:59+00:00"
+  },
+  "https://dimension-stores.com/products/m23233-61350": {
+   "d": "Valise Stratos 50 Monogram Marron de Louis Vuitton, silhouette cubiste en toile enduite avec détails métalliques. Pièce iconique de la maroquinerie signature, revisitant le voyage avec modernité.",
+   "t": "2026-12-06T14:06:51+00:00"
+  },
+  "https://dimension-stores.com/products/m23234": {
+   "d": "Valise Stratos 70 Monogram Marron de Louis Vuitton, silhouette carrée en toile enduite avec détails métalliques emblématiques, pièce iconique de la maroquinerie de la maison.",
+   "t": "2026-12-06T14:11:51+00:00"
+  },
+  "https://dimension-stores.com/products/m30052-m54472-61289": {
+   "d": "Porte-documents Taiga Epi en cuir noir, signature de la ligne masculine Louis Vuitton. Silhouette rectangulaire discrète, emblématique de l'héritage maroquinerier de la maison.",
+   "t": "2026-12-06T14:13:29+00:00"
+  },
+  "https://dimension-stores.com/products/m30196-68060": {
+   "d": "Pochette Taiga Marron de Louis Vuitton, en cuir Taicon, fermeture éclair et poignée plate. Pièce iconique de la collection maroquinerie masculine, emblématique du savoir-faire de la maison.",
+   "t": "2026-12-06T14:15:17+00:00"
+  },
+  "https://dimension-stores.com/products/m51185-77674": {
+   "d": "Sac à main Monceau 28 en cuir Monogram marron, silhouette compacte avec poignée plate et bandoule ajustable. Pièce emblématique de la maroquinerie LV, incarnant l'artisanat français depuis 1999.",
+   "t": "2026-12-06T14:16:27+00:00"
+  },
+  "https://dimension-stores.com/products/m91336": {
+   "d": "Sac à main Vernis Reade Creme PM de Louis Vuitton. Silhouette rectangulaire en vernis creme, détails métalliques caractéristiques de la ligne marqueraillerie.",
+   "t": "2026-12-06T14:16:33+00:00"
+  },
+  "https://dimension-stores.com/products/m91990-m91088": {
+   "d": "Sac à main en vernis Monogram avec finition rouge, silhouette classique emblématique de la maison, détail de logo reconnaissable et artisanat de luxe caractéristique.",
+   "t": "2026-12-06T14:16:30+00:00"
+  },
+  "https://dimension-stores.com/products/mm6-japanese-leather-black-big": {
+   "d": "Sac cabas en cuir japonais noir, silhouette épurée typique de MM6. Détails minimalistes hérités de l'ADN déconstructé de la Maison Margiela.",
+   "t": "2026-12-06T14:17:51+00:00"
+  },
+  "https://dimension-stores.com/products/mm6-japanese-nylon-green-big": {
+   "d": "Sac cabas en nylon japonais vert, silhouette ample et fonctionnelle. Détails caractéristiques de MM6, héritage de l'approche déconstructiviste de la Maison Margiela.",
+   "t": "2026-12-06T14:17:54+00:00"
+  },
+  "https://dimension-stores.com/products/mr993jh1": {
+   "d": "Sneakers New Balance 993 en collaboration avec Joe Freshgoods, silhouette emblématique revisitée en poudre rose, mêlant performance et estétique streetwear iconique.",
+   "t": "2026-12-06T14:18:01+00:00"
+  },
+  "https://dimension-stores.com/products/ms041-64015": {
+   "d": "Sac cabas en toile monogrammée GG beige, signature emblématique de la maison. Silhouette épurée incarnant l'héritage de maroquinerie luxueuse de Gucci.",
+   "t": "2026-12-06T14:16:19+00:00"
+  },
+  "https://dimension-stores.com/products/omaa027f23jer0086110": {
+   "d": "T-shirt kaki en coton avec surpiqûres caractéristiques Off-White. Silhouette classique avec logo signature, emblématique de l'esthétique industrielle de la marque.",
+   "t": "2026-12-06T14:07:34+00:00"
+  },
+  "https://dimension-stores.com/products/omaa038e19185015": {
+   "d": "T-shirt en coton noir avec imprimé cascade caractéristique de la collection SS19. Silhouette oversized signature de la marque, avec logo contrastant en blanc.",
+   "t": "2026-12-06T14:15:49+00:00"
+  },
+  "https://dimension-stores.com/products/omba035s20e30001": {
+   "d": "Sweatshirt en coton avec motif d'araignée bleue caractéristique de la marque. Silhouette oversize avec logo signature en position centrale.",
+   "t": "2026-12-06T14:11:04+00:00"
+  },
+  "https://dimension-stores.com/products/ombb037f21fle002": {
+   "d": "Hoodie en coton orange avec cordon de serrage et logo imprimé en noir. Silhouette ample emblématique de la marque, fusionnant streetwear et esthétique industrielle.",
+   "t": "2026-12-06T14:10:46+00:00"
+  },
+  "https://dimension-stores.com/products/ombb037f21fle011": {
+   "d": "Hoodie en coton noir avec motif Carav Painting, signature graphique d'Off-White. Silhouette ample avec capuche et logo caractéristique.",
+   "t": "2026-12-06T14:07:51+00:00"
+  },
+  "https://dimension-stores.com/products/omia065f21lea0010309": {
+   "d": "Sneaker haute silhouette Off-Court 3.0 en cuir blanc avec accents orange et gris. Édition FW21 de Virgil Abloh, fusionnant esthétique streetwear et design minimaliste.",
+   "t": "2026-12-06T14:10:24+00:00"
+  },
+  "https://dimension-stores.com/products/pmbd001c99fab001-noir": {
+   "d": "Veste track en nylon mat avec logo brodé sur la poitrine. Silhouette ample emblématique de la marque californienne revisitant le sportswear des années 80.",
+   "t": "2026-12-06T14:08:02+00:00"
+  },
+  "https://dimension-stores.com/products/rm202m-gdt-hjn01w": {
+   "d": "Crewneck en jacquard thermographique multicolor, signature de la collection AH20 Virgil Abloh. Silhouette ample avec détails graphiques caractéristiques de la réinterprétation streetwear de la maison.",
+   "t": "2026-12-06T14:17:49+00:00"
+  },
+  "https://dimension-stores.com/products/s5652ctzq-m928-76017": {
+   "d": "Portefeuille en cuir signature Dior avec design caractéristique Saddle Oblique, rappelant l'esthétique emblématique de la maison depuis sa réinterprétation contemporaine.",
+   "t": "2026-12-06T14:07:21+00:00"
+  },
+  "https://dimension-stores.com/products/ss16t29": {
+   "d": "Tee gris à manches courtes avec impression Morrissey. Silhouette classique en coton, pièce iconique de la streetwear culturelle depuis les années 90.",
+   "t": "2026-12-06T14:09:58+00:00"
+  },
+  "https://dimension-stores.com/products/suedeblcktrainer": {
+   "d": "Sneakers en suède noir, silhouette classique Louis Vuitton avec détails signature de la maison. Pièce emblématique de l'histoire du luxe revisitée dans un style urbain intemporel.",
+   "t": "2026-12-06T14:07:54+00:00"
+  },
+  "https://dimension-stores.com/products/visorbbred": {
+   "d": "Casquette baseball visor rouge avec logo BB, caractéristique du style sportif minimaliste de Balenciaga. Design épuré typique de la vision créative de Demna Gvasalia.",
+   "t": "2026-12-06T14:06:04+00:00"
+  },
+  "https://dimension-stores.com/products/whatnot88": {
+   "d": "Sneakers Balenciaga Track Rose, silhouette futuriste avec mesh et bandes élastiques. Pièce emblématique de l'esthétique techwear de la marque.",
+   "t": "2026-12-06T14:15:10+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/adanola-ultimate-asymmetric-double-strap-bralette-adbra-cbrown": {
+   "d": "Bralette asymétrique à double bretelle Adanola, silhouette moderne en matière stretch. Pièce signature de la marque, alliant confort et esthétique streetwear minimaliste.",
+   "t": "2026-12-06T14:14:47+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/adidas-adizero-adios-og-w-sneaker-jq1787": {
+   "d": "Sneaker légère pour femmes avec silhouette épurée et mesh respirant. Réédition d'un modèle emblématique de la course à pied, alliant légèreté et performance technique.",
+   "t": "2026-12-06T14:14:36+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/adidas-gazelle-indoor-ji2061": {
+   "d": "Sneaker adidas Gazelle Indoor, silhouette emblématique en daim, détails perforés et bandeaux latéraux, réédition vintage du modèle indoor des années 80.",
+   "t": "2026-12-06T14:14:38+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/adidas-japan-w-sneaker-js4028": {
+   "d": "Sneaker femme silhouette basse en cuir, collaboration signature avec END. pour le marché japonais, marque de l'histoire adidas dans le segment lifestyle.",
+   "t": "2026-12-06T14:14:40+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/adidas-montreal-76-jr8371": {
+   "d": "Sneakers Adidas Montreal 76 silhouette running rétro en cuir avec détails mesh, emblématiques des Jeux Olympiques de 1976, rééditées par END.",
+   "t": "2026-12-06T14:14:42+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/adidas-striped-terry-t-shirt-ky8115": {
+   "d": "T-shirt en terry rayé pour femmes, silhouette ample. Édition END. revisitant le style décontracté emblématique d'adidas.",
+   "t": "2026-12-06T14:15:52+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/adidas-x-willy-chavarria-jabbar-low-sneaker-kk3692-dec": {
+   "d": "Sneaker basse silhouette Jabbar en cuir premium, collaboration emblématique entre adidas et Willy Chavarria revisitant un modèle iconique avec un design épuré et audacieux.",
+   "t": "2026-12-06T14:14:44+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/apc-ethan-logo-sweatshirt-cohgt-m27975-aae": {
+   "d": "Sweatshirt en coton bio avec logo brodé, silhouette épurée typique de l'esthétique minimaliste d'A.P.C., pièce emblématique de la marque depuis sa fondation.",
+   "t": "2026-12-06T14:12:02+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/aries-end-x-aries-moto-dodgem-airtex-short-en30108-01": {
+   "d": "Shorts en airtex de la collection END. x Aries, silhouette moto avec cordon de serrage. Pièce emblématique de la marque, alliant estétique streetwear et fonctionnalité.",
+   "t": "2026-12-06T14:13:16+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/club-1984-sl-athletics-t-shirt-sl-athletics-t-gry": {
+   "d": "T-shirt en coton de la ligne Athletics de Club 1984, coupe Slim fit avec logo brodé sur la poitrine. Pièce signature de la marque, représentative de son héritage sportif rétro.",
+   "t": "2026-12-06T14:15:13+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/cole-buxton-glitter-piped-track-pant-ss25gptp230-000": {
+   "d": "Pantalon jogging Cole Buxton avec effet glitter sur les coutures, en coton élastique. Silhouette ample typique de la marque, entre sportswear et streetwear décontracté.",
+   "t": "2026-12-06T14:12:48+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/dime-classic-steampunk-hoodie-dimesp2541ash": {
+   "d": "Hoodie en coton de la marque Dime, silhouette classique avec capuche. Détails steampunk caractéristiques, emblématique de l'estétique urbaine de la marque.",
+   "t": "2026-12-06T14:12:51+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/entire-studios-dem-loose-jeans-esw-s25-11006-ma": {
+   "d": "Pantalon loose-fit en denim avec coupe évasée, signature du style décontracté d'Entire Studios. Pièce emblématique de la marque, revisitée pour une silhouette moderne et confortable.",
+   "t": "2026-12-06T14:13:18+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/fear-of-god-essentials-active-trace-relaxed-drawstring-pants-130sp268671f": {
+   "d": "Pantalon de jogging en coton avec cordon de serrage ajustable. Silhouette décontractée typique de la ligne ESSENTIALS de Fear of God.",
+   "t": "2026-12-06T14:13:20+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/ganni-core-future-wool-knit-balaclava-a6926-934": {
+   "d": "Balaclava en laine mérinos de la collection Core Future, signature tricoté GANNI. Pièce emblématique fusionnant fonction et estétique streetwear minimaliste.",
+   "t": "2026-12-06T14:13:22+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/icecream-team-ic-cropped-work-jacket-icww26103": {
+   "d": "Jacket en coton de la collection Team IC, coupe courte, typique de l'esthétique décontractée d'ICECREAM. Pièce emblématique de la marque, revisitant le style workwear avec une touche féminine.",
+   "t": "2026-12-06T14:13:25+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/mki-linen-wide-leg-shorts-mki-linshort-blk": {
+   "d": "Shorts large en lin de la marque MKI, coupe ample avec cordon de serrage. Pièce emblématique du vestiaire streetwear minimaliste de la marque.",
+   "t": "2026-12-06T14:13:35+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/new-balance-abzorb-1890-sneaker-u18907ng": {
+   "d": "Sneaker New Balance Abzorb 1890 avec amorti Abzorb, silhouette running rétro. Édition END. proposant un modèle mixte aux lignes épurées.",
+   "t": "2026-12-06T14:13:40+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/new-balance-abzorb-2000-sneaker-u20005uw": {
+   "d": "Sneaker New Balance Abzorb 2000 silhouette running rétro avec amorti Abzorb, emblématique des années 2000 chez la marque américaine.",
+   "t": "2026-12-06T14:13:42+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/new-balance-gator-run-sneaker-ugtr2sv": {
+   "d": "Sneaker New Balance Gator Run, silhouette rétro avec emblématique panthère sur languette. Design emblématique de la marque, revisité par END.",
+   "t": "2026-12-06T14:13:44+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/new-balance-rc56-sneaker-urc564ky": {
+   "d": "Sneaker running New Balance RC56, silhouette rétro avec amorti ABZORB et revêtement en mesh. Modèle emblématique des années 90, revisité par END. avec coloris exclusif.",
+   "t": "2026-12-06T14:13:47+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/new-balance-rc56-sneaker-urc56upa": {
+   "d": "Sneaker New Balance RC56 silhouette rétro avec emblème N en relief, mêlant héritage running et style urbain. Édition END. revisitant un modèle iconique de la marque.",
+   "t": "2026-12-06T14:13:49+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/nike-astrograbber-txt-sneaker-ii1248-001": {
+   "d": "Sneaker Nike Astrograbber Txt à silhouette rétro, en textile et synthétique, avec détails de renfort. Modèle emblématique de la ligne lifestyle de Nike.",
+   "t": "2026-12-06T14:14:06+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/puma-speedcat-cow-wns-406141-01": {
+   "d": "Sneaker Puma Speedcat Cow Print W pour femme, silhouette sportive avec imprimé vacheté. Édition END. réinterprétation du Speedcat iconique.",
+   "t": "2026-12-06T14:14:27+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/skims-cotton-rib-legging-ap-leg-0039-bn": {
+   "d": "Leggings en coton côtelé SKIMS, silhouette ajustée avec coutures plates. Pièce signature de la marque, alliant confort et coupe moderne pour le quotidien.",
+   "t": "2026-12-06T14:14:29+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/skims-cotton-rib-legging-ap-leg-0039-lhg": {
+   "d": "Leggings en coton côtelé SKIMS, silhouette ajustée et confortable. Pièce emblématique de la marque, incarnant son approche moderne du vêtement de tous les jours.",
+   "t": "2026-12-06T14:14:31+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/skims-fleece-lounge-cargo-pants-wl-wlg-9938w-ash": {
+   "d": "Pantalon cargo en fleece SKIMS, silhouette ample avec poches latérales. Évolution du style décontracté de la marque vers des pièces fonctionnelles et confortables.",
+   "t": "2026-12-06T14:14:33+00:00"
+  },
+  "https://www.footshop.fr/fr/chaussettes/52153-champion-stripe-sport-socks-black.html": {
+   "d": "Chaussettes sport Champion à rayures noires, en coton stretch. Silhouette classique avec logo brodé, fidèle à l'héritage sportwear de la marque.",
+   "t": "2026-12-06T14:12:43+00:00"
+  },
+  "https://www.footshop.fr/fr/chaussettes/52164-champion-premium-socks-grey.html": {
+   "d": "Chaussettes Champion en coton premium, modèle classique gris. Silhouette basique avec logo brodé, emblématique de l'héritage sportif de la marque.",
+   "t": "2026-12-06T14:12:41+00:00"
   }
  }
 }
