@@ -131,7 +131,7 @@
     illisible : aucun statut HTTP), l'appel passe au fournisseur suivant sans attendre les réessais,
     inutiles quand la limite est journalière et risqués quand le service est à terre. Le dernier
     fournisseur de la liste, lui, réessaie sur place : sans repli, c'est sa seule chance.
-    Le secours par défaut est **Gemini** (Google AI Studio, `gemini-3.8-flash`,
+    Le secours par défaut est **Gemini** (Google AI Studio, `gemini-2.5-flash`,
     `https://generativelanguage.googleapis.com/v1beta/openai`), gratuit sans carte bancaire et
     compatible OpenAI ; la clé se crée sur `aistudio.google.com/apikey`. Les variables :
     `AI_API_KEY_BACKUP` en **secret**, `AI_API_BASE_BACKUP` et `AI_MODEL_BACKUP` en variables
