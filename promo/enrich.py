@@ -27,9 +27,10 @@ restent hors du cache, donc rien n'est gelé : ils seront repris au passage
 suivant.
 
 L'appel passe par `agents/commun.py`, comme les deux agents : il hérite donc du
-repli automatique (`AI_API_KEY_BACKUP`, Gemini par défaut) quand le principal
-refuse pour clé, quota ou modèle inconnu, répond par une erreur serveur ou
-laisse le transport casser (timeout, réseau).
+repli automatique quand le principal refuse pour clé, quota ou modèle inconnu,
+répond par une erreur serveur ou laisse le transport casser (timeout, réseau) :
+`AI_API_KEY_BACKUP` (Gemini par défaut), puis `AI_API_KEY_SECOURS` (Groq) si
+le secours est tombé aussi.
 
 Variables d'environnement :
   AI_API_KEY           clé du fournisseur principal
@@ -38,6 +39,9 @@ Variables d'environnement :
   AI_API_KEY_BACKUP    clé(s) de secours, séparées par des virgules
   AI_API_BASE_BACKUP   base(s) de secours (défaut : Gemini)
   AI_MODEL_BACKUP      modèle(s) de secours (défaut : gemini-3.8-flash)
+  AI_API_KEY_SECOURS   clé(s) de la troisième voie, après le secours (défaut : Groq)
+  AI_API_BASE_SECOURS  base(s) de la troisième voie (défaut : https://api.groq.com/openai/v1)
+  AI_MODEL_SECOURS     modèle(s) de la troisième voie (défaut : openai/gpt-oss-120b)
 """
 import argparse
 import json
@@ -235,7 +239,8 @@ def main():
         ecrire_json(CACHE, contenu)
 
     if not commun.a_une_cle():
-        print("Aucune clé d'API (ni AI_API_KEY ni AI_API_KEY_BACKUP) : descriptions inchangées.")
+        print("Aucune clé d'API (ni AI_API_KEY, ni AI_API_KEY_BACKUP, ni "
+              "AI_API_KEY_SECOURS) : descriptions inchangées.")
         enregistrer("sans_cle")
         return 0
 

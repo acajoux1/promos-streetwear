@@ -33,6 +33,11 @@ jobs:
       AI_API_KEY_BACKUP: ${{ secrets.AI_API_KEY_BACKUP }}
       AI_API_BASE_BACKUP: ${{ secrets.AI_API_BASE_BACKUP || vars.AI_API_BASE_BACKUP }}
       AI_MODEL_BACKUP: ${{ secrets.AI_MODEL_BACKUP || vars.AI_MODEL_BACKUP }}
+      # Troisième voie, essayée quand le principal et le secours ont échoué :
+      # Groq par défaut (offre gratuite, quota distinct de celui de Gemini).
+      AI_API_KEY_SECOURS: ${{ secrets.AI_API_KEY_SECOURS }}
+      AI_API_BASE_SECOURS: ${{ secrets.AI_API_BASE_SECOURS || vars.AI_API_BASE_SECOURS }}
+      AI_MODEL_SECOURS: ${{ secrets.AI_MODEL_SECOURS || vars.AI_MODEL_SECOURS }}
       # Verdict du canari de 05:00 : s'il n'a vu personne répondre, ce passage
       # s'arrête tout de suite au lieu de refaire douze appels pour rien.
       PROMOS_VERDICT: data/verdict_ia.json

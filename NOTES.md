@@ -137,8 +137,14 @@
     `AI_API_KEY_BACKUP` en **secret**, `AI_API_BASE_BACKUP` et `AI_MODEL_BACKUP` en variables
     (facultatives, elles servent à changer de fournisseur sans toucher au code). Plusieurs clés
     de secours se mettent à la suite, séparées par des virgules ; base et modèle les suivent dans
-    le même ordre (une seule valeur vaut pour toutes). Les deux workflows transmettent ces trois
-    valeurs. Le journal dit toujours qui a répondu — « Réponse de Z.ai (…). » ou « Z.ai
+    le même ordre (une seule valeur vaut pour toutes). Les quatre workflows qui appellent un
+    modèle transmettent ces valeurs.
+    **Troisième voie** (`AI_API_KEY_SECOURS`) : quand le principal *et* toutes les clés de secours
+    ont échoué — un quota Gemini tombé en même temps que celui de Z.ai —, elle prend la main en
+    dernier. **Groq** par défaut (`openai/gpt-oss-120b`, `https://api.groq.com/openai/v1`), offre
+    gratuite sans carte bancaire et quota distinct de celui de Gemini ; la clé se crée sur
+    `console.groq.com/keys`. Mêmes règles que le secours (plusieurs clés, `AI_API_BASE_SECOURS`
+    et `AI_MODEL_SECOURS` dans le même ordre), et rien ne change quand elle n'est pas configurée. Le journal dit toujours qui a répondu — « Réponse de Z.ai (…). » ou « Z.ai
     indisponible (HTTP 429 …) → repli sur Gemini. » — pour qu'un run vert ne laisse jamais
     deviner le fournisseur. Sans `AI_API_KEY_BACKUP`, le comportement est celui d'avant (réessais
     sur le principal). `enrich.py` (les notes de style) passe par le même `commun.appeler()` :
@@ -372,7 +378,8 @@ Les tests vivent dans `tests/` (paquet, lancé depuis la racine) :
   de 05:20 et 06:10 sortent en `0` quand la panne est connue au lieu de sortir en échec, et
   `incident.fermer()` refuse de refermer l'issue tant que le canari ne voit aucun répondant. Il
   signale aussi l'absence de repli
-  (`AI_API_KEY_BACKUP` vide) et un fournisseur qui n'honore pas la sortie JSON. Les agents de
+  (`AI_API_KEY_BACKUP` et `AI_API_KEY_SECOURS` vides) et un fournisseur qui n'honore pas la
+  sortie JSON. Les agents de
   05:20 et 06:10 lisent ce verdict (`PROMOS_VERDICT`) et s'arrêtent **avant** le premier appel
   quand il annonce une panne : quatre passages ne racontent plus la même histoire quatre fois.
   Hors de ces deux workflows la variable n'est pas posée, donc le verdict n'est jamais lu.
@@ -395,6 +402,7 @@ Les tests vivent dans `tests/` (paquet, lancé depuis la racine) :
   trente jours et supprime leur branche. Les PR humaines ne sont jamais touchées.
 - `.github/dependabot.yml` : PR mensuelles pour les actions GitHub et la version épinglée de
   Playwright ; `tests.yml` les vérifie avant fusion.
-- Restent manuels, par nature : le secret `AI_API_KEY_BACKUP` (clé Gemini gratuite, Settings →
-  Secrets and variables → Actions) sans lequel l'agent histoire et les notes s'arrêtent ; et
+- Restent manuels, par nature : les secrets `AI_API_KEY_BACKUP` (clé Gemini gratuite) et
+  `AI_API_KEY_SECOURS` (clé Groq gratuite, troisième voie) — Settings → Secrets and variables →
+  Actions — sans lesquels l'agent histoire et les notes s'arrêtent quand le principal tombe ; et
   l'ajout d'une boutique dans `boutiques.json`.

@@ -56,7 +56,7 @@ VERDICT = RACINE / "data" / "verdict_ia.json"
 # ne dit pas s'il faut régénérer une clé, attendre ou changer de modèle.
 ACTIONS = {
     400: "requête refusée : corriger `AI_MODEL` / `AI_API_BASE`",
-    401: "clé refusée : régénérer `AI_API_KEY` (ou `AI_API_KEY_BACKUP`)",
+    401: "clé refusée : régénérer `AI_API_KEY` (ou `AI_API_KEY_BACKUP` / `AI_API_KEY_SECOURS`)",
     403: "clé sans droit sur ce modèle : vérifier les droits du compte",
     404: "modèle ou route inconnue : corriger `AI_MODEL` / `AI_API_BASE`",
     429: "quota épuisé : attendre le renouvellement ou ajouter une clé de secours",
@@ -122,8 +122,9 @@ def constat_ia(verdict):
         lignes.append("- constat du canari : %s" % verdict["detail"])
     lignes.append("- action : %s" % action(verdict.get("code")))
     if verdict.get("repli") is False:
-        lignes.append("- **aucun repli configuré** (`AI_API_KEY_BACKUP` vide) : une "
-                      "panne du principal arrête tous les agents.")
+        lignes.append("- **aucun repli configuré** (`AI_API_KEY_BACKUP` et "
+                      "`AI_API_KEY_SECOURS` vides) : une panne du principal "
+                      "arrête tous les agents.")
     lignes.append("")
     return lignes
 

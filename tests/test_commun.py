@@ -518,10 +518,40 @@ class TestFournisseurs(unittest.TestCase):
         self.assertEqual(liste[1]["cle"], "g-1")
 
     def test_valeurs_vides_ignorees(self):
-        liste, une_cle = self.lire(AI_API_KEY="   ", AI_API_KEY_BACKUP=" , ,")
+        liste, une_cle = self.lire(AI_API_KEY="   ", AI_API_KEY_BACKUP=" , ,",
+                                   AI_API_KEY_SECOURS=" ,")
         self.assertFalse(une_cle)
         self.assertEqual(len(liste), 1, "aucune clé de secours vide ne crée un fournisseur")
         self.assertEqual(liste[0]["nom"], "Z.ai")
+
+    def test_la_troisieme_voie_vient_apres_le_secours(self):
+        liste, _ = self.lire(
+            AI_API_KEY="z-123",
+            AI_API_KEY_BACKUP="g-1",
+            AI_API_KEY_SECOURS="q-1",
+        )
+        self.assertEqual([f["nom"] for f in liste], ["Z.ai", "Gemini", "Groq"])
+        self.assertEqual([f["cle"] for f in liste], ["z-123", "g-1", "q-1"])
+        self.assertEqual(liste[2]["base"], commun.BASE_SECOURS)
+        self.assertEqual(liste[2]["modele"], commun.MODELE_SECOURS)
+        self.assertEqual(liste[2]["base"], "https://api.groq.com/openai/v1")
+
+    def test_la_troisieme_voie_suit_ses_propres_base_et_modele(self):
+        liste, _ = self.lire(
+            AI_API_KEY_SECOURS="q-1,q-2",
+            AI_API_BASE_SECOURS="https://api.mistral.ai/v1",
+            AI_MODEL_SECOURS="mistral-small-latest",
+        )
+        self.assertEqual([f["nom"] for f in liste], ["Z.ai", "Mistral", "Mistral"])
+        self.assertEqual([f["cle"] for f in liste], ["", "q-1", "q-2"])
+        self.assertEqual([f["modele"] for f in liste][1:],
+                         ["mistral-small-latest", "mistral-small-latest"])
+
+    def test_la_troisieme_voie_seule_suffit(self):
+        liste, une_cle = self.lire(AI_API_KEY_SECOURS="q-1")
+        self.assertTrue(une_cle)
+        self.assertEqual(liste[1]["nom"], "Groq")
+        self.assertEqual(liste[1]["cle"], "q-1")
 
 
 class TestAnnotation(unittest.TestCase):

@@ -116,7 +116,8 @@ def main():
         # contraire ouvrait un incident quotidien pour une clé absente, alors
         # que les agents, eux, s'arrêtent proprement.
         c.resumer("## Canari des fournisseurs IA\n\n"
-                  "**Aucune clé configurée** (`AI_API_KEY` ni `AI_API_KEY_BACKUP`) : "
+                  "**Aucune clé configurée** (`AI_API_KEY`, `AI_API_KEY_BACKUP` "
+                  "ni `AI_API_KEY_SECOURS`) : "
                   "les agents histoire et notes ne produiront rien — ce n'est pas "
                   "une panne, le canari n'a simplement rien à contrôler.\n"
                   "Voir Settings → Secrets and variables → Actions.")
@@ -164,7 +165,8 @@ def main():
     elif panne:
         lignes += ["", "**Aucun fournisseur ne répond** : l'agent histoire (05:20) et "
                    "les notes (06:10) vont échouer pour la même raison. "
-                   "Vérifier les secrets `AI_API_KEY` et `AI_API_KEY_BACKUP`. "
+                   "Vérifier les secrets `AI_API_KEY`, `AI_API_KEY_BACKUP` et "
+                   "`AI_API_KEY_SECOURS`. "
                    "L'issue d'incident s'ouvre ; les passages suivants resteront "
                    "verts tant que la panne dure."]
     elif degrade:
@@ -184,9 +186,10 @@ def main():
     if ligne_contrat:
         lignes += ["", ligne_contrat]
     if not repli:
-        lignes += ["", "**Aucun repli configuré** (`AI_API_KEY_BACKUP` vide) : une clé "
-                   "refusée ou un quota épuisé arrête tous les agents jusqu'au "
-                   "lendemain. Une clé de secours gratuite (Gemini) suffit."]
+        lignes += ["", "**Aucun repli configuré** (`AI_API_KEY_BACKUP` et "
+                   "`AI_API_KEY_SECOURS` vides) : une clé refusée ou un quota "
+                   "épuisé arrête tous les agents jusqu'au lendemain. Une clé de "
+                   "secours gratuite (Gemini, puis Groq) suffit."]
     c.resumer("\n".join(lignes))
 
     if connue:
@@ -197,7 +200,8 @@ def main():
     elif degrade:
         c.annotation("warning", "Fournisseur IA muet : %s" % constat(essais))
     if not repli:
-        c.annotation("notice", "Aucun repli IA configuré : AI_API_KEY_BACKUP est vide.")
+        c.annotation("notice", "Aucun repli IA configuré : AI_API_KEY_BACKUP et "
+                     "AI_API_KEY_SECOURS sont vides.")
 
     for f in essais:
         c.log("%-10s %-4s %5.1f s  %s" % (f["nom"], "ok" if f["ok"] else "KO",

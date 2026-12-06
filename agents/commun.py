@@ -42,6 +42,15 @@ def modele():
 BASE_REPLI = "https://generativelanguage.googleapis.com/v1beta/openai"
 MODELE_REPLI = "gemini-3.8-flash"
 
+# Troisième voie, quand le principal *et* toutes les clés de secours sont à
+# terre (`AI_API_KEY_SECOURS`) : Groq, même API compatible OpenAI
+# (`https://api.groq.com/openai/v1`), offre gratuite sans carte bancaire, et un
+# quota qui ne tombe pas en même temps que celui de Gemini. Le modèle est celui
+# du plan gratuit en novembre 2026 (`llama-3.3-70b-versatile` en est sorti).
+# Une clé se crée sur console.groq.com/keys.
+BASE_SECOURS = "https://api.groq.com/openai/v1"
+MODELE_SECOURS = "openai/gpt-oss-120b"
+
 # Statuts qui ne valent pas un réessai sur le même fournisseur : la main passe
 # tout de suite au suivant quand il y en a un. Les erreurs serveur (500/502/503)
 # en font partie : un incident passager chez le principal ne doit pas coûter une
@@ -104,11 +113,14 @@ def _valeur(nom, rang, defaut):
 
 
 def fournisseurs():
-    """Le principal, puis chaque clé de secours dans l'ordre.
+    """Le principal, puis chaque clé de secours, puis la troisième voie.
 
     `AI_API_KEY_BACKUP` peut contenir plusieurs clés séparées par des virgules ;
     `AI_API_BASE_BACKUP` et `AI_MODEL_BACKUP` les suivent dans le même ordre.
-    Sans clé de secours, il n'y a que le principal, comme avant.
+    `AI_API_KEY_SECOURS` (Groq par défaut) vient **après** elles : c'est le
+    dernier recours, celui qui reste quand un quota de secours a sauté en même
+    temps que le principal. Sans aucune clé de secours, il n'y a que le
+    principal, comme avant.
     """
     liste = [{
         "nom": nom_fournisseur(base_api()),
@@ -122,6 +134,14 @@ def fournisseurs():
             "nom": nom_fournisseur(base),
             "base": base,
             "modele": _valeur("AI_MODEL_BACKUP", rang, MODELE_REPLI),
+            "cle": cle,
+        })
+    for rang, cle in enumerate(_liste("AI_API_KEY_SECOURS")):
+        base = _valeur("AI_API_BASE_SECOURS", rang, BASE_SECOURS)
+        liste.append({
+            "nom": nom_fournisseur(base),
+            "base": base,
+            "modele": _valeur("AI_MODEL_SECOURS", rang, MODELE_SECOURS),
             "cle": cle,
         })
     return liste
@@ -143,8 +163,9 @@ def oublier_dernier_appel():
 def a_une_cle():
     """Vrai dès qu'un fournisseur a une clé : principal ou secours.
 
-    Un dépôt peut n'avoir que `AI_API_KEY_BACKUP` (Gemini sans clé Z.ai) ; les
-    scripts ne doivent pas se croire sans clé pour autant.
+    Un dépôt peut n'avoir que `AI_API_KEY_BACKUP` (Gemini sans clé Z.ai) ou que
+    `AI_API_KEY_SECOURS` ; les scripts ne doivent pas se croire sans clé pour
+    autant.
     """
     return any(f["cle"] for f in fournisseurs())
 

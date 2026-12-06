@@ -34,6 +34,11 @@ jobs:
       AI_API_KEY_BACKUP: ${{ secrets.AI_API_KEY_BACKUP }}
       AI_API_BASE_BACKUP: ${{ secrets.AI_API_BASE_BACKUP || vars.AI_API_BASE_BACKUP }}
       AI_MODEL_BACKUP: ${{ secrets.AI_MODEL_BACKUP || vars.AI_MODEL_BACKUP }}
+      # Troisième voie, essayée après le principal et le secours : Groq par
+      # défaut (offre gratuite, quota distinct de celui de Gemini).
+      AI_API_KEY_SECOURS: ${{ secrets.AI_API_KEY_SECOURS }}
+      AI_API_BASE_SECOURS: ${{ secrets.AI_API_BASE_SECOURS || vars.AI_API_BASE_SECOURS }}
+      AI_MODEL_SECOURS: ${{ secrets.AI_MODEL_SECOURS || vars.AI_MODEL_SECOURS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

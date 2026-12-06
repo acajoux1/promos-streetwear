@@ -327,8 +327,9 @@ def diagnostic():
     """
     if not c.a_une_cle():
         c.resumer("## Diagnostic des fournisseurs\n\n"
-                  "**Aucune clé configurée** (`AI_API_KEY` ni `AI_API_KEY_BACKUP`) : "
-                  "le passage s'arrête, aucune marque n'est tentée.")
+                  "**Aucune clé configurée** (`AI_API_KEY`, `AI_API_KEY_BACKUP` "
+                  "ni `AI_API_KEY_SECOURS`) : le passage s'arrête, aucune marque "
+                  "n'est tentée.")
         return 1
     raison = c.canari_muet()
     if raison:
@@ -360,7 +361,8 @@ def diagnostic():
     else:
         lignes += ["", "**Aucun fournisseur ne répond** : le passage s'arrête ici, "
                    "aucune marque n'est tentée et aucun gel n'est écrit. "
-                   "Vérifier le secret `AI_API_KEY_BACKUP` (Settings → Secrets and variables → Actions)."]
+                   "Vérifier les secrets `AI_API_KEY_BACKUP` et "
+                   "`AI_API_KEY_SECOURS` (Settings → Secrets and variables → Actions)."]
     c.resumer("\n".join(lignes))
     return 0 if repond else 1
 
@@ -378,7 +380,8 @@ def main():
         return 0
     if not c.a_une_cle():
         c.resumer("## Résultats par marque\n\n**Aucune clé d'API** "
-                  "(ni `AI_API_KEY` ni `AI_API_KEY_BACKUP`) : rien de nouveau, aucune pull request.")
+                  "(ni `AI_API_KEY`, ni `AI_API_KEY_BACKUP`, ni "
+                  "`AI_API_KEY_SECOURS`) : rien de nouveau, aucune pull request.")
         return 0
 
     # Le canari de 05:00 a déjà posé la question : quand personne ne répond,
