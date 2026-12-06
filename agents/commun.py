@@ -423,11 +423,22 @@ def _passe(liste, messages, temperature, max_tokens, essais, json_mode):
 def _appeler(f, messages, temperature, max_tokens, essais, json_mode, abandonner_sur=()):
     """Un seul fournisseur, avec ses réessais. Lève Echec en cas d'échec.
 
-    La réflexion est désactivée : les modèles GLM récents raisonnent avant de
-    répondre, et cette réflexion peut manger tout `max_tokens` au point de
-    renvoyer un `content` vide. `json_mode` demande en plus une sortie JSON.
+    La réflexion est désactivée quand le fournisseur le permet. `json_mode`
+    demande en plus une sortie JSON.
     """
-    options = {"thinking": {"type": "disabled"}}
+    options = {}
+    base = (f.get("base") or "").lower()
+    modele = (f.get("modele") or "").lower()
+    if "z.ai" in base or "glm" in modele:
+        options["thinking"] = {"type": "disabled"}
+    if "gpt-oss" in modele:
+        # GPT-OSS raisonne toujours : on cache son raisonnement et on le borne.
+        options["include_reasoning"] = False
+        options["reasoning_effort"] = "low"
+    elif "qwen" in modele:
+        # Qwen peut désactiver la réflexion ; « hidden » évite tout <think>.
+        options["reasoning_effort"] = "none"
+        options["reasoning_format"] = "hidden"
     if json_mode:
         options["response_format"] = {"type": "json_object"}
 
@@ -523,11 +534,15 @@ def diagnostic_fournisseurs(contrat=False):
     résultat porte aussi le statut HTTP (`code`), pour que l'issue d'incident
     puisse traduire la panne en action.
     """
-    budget = 64
+    # Le contrat JSON demande au modèle de raisonner puis de répondre : un
+    # budget trop court tronque la réponse. 64 jetons suffisent au mot « ok »,
+    # pas au raisonnement d'un modèle qui raisonne toujours.
+    budget = 256 if contrat else 64
     if contrat:
         messages = [
             {"role": "system",
-             "content": "Réponds uniquement par un objet JSON, sans texte autour."},
+             "content": "Réponds uniquement par un objet JSON valide, sans texte "
+                       "autour, sans bloc de code."},
             {"role": "user", "content": 'Renvoie exactement {"ok": true}.'},
         ]
     else:
