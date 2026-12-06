@@ -17,6 +17,7 @@ from urllib.parse import quote, parse_qs, urlencode, urlsplit, urlunsplit
 from xml.sax.saxutils import escape
 
 from . import config_site
+from . import og_image
 
 PROMOS = "data/promos.json"
 INDEX = "data/tailles_index.json"
@@ -178,11 +179,16 @@ def image_absolue(url):
     return url
 
 
-def fiche_html(x, entree, maj):
+def fiche_html(x, entree, maj, og_image=None):
     nom = html.escape(nom_affiche(x))
     boutique = html.escape(str(x.get("boutique") or ""))
     lien = html.escape(str(x.get("lien") or ""))
     image = html.escape(image_absolue(x.get("image") or ""))
+    if og_image:
+        og_image_url = og_image
+    else:
+        og_image_url = image_absolue(x.get("image") or "")
+    og_image = html.escape(og_image_url)
     prix = euros(x.get("prix"))
     ancien = euros(x.get("ancien_prix")) if x.get("ancien_prix") else ""
     remise = x.get("remise") or 0
@@ -251,7 +257,9 @@ def fiche_html(x, entree, maj):
 <meta property="og:title" content="{nom} — {prix}">
 <meta property="og:description" content="{html.escape(resume)}">
 <meta property="og:url" content="{canonique}">
-<meta property="og:image" content="{image}">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {json_ld_tag}
 <link rel="icon" type="image/png" sizes="192x192" href="../icone-192.png">
@@ -286,8 +294,14 @@ def ecrire_fiches(promo, index):
     pages = []
     for x in items[:FICHES_MAX]:
         fichier = slug(x) + ".html"
+        # Image OG dédiée, générée à la volée (1200×630).
+        og_nom = slug(x) + ".png"
+        og_chemin = os.path.join(FICHES, og_nom)
+        og_url = None
+        if og_image.generer(x, og_chemin):
+            og_url = f"{SITE}p/{og_nom}"
         with open(os.path.join(FICHES, fichier), "w", encoding="utf-8") as f:
-            f.write(fiche_html(x, (by_link or {}).get(x["lien"]), maj))
+            f.write(fiche_html(x, (by_link or {}).get(x["lien"]), maj, og_image=og_url))
         pages.append(f"p/{fichier}")
     return pages
 

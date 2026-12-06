@@ -4,3 +4,4 @@
 # `python -m playwright install` télécharge : une version qui glisse seule
 # pouvait casser la suite horaire sans qu'aucun commit ne l'ait annoncé.
 playwright==1.65.2
+Pillow>=10.0
