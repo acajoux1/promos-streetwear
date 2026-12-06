@@ -11,6 +11,15 @@ on:
   schedule:
     - cron: "10 6 * * *"
   workflow_dispatch:
+    inputs:
+      limit:
+        description: "Nombre d'articles traités par passage (défaut 12)"
+        required: false
+        default: "12"
+      budget:
+        description: "Budget en secondes (0 = sans limite, borné par le timeout du job)"
+        required: false
+        default: "480"
 
 permissions:
   contents: write
@@ -54,7 +63,7 @@ jobs:
       # tentative, il sort en 1 : le job doit être rouge, pas afficher
       # « rien de neuf » sur une panne.
       - name: Notes du jour
-        run: python3 -m promo.enrich --limit 12
+        run: python3 -m promo.enrich --limit ${{ github.event.inputs.limit || '12' }} --budget ${{ github.event.inputs.budget || '480' }}
       # Même si l'étape précédente a échoué en cours de route, les notes déjà
       # écrites sont publiées : le run reste rouge à cause de l'étape en échec,
       # mais le travail fait n'est pas perdu.
