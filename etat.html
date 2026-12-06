@@ -32,6 +32,7 @@
   <h2>Comment lire ce tableau</h2>
   <p>« Articles » compte les pièces en promotion retenues pour la boutique. La colonne « Écart » compare au relevé précédent : une chute brutale (plus de la moitié) est signalée en bleu et la boutique est considérée comme en échec pour ce passage — ses prix restent affichés, mais datés.</p>
   <p>Une boutique peut aussi refuser temporairement les requêtes (limitation de débit). Dans ce cas rien n’est inventé : le site conserve les dernières données valides et l’indique dans le bandeau.</p>
+  <p>La ligne « Notes de style » vient du bot qui rédige les textes des fiches : elle donne le nombre de notes en place, le fournisseur d’IA qui a répondu au dernier passage (<b>Z.ai</b>, <b>Gemini</b> ou <b>Groq</b>) et, en cas de panne, depuis quand et le dernier code d’erreur reçu. La mention « aucun repli configuré » signale qu’aucune clé de secours n’est disponible : une clé refusée arrête alors les notes jusqu’au passage suivant au lieu de basculer sur une autre. Les deux clés de secours sont <code>AI_API_KEY_BACKUP</code> (Gemini) et <code>AI_API_KEY_SECOURS</code> (Groq), essayées dans cet ordre après la principale.</p>
   <p>En plus de ce tableau, trois contrôles automatiques : la couverture des données (prix par taille, images), la forme de chaque source (canari du matin) et le site réellement publié. Un échec ouvre une issue « incident » sur le dépôt et la referme au premier passage vert ; la publication des données déjà valides n’est pas bloquée pour autant.</p>
 
   <a class="back" href="./">← Retour au radar</a>
