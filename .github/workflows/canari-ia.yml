@@ -40,7 +40,7 @@ jobs:
       AI_API_BASE_SECOURS: ${{ secrets.AI_API_BASE_SECOURS || vars.AI_API_BASE_SECOURS }}
       AI_MODEL_SECOURS: ${{ secrets.AI_MODEL_SECOURS || vars.AI_MODEL_SECOURS }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
