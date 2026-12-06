@@ -20,6 +20,16 @@
   `collecte`. Chien de garde et contrôle de santé jugent sur `maj` : une
   boutique muette plus de trois heures se voit donc, même quand les quatre
   autres collectent.
+- **Le contrôle de santé sépare les deux pannes.** `promo.verifie_sante` et
+  `promo.verifie_site` lisent `collecte`, pas seulement `maj` : plus aucune
+  tentative depuis 3 h → « le passage horaire ne tourne plus » (et la
+  surveillance relance `maj.yml` une fois) ; tentative fraîche mais `maj`
+  ancien avec une boutique muette → « relevé partiel », que les autres
+  boutiques soient fraîches, **sans relance** — elle rejouait le même passage
+  contre la même boutique, une fois par heure. Les issues d'incident de la
+  collecte et de la surveillance portent ce constat (`incident.constat_collecte`) :
+  relevé partiel, collecte à l'arrêt, ou relevé complet (la panne est ailleurs :
+  tests, publication, Pages).
 - **La suite de tests ne bloque plus la collecte.** Elle tourne toujours
   avant, mais son échec n'arrête plus la publication : une erreur console dans
   l'interface (un fichier de données absent, `data/promo_band.json`, par

@@ -53,15 +53,76 @@ def taille_livree(racine="."):
     return total / 1e6
 
 
-def diagnostic(promo, sante, maintenant=None, age_max=AGE_MAX_H, minimum=MIN_ARTICLES,
-               taille_mo=None, taille_max=TAILLE_MAX_MO):
+def muettes(promo):
+    """Boutiques qui n’ont pas répondu au dernier passage."""
+    return [nom for nom, etat in (promo.get("statut") or {}).items()
+            if isinstance(etat, dict) and etat.get("ok") is False]
+
+
+def age_tentative(promo, maintenant=None):
+    """Âge de la dernière tentative de collecte, ou None si `collecte` manque."""
+    if not promo.get("collecte"):
+        return None
+    return age_heures(promo.get("collecte"), maintenant)
+
+
+def diagnostic_releve(promo, maintenant=None, age_max=AGE_MAX_H):
+    """Problèmes du relevé publié : la collecte tourne-t-elle, et depuis quand ?
+
+    `promos.json` porte deux dates : `maj` (dernier relevé **complet**) et
+    `collecte` (dernière tentative). Une boutique muette fige `maj` alors que
+    `collecte` avance : sans cette distinction, le contrôle criait « relevé
+    vieux » aussi bien quand le passage horaire était mort que quand une seule
+    boutique boudait, et la surveillance relançait la collecte pour rien.
+
+    Trois constats, du plus grave au moins grave :
+      - aucune tentative récente : le passage horaire ne tourne plus ;
+      - tentative récente, relevé ancien, boutique(s) muette(s) : relevé partiel ;
+      - tentative récente, tout le monde répond, relevé ancien : rien ne remonte.
+    """
     problemes = []
-    items = promo.get("items") or []
     age = age_heures(promo.get("maj"), maintenant)
+    tentative = age_tentative(promo, maintenant)
+    muets = muettes(promo)
     if age is None:
         problemes.append("date de relevé illisible")
-    elif age > age_max:
-        problemes.append(f"relevé vieux de {age:.0f} h (seuil {age_max} h)")
+    if tentative is None:
+        problemes.append("date de collecte absente : relevé publié avant la "
+                         "séparation entre relevé complet et tentative")
+    elif tentative > age_max:
+        problemes.append("aucune tentative de collecte depuis %.0f h (seuil %s h) : "
+                         "le passage horaire ne tourne plus" % (tentative, age_max))
+    if age is not None and age > age_max:
+        if tentative is not None and tentative <= age_max and muets:
+            problemes.append("relevé partiel depuis %.0f h : %s n’a pas répondu, "
+                             "les autres boutiques sont fraîches" % (age, ", ".join(muets)))
+        elif tentative is not None and tentative <= age_max:
+            problemes.append("relevé vieux de %.0f h (seuil %s h) alors que la "
+                             "collecte tourne : rien n’est remonté" % (age, age_max))
+        else:
+            problemes.append("relevé vieux de %.0f h (seuil %s h)" % (age, age_max))
+    return problemes
+
+
+def collecte_morte(promo, maintenant=None, age_max=AGE_MAX_H):
+    """Vrai quand la panne est côté collecte, pas côté boutique.
+
+    Un relevé partiel garde une vieille date `maj` alors que `collecte` avance :
+    relancer ne répare rien, la boutique muette ne répondra pas plus vite. La
+    relance est donc réservée au cas où plus aucune tentative n’a lieu — ou au
+    fichier absent, qui ne porte aucune date.
+    """
+    tentative = age_tentative(promo or {}, maintenant)
+    if tentative is not None:
+        return tentative > age_max
+    age = age_heures((promo or {}).get("maj"), maintenant)
+    return age is None or age > age_max
+
+
+def diagnostic(promo, sante, maintenant=None, age_max=AGE_MAX_H, minimum=MIN_ARTICLES,
+               taille_mo=None, taille_max=TAILLE_MAX_MO):
+    problemes = list(diagnostic_releve(promo, maintenant, age_max))
+    items = promo.get("items") or []
     if len(items) < minimum:
         problemes.append(f"{len(items)} articles seulement (seuil {minimum})")
     for nom, etat in (promo.get("statut") or {}).items():

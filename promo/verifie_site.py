@@ -21,7 +21,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 from . import config_site
-from .verifie_sante import age_heures
+from .verifie_sante import collecte_morte, diagnostic_releve
 
 BASE = config_site.lire()
 AGE_MAX_H = 3
@@ -56,12 +56,10 @@ def diagnostic(promo, accueil=None, maintenant=None, age_max=AGE_MAX_H,
     problemes = []
     if accueil is not None and "promos" not in accueil.lower():
         problemes.append("accueil sans le mot PROMOS (page vide ou remplacée)")
+    # Même lecture des deux dates que `verifie_sante` : un relevé partiel (une
+    # boutique muette, `collecte` qui avance) n’est pas une collecte à l’arrêt.
+    problemes += diagnostic_releve(promo or {}, maintenant, age_max)
     items = (promo or {}).get("items") or []
-    age = age_heures((promo or {}).get("maj"), maintenant)
-    if age is None:
-        problemes.append("date de relevé illisible")
-    elif age > age_max:
-        problemes.append("relevé vieux de %.0f h (seuil %s h)" % (age, age_max))
     if len(items) < minimum:
         problemes.append("%d articles seulement (seuil %d)" % (len(items), minimum))
     return problemes
@@ -191,20 +189,27 @@ def main():
     print("SITE À VÉRIFIER")
     for probleme in problemes:
         print(" -", probleme)
-    if any("vieux" in p for p in problemes):
-        jeton = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
-        depot = os.environ.get("GITHUB_REPOSITORY") or DEPOT
-        utile, raison = relance_utile(jeton, depot)
-        if not utile:
-            print("Pas de relance : %s. Le prochain contrôle tranchera." % raison)
-            return 1
-        if relancer(depot, jeton):
-            # Une relance partie n'est pas un site réparé : rester rouge tant
-            # que les données sont figées. Sinon la surveillance affichait vert
-            # pendant 26 h alors que le site ne bougeait plus.
-            print("Collecte relancée (%s) : le passage suivant devrait rafraîchir "
-                  "les données, le site reste à vérifier." % WORKFLOW)
-            return 1
+    if not collecte_morte(promo):
+        # La tentative est fraîche : le passage horaire tourne, c’est une
+        # boutique qui ne répond pas. Relancer `maj.yml` rejouerait le même
+        # passage contre la même boutique, une fois de plus par heure.
+        print("Pas de relance : la collecte tourne (dernière tentative %s), le "
+              "relevé est seulement partiel." % promo.get("collecte"))
+        print("Le prochain passage horaire retentera la boutique muette.")
+        return 1
+    jeton = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+    depot = os.environ.get("GITHUB_REPOSITORY") or DEPOT
+    utile, raison = relance_utile(jeton, depot)
+    if not utile:
+        print("Pas de relance : %s. Le prochain contrôle tranchera." % raison)
+        return 1
+    if relancer(depot, jeton):
+        # Une relance partie n'est pas un site réparé : rester rouge tant
+        # que les données sont figées. Sinon la surveillance affichait vert
+        # pendant 26 h alors que le site ne bougeait plus.
+        print("Collecte relancée (%s) : le passage suivant devrait rafraîchir "
+              "les données, le site reste à vérifier." % WORKFLOW)
+        return 1
     return 1
 
 

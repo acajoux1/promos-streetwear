@@ -1,3 +1,4 @@
+import io
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
@@ -8,9 +9,15 @@ MAINTENANT = datetime(2026, 11, 26, 12, 0, tzinfo=timezone.utc)
 ACCUEIL = "<title>PROMOS. — radar des promos streetwear</title>"
 
 
-def promo(maj=None, articles=600):
-    maj = maj or (MAINTENANT - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {"maj": maj, "items": [{} for _ in range(articles)]}
+def iso(delta):
+    return (MAINTENANT - delta).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def promo(maj=None, articles=600, collecte=None, statut=None):
+    maj = maj or iso(timedelta(minutes=30))
+    return {"maj": maj, "collecte": collecte or maj,
+            "statut": statut or {"A": {"ok": True}},
+            "items": [{} for _ in range(articles)]}
 
 
 class TestDiagnosticSite(unittest.TestCase):
@@ -33,6 +40,18 @@ class TestDiagnosticSite(unittest.TestCase):
         problemes = verifie_site.diagnostic(promo(articles=12), ACCUEIL, MAINTENANT)
         self.assertTrue(any("articles seulement" in p for p in problemes))
 
+    def test_releve_partiel_n_est_pas_un_releve_vieux(self):
+        p = promo(maj=iso(timedelta(hours=5)), collecte=iso(timedelta(minutes=5)),
+                  statut={"A": {"ok": True}, "B": {"ok": False}})
+        problemes = verifie_site.diagnostic(p, ACCUEIL, MAINTENANT)
+        self.assertTrue(any("relevé partiel" in x and "B" in x for x in problemes))
+        self.assertFalse(any("vieux" in x for x in problemes))
+
+    def test_collecte_a_l_arret(self):
+        p = promo(maj=iso(timedelta(hours=5)), collecte=iso(timedelta(hours=5)))
+        problemes = verifie_site.diagnostic(p, ACCUEIL, MAINTENANT)
+        self.assertTrue(any("aucune tentative de collecte" in x for x in problemes))
+
     def test_json_illisible_et_index_absent(self):
         with mock.patch.object(verifie_site, "charger",
                                side_effect=[(200, ACCUEIL), (200, "{"), (404, "")]):
@@ -42,6 +61,46 @@ class TestDiagnosticSite(unittest.TestCase):
 
     def test_relance_sans_jeton_refusee(self):
         self.assertFalse(verifie_site.relancer("depot/test", ""))
+
+
+class TestMainRelance(unittest.TestCase):
+    """La relance est réservée à la collecte à l’arrêt, pas au relevé partiel."""
+
+    def _promo(self, heures_maj, heures_tentative, muettes=()):
+        """Dates relatives à maintenant : `main()` lit l’horloge réelle."""
+        def quand(h):
+            return (datetime.now(timezone.utc) - timedelta(hours=h)).strftime(
+                "%Y-%m-%dT%H:%M:%SZ")
+        statut = {"A": {"ok": True}}
+        for nom in muettes:
+            statut[nom] = {"ok": False}
+        return {"maj": quand(heures_maj), "collecte": quand(heures_tentative),
+                "statut": statut, "items": [{} for _ in range(600)]}
+
+    def test_releve_partiel_ne_relance_pas(self):
+        p = self._promo(5, 0.1, ("B",))
+        sortie = io.StringIO()
+        with mock.patch.object(verifie_site, "verifier", return_value=(p, ["relevé partiel depuis 5 h : B n’a pas répondu, les autres boutiques sont fraîches"])), \
+             mock.patch.object(verifie_site, "relancer") as relancer, \
+             mock.patch.object(verifie_site, "relance_utile") as utile, \
+             mock.patch("sys.stdout", sortie):
+            code = verifie_site.main()
+        self.assertEqual(code, 1)
+        relancer.assert_not_called()
+        utile.assert_not_called()
+        self.assertIn("Pas de relance", sortie.getvalue())
+
+    def test_collecte_a_l_arret_relance(self):
+        p = self._promo(5, 5, ("B",))
+        sortie = io.StringIO()
+        with mock.patch.object(verifie_site, "verifier", return_value=(p, ["aucune tentative de collecte depuis 5 h (seuil 3 h) : le passage horaire ne tourne plus"])), \
+             mock.patch.object(verifie_site, "relance_utile", return_value=(True, "aucun passage récent")), \
+             mock.patch.object(verifie_site, "relancer", return_value=True) as relancer, \
+             mock.patch("sys.stdout", sortie):
+            code = verifie_site.main()
+        self.assertEqual(code, 1)
+        relancer.assert_called_once()
+        self.assertIn("Collecte relancée", sortie.getvalue())
 
 
 class TestRelanceUtile(unittest.TestCase):

@@ -30,6 +30,52 @@ EXISTE_IA = ("/search/issues", "GET", 200, {
     "items": [{"number": 12, "title": "Incident · Fournisseurs IA"}]})
 
 
+class TestConstatCollecte(unittest.TestCase):
+    """L'issue distingue un relevé partiel d'une collecte à l'arrêt."""
+
+    MAINTENANT = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
+
+    def _promo(self, maj_h, collecte_h, muettes=()):
+        def quand(h):
+            return (self.MAINTENANT - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        statut = {"A": {"ok": True, "n": 600}}
+        for nom in muettes:
+            statut[nom] = {"ok": False, "n": 0}
+        return {"maj": quand(maj_h), "collecte": quand(collecte_h),
+                "statut": statut, "items": [{}] * 600}
+
+    def test_releve_partiel_nomme_la_boutique_et_ne_relance_pas(self):
+        texte = "\n".join(incident.constat_collecte(
+            self._promo(5, 0.2, ("Footshop",)), self.MAINTENANT))
+        self.assertIn("relevé partiel", texte)
+        self.assertIn("Footshop", texte)
+        self.assertIn("rien à relancer", texte)
+        self.assertNotIn("ne tourne plus", texte)
+
+    def test_collecte_a_l_arret_demande_une_relance(self):
+        texte = "\n".join(incident.constat_collecte(
+            self._promo(5, 5, ("Footshop",)), self.MAINTENANT))
+        self.assertIn("la collecte ne tourne plus", texte)
+        self.assertIn("relancer le workflow", texte)
+        self.assertNotIn("relevé partiel", texte)
+
+    def test_releve_complet_renvoie_au_journal(self):
+        texte = "\n".join(incident.constat_collecte(self._promo(0.2, 0.2), self.MAINTENANT))
+        self.assertIn("relevé complet", texte)
+        self.assertIn("journal du run", texte)
+
+    def test_fichier_illisible(self):
+        self.assertIn("illisible", "\n".join(
+            incident.constat_collecte({}, self.MAINTENANT)))
+
+    def test_issue_de_collecte_porte_le_constat(self):
+        with mock.patch.object(incident, "constat_collecte",
+                               return_value=["- **relevé partiel** : Footshop muette", ""]):
+            texte = incident.corps("Mise à jour des promos", "https://run/1", "main")
+        self.assertIn("relevé partiel", texte)
+        self.assertIn("https://run/1", texte)
+
+
 class TestIncident(unittest.TestCase):
     def test_ouverture_avec_label(self):
         api = faux([VIDE, ("/repos/x/y/labels", "POST", 201, {}),

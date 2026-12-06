@@ -26,6 +26,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 from . import RACINE
+from .verifie_sante import AGE_MAX_H, age_heures, age_tentative, charger, muettes
 
 API = "https://api.github.com"
 TITRE = "Incident · %s"
@@ -41,6 +42,11 @@ CAUSES = {
     "Notes de style": CAUSE_IA,
     "Agent structure": CAUSE_IA,
 }
+
+# Workflows de collecte : leur issue dit ce que le relevé publié montre, sinon
+# il fallait ouvrir le journal du run pour distinguer un relevé partiel d'une
+# collecte à l'arrêt.
+COLLECTE = {"Mise à jour des promos", "Surveillance du site publié"}
 
 # Verdict écrit par `canari_ia.py` et commité par `canari-ia.yml` : il porte le
 # statut HTTP du dernier muet, donc l'action à écrire dans l'issue.
@@ -118,6 +124,48 @@ def constat_ia(verdict):
     if verdict.get("repli") is False:
         lignes.append("- **aucun repli configuré** (`AI_API_KEY_BACKUP` vide) : une "
                       "panne du principal arrête tous les agents.")
+    lignes.append("")
+    return lignes
+
+
+def constat_collecte(promo=None, maintenant=None):
+    """Ce que le dernier relevé publié dit de la panne, en trois cas.
+
+    `promos.json` sépare `maj` (dernier relevé complet) et `collecte` (dernière
+    tentative) : l'issue peut donc annoncer « relevé partiel, une boutique
+    muette, rien à relancer » ou « plus aucune tentative, la collecte est à
+    l'arrêt », au lieu de la seule URL du passage en échec. Sans cette
+    distinction, les deux pannes s'écrivaient pareil et la seconde seule
+    méritait une relance.
+    """
+    if promo is None:
+        promo = charger("data/promos.json")
+    if not isinstance(promo, dict) or not promo:
+        return ["- relevé illisible : `data/promos.json` absent ou hors contrat", ""]
+    age = age_heures(promo.get("maj"), maintenant)
+    tentative = age_tentative(promo, maintenant)
+    muets = muettes(promo)
+    quand = "%.0f" % age if age is not None else "?"
+    lignes = []
+    if tentative is None:
+        lignes.append("- relevé sans date de tentative : impossible de distinguer "
+                      "un relevé partiel d’une collecte à l’arrêt")
+    elif tentative > AGE_MAX_H:
+        lignes.append("- **la collecte ne tourne plus** : dernière tentative il y a "
+                      "%.0f h (seuil %s h)" % (tentative, AGE_MAX_H))
+        lignes.append("- action : relancer le workflow ; s’il tourne sans écrire "
+                      "`promos.json`, lire son journal")
+    elif muets:
+        lignes.append("- **relevé partiel** : la collecte tourne (tentative il y a "
+                      "%.0f h) mais %s n’a pas répondu ; les prix restent ceux du "
+                      "dernier relevé complet, il y a %s h"
+                      % (tentative, ", ".join(muets), quand))
+        lignes.append("- action : rien à relancer, la boutique muette est seule en "
+                      "cause ; le passage horaire retentera")
+    else:
+        lignes.append("- **relevé complet** : toutes les boutiques ont répondu "
+                      "(relevé il y a %s h), la panne n’est pas dans les données" % quand)
+        lignes.append("- action : lire le journal du run (tests, publication ou Pages)")
     lignes.append("")
     return lignes
 
@@ -313,6 +361,8 @@ def corps(workflow, url, branche="", quand=None, verdict=None):
     lignes = [entete, ""]
     if famille == CAUSE_IA:
         lignes += constat_ia(verdict)
+    elif famille in COLLECTE:
+        lignes += constat_collecte()
     lignes += [
         "- workflow : %s" % workflow,
         "- passage : %s" % (url or "URL inconnue"),
