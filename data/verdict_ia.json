@@ -1,31 +1,43 @@
 {
- "code": 503,
- "contrat": {},
- "degrade": false,
- "detail": "Z.ai (HTTP 429 : {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}) ; Gemini (HTTP 503 : [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again l",
+ "code": null,
+ "connue": false,
+ "contrat": {
+  "Groq": false
+ },
+ "degrade": true,
+ "detail": "Z.ai (The read operation timed out) ; Gemini (The read operation timed out)",
  "durees": {
   "Gemini": [
    4.11,
    4.59,
    2.99,
-   3.59
+   3.59,
+   30.07
+  ],
+  "Groq": [
+   0.56
   ],
   "Z.ai": [
    0.58,
    1.84,
    0.92,
-   0.72
+   0.72,
+   30.32
   ]
  },
- "fournisseur": "Gemini",
+ "fournisseur": "",
  "muets": [
   "Z.ai",
   "Gemini"
  ],
- "panne": true,
- "quand": "2026-12-06T05:56:16+00:00",
+ "panne": false,
+ "panne_depuis": null,
+ "quand": "2026-12-06T10:53:26+00:00",
  "repli": true,
- "repondants": [],
- "suites_degrade": 0,
- "total": 2
+ "repondants": [
+  "Groq"
+ ],
+ "suites_degrade": 1,
+ "suites_panne": 0,
+ "total": 3
 }
