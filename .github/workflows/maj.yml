@@ -64,7 +64,16 @@ jobs:
       # collecte (plus bas). C'est lui qui bloquait tout le pipeline quand un
       # relevé de la veille était hors contrat : il échouait avant la collecte
       # qui devait le remplacer.
+      # Une suite rouge ne coupe plus la collecte : une erreur console dans
+      # l’interface (un fichier de données absent, par exemple) a arrêté la
+      # publication des promos pendant cinq jours alors que la collecte était
+      # saine. Le contrat des données (`promo.schema`) et la couverture gardent
+      # la publication honnête ; si les tests échouent, le passage les publie
+      # quand même et le job finit rouge plus bas, pour que l’incident reste
+      # ouvert et signalé.
       - name: Tests
+        id: tests
+        continue-on-error: true
         run: |
           modules=$(ls tests/test_*.py | grep -v '/test_data_integrity\.py$' \
                     | sed 's|^tests/||; s|\.py$||; s|^|tests.|')
@@ -104,7 +113,7 @@ jobs:
         run: |
           git config user.name "promos-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data feed.xml sitemap.xml p sw.js
+          git add data feed.xml sitemap.xml p sw.js robots.txt
           git diff --cached --quiet && echo 'Rien de nouveau' && exit 0
           git commit -m "Mise à jour des promos et des prix par taille"
           for i in 1 2 3; do
@@ -127,4 +136,12 @@ jobs:
         run: |
           echo "Passage dégradé : une étape non critique a échoué, les données valides sont publiées."
           echo "Voir l'étape « Collecte, prix par taille, flux et état »."
+          exit 1
+      # Les données valides sont publiées, mais la suite doit être réparée : le
+      # passage reste rouge et l'issue d'incident s'ouvre (incident.yml).
+      - name: Signalement des tests en échec
+        if: steps.tests.outcome == 'failure'
+        run: |
+          echo "Tests en échec : les données valides ont été publiées, la suite est à réparer."
+          echo "Voir l'étape « Tests » ; en local : python3 -m unittest discover -p 'test*.py'."
           exit 1

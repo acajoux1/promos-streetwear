@@ -9,6 +9,17 @@
   étape non critique (prix par taille, flux) laisse les suivantes tourner sur les fichiers
   précédents, puis le workflow rougit en fin de job — les données valides sont publiées sans
   que le passage passe pour vert.
+- **La suite de tests ne bloque plus la collecte.** Elle tourne toujours
+  avant, mais son échec n'arrête plus la publication : une erreur console dans
+  l'interface (un fichier de données absent, `data/promo_band.json`, par
+  exemple) a figé le relevé du 1er au 6 décembre 2026 alors que les collectes
+  étaient saines. Le passage publie, puis finit rouge (« Signalement des tests
+  en échec ») : l'issue d'incident reste ouverte, GitHub prévient. Le contrat
+  des données et la couverture continuent, eux, de refuser un fichier douteux.
+- Bandeau saisonnier : `data/promo_band.json` (`{"texte": "…", "jusqua":
+  "AAAA-MM-JJ"}`), affiché par `app.js`, vierge ou expiré = pas de bandeau.
+  `feed.py` le réécrit vide s'il manque : son absence produisait un 404, donc
+  une erreur console, donc un test d'interface rouge.
 - Sources : `boutiques.json` (nom, type, collection, préfixe produit). `scraper.py` construit
   ses adaptateurs à partir de ce fichier, et `canary.py` contrôle les mêmes entrées. Quand une
   collection soldée ne rend plus rien, `collection_auto()` cherche son remplaçant dans

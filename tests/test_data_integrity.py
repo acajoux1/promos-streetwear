@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import unittest
 
 from promo import RACINE
@@ -27,6 +28,28 @@ def bornes(record):
     if not par_taille:
         return (None, None)
     return (min(par_taille.values()), max(par_taille.values()))
+
+
+APP = RACINE / "app.js"
+DATA_REF = re.compile(r'["\'](data/[A-Za-z0-9_\-./]+\.json)')
+
+
+class TestFichiersDemandesParLInterface(unittest.TestCase):
+    """Un fichier de données demandé mais absent casse toute la collecte.
+
+    `app.js` interroge ces fichiers au démarrage. Un 404 n'est pas une simple
+    requête perdue : Chromium le journalise comme une erreur console, le test
+    d'interface échoue, et la collecte horaire s'arrêtait avec lui. C'est
+    exactement ce qui est arrivé avec `data/promo_band.json`.
+    """
+
+    def test_fichiers_de_donnees_references_existent(self):
+        texte = APP.read_text(encoding="utf-8")
+        references = sorted(set(DATA_REF.findall(texte)))
+        self.assertTrue(references, "aucun fichier de données reconnu dans app.js")
+        for nom in references:
+            self.assertTrue((RACINE / nom).exists(),
+                            "app.js demande %s, absent du dépôt" % nom)
 
 
 @unittest.skipUnless(os.path.exists(PARIS), "données prix_tailles.json absentes")

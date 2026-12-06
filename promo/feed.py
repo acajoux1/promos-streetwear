@@ -24,6 +24,7 @@ FEED = "feed.xml"
 SITEMAP = "sitemap.xml"
 FICHES = "p"
 TOP = "data/promos-top.json"
+BANDEAU = "data/promo_band.json"
 ROBOTS = "robots.txt"
 # Une seule source pour l'adresse : `site.json`, via config_site.py.
 SITE = config_site.lire()
@@ -248,6 +249,28 @@ def ecrire_top(promo):
     return len(best)
 
 
+def ecrire_bandeau():
+    """Garantit que `data/promo_band.json`, demandé par l’interface, existe.
+
+    Le fichier porte le bandeau saisonnier (`texte`, `jusqua`) et se modifie à
+    la main. Son absence n’était pas neutre : le `fetch` de `app.js` rendait un
+    404, que Chromium journalise comme une erreur console — le test d’interface
+    échouait donc, et la collecte horaire s’arrêtait avec lui. Un fichier absent
+    ou illisible est réécrit vide plutôt que laissé en 404.
+    """
+    try:
+        with open(BANDEAU, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and isinstance(data.get("texte"), str):
+            return False
+    except (OSError, ValueError):
+        pass
+    with open(BANDEAU, "w", encoding="utf-8") as f:
+        json.dump({"texte": "", "jusqua": None}, f, ensure_ascii=False,
+                  separators=(",", ":"))
+    return True
+
+
 def ecrire_robots(site=None):
     """`robots.txt`, qui référence le plan du site (il n'existait pas)."""
     site = site or SITE
@@ -302,6 +325,7 @@ def main():
     pages = ecrire_fiches(promo, index)
     ecrire_sitemap(promo, pages)
     top = ecrire_top(promo)
+    ecrire_bandeau()
     ecrire_robots()
     aligner_liens()
     n = min(LIMITE, len(promo.get("items") or []))
