@@ -1,12 +1,12 @@
 {
- "code": 404,
+ "code": 429,
  "connue": false,
  "contrat": {
-  "Groq": true,
-  "Z.ai": true
+  "Gemini": true,
+  "Groq": true
  },
  "degrade": true,
- "detail": "Gemini (HTTP 404 : [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat)",
+ "detail": "Z.ai (HTTP 429 : {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}})",
  "durees": {
   "Gemini": [
    4.11,
@@ -15,12 +15,14 @@
    3.59,
    30.07,
    0.68,
-   0.09
+   0.09,
+   0.7
   ],
   "Groq": [
    0.56,
    0.42,
-   0.22
+   0.22,
+   0.26
   ],
   "Z.ai": [
    0.58,
@@ -29,22 +31,23 @@
    0.72,
    30.32,
    0.45,
-   17.27
+   17.27,
+   0.57
   ]
  },
- "fournisseur": "Gemini",
+ "fournisseur": "Z.ai",
  "muets": [
-  "Gemini"
+  "Z.ai"
  ],
  "panne": false,
  "panne_depuis": null,
- "quand": "2026-12-06T12:52:31+00:00",
+ "quand": "2026-12-06T12:54:15+00:00",
  "repli": true,
  "repondants": [
-  "Z.ai",
+  "Gemini",
   "Groq"
  ],
- "suites_degrade": 3,
+ "suites_degrade": 4,
  "suites_panne": 0,
  "total": 3
 }
