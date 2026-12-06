@@ -38,7 +38,7 @@ Variables d'environnement :
   AI_MODEL             modèle (défaut : glm-4-flash)
   AI_API_KEY_BACKUP    clé(s) de secours, séparées par des virgules
   AI_API_BASE_BACKUP   base(s) de secours (défaut : Gemini)
-  AI_MODEL_BACKUP      modèle(s) de secours (défaut : gemini-2.5-flash)
+  AI_MODEL_BACKUP      modèle(s) de secours (défaut : gemini-3.5-flash-lite)
   AI_API_KEY_SECOURS   clé(s) de la troisième voie, après le secours (défaut : Groq)
   AI_API_BASE_SECOURS  base(s) de la troisième voie (défaut : https://api.groq.com/openai/v1)
   AI_MODEL_SECOURS     modèle(s) de la troisième voie (défaut : openai/gpt-oss-120b)

@@ -40,7 +40,7 @@ def modele():
 # gratuite sans carte bancaire, et la même API compatible OpenAI (endpoint
 # `/v1beta/openai/chat/completions`). Une clé se crée sur aistudio.google.com.
 BASE_REPLI = "https://generativelanguage.googleapis.com/v1beta/openai"
-MODELE_REPLI = "gemini-2.5-flash"
+MODELE_REPLI = "gemini-3.5-flash-lite"
 
 # Troisième voie, quand le principal *et* toutes les clés de secours sont à
 # terre (`AI_API_KEY_SECOURS`) : Groq, même API compatible OpenAI
