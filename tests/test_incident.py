@@ -211,13 +211,23 @@ def page_de_commentaires(page, nombre, date):
 class TestFermetureDeLaCause(unittest.TestCase):
     """Une cause n'est réparée que quand tous ses workflows sont verts."""
 
-    def lancer(self, reponses):
+    def lancer(self, reponses, verdict=None):
         api = faux(list(reponses) + [WORKFLOWS,
                     ("/repos/x/y/issues/12/comments", "POST", 201, {}),
                     ("/repos/x/y/issues/12", "PATCH", 200, {})])
-        resultat = incident.signaler("Canari des fournisseurs IA", "https://run/1",
-                                     "success", "main", "jeton", "x/y", api)
+        with mock.patch.object(incident, "verdict_fichier",
+                               return_value=dict(verdict or {})):
+            resultat = incident.signaler("Canari des fournisseurs IA", "https://run/1",
+                                         "success", "main", "jeton", "x/y", api)
         return resultat, [a for a in api.appels if a[0] == "PATCH"]
+
+    def test_une_panne_ia_encore_ouverte_garde_l_issue(self):
+        """Un passage vert pendant une panne connue ne referme pas l'issue."""
+        resultat, patchs = self.lancer(
+            [EXISTE_IA], verdict={"panne": True, "suites_panne": 3})
+        self.assertIn("gardée ouverte", resultat)
+        self.assertIn("aucun fournisseur", resultat)
+        self.assertEqual(patchs, [], "la panne n'est pas réparée par un passage sauté")
 
     def test_un_membre_encore_rouge_garde_l_issue_ouverte(self):
         resultat, patchs = self.lancer([EXISTE_IA, run(2, "success"),

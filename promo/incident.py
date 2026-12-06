@@ -386,6 +386,14 @@ def fermer(depot, workflow, jeton, requete=requete):
     if numero is None:
         return "aucun incident ouvert"
     famille = cause(workflow)
+    if famille == CAUSE_IA:
+        # Le canari écrit `panne` tant que personne ne répond. Un passage vert
+        # pendant une panne connue (les agents s'arrêtent proprement) ne doit
+        # pas refermer l'issue : la panne, elle, n'est pas réparée.
+        verdict = verdict_fichier()
+        if verdict.get("panne"):
+            return ("issue gardée ouverte : le canari ne voit toujours aucun "
+                    "fournisseur répondre")
     if famille != workflow:
         # Une cause n'est réparée que quand tous ses workflows sont verts : le
         # canari peut repasser avant l'histoire, et fermer là-dessus enterrait

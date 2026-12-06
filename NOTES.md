@@ -365,7 +365,13 @@ Les tests vivent dans `tests/` (paquet, lancé depuis la racine) :
   `data/verdict_ia.json` — qui répond, avec quel statut, en combien de temps, et la médiane des
   trente derniers passages. Trois états : **vert** ; **dégradé** (au moins un muet : bandeau dans
   le résumé, annotation `::warning`, issue seulement au deuxième passage d'affilée) ; **panne**
-  (personne ne répond, run rouge tout de suite). Il signale aussi l'absence de repli
+  (personne ne répond : le **premier** passage est rouge et ouvre l'issue, les suivants restent
+  verts avec une annotation et disent depuis quand la panne dure — sans cela, chaque matin
+  ajoutait un commentaire à une issue déjà ouverte et un rouge de trois semaines ne se lisait
+  plus). `verdict_ia.json` porte pour cela `suites_panne`, `panne_depuis` et `connue` ; les agents
+  de 05:20 et 06:10 sortent en `0` quand la panne est connue au lieu de sortir en échec, et
+  `incident.fermer()` refuse de refermer l'issue tant que le canari ne voit aucun répondant. Il
+  signale aussi l'absence de repli
   (`AI_API_KEY_BACKUP` vide) et un fournisseur qui n'honore pas la sortie JSON. Les agents de
   05:20 et 06:10 lisent ce verdict (`PROMOS_VERDICT`) et s'arrêtent **avant** le premier appel
   quand il annonce une panne : quatre passages ne racontent plus la même histoire quatre fois.

@@ -52,6 +52,43 @@ class TestCanariFournisseursIa(unittest.TestCase):
         self.assertIn("Aucun fournisseur ne répond", res["journal"].call_args[0][0])
         self.assertEqual(res["annot"].call_args[0][0], "error")
 
+    def test_la_panne_qui_dure_reste_verte_et_ne_reposte_plus(self):
+        """Une panne déjà signalée ne commente plus l'issue chaque matin."""
+        ancien = {"panne": True, "suites_panne": 1,
+                  "panne_depuis": "2026-11-27T05:00:00+00:00"}
+        res = self.lancer([essai("Z.ai", False, "HTTP 429", code=429),
+                           essai("Gemini", False, "HTTP 503", code=503)],
+                          ancien=ancien)
+        self.assertEqual(res["code"], 0, "une panne connue ne doit plus être rouge")
+        self.assertIn("Panne connue depuis le 2026-11-27", res["resume"])
+        self.assertIn("2ᵉ passage", res["resume"])
+        self.assertEqual(res["annot"].call_args[0][0], "warning")
+        verdict = res["verdict"]
+        self.assertTrue(verdict["panne"])
+        self.assertTrue(verdict["connue"])
+        self.assertEqual(verdict["suites_panne"], 2)
+        self.assertEqual(verdict["panne_depuis"], "2026-11-27T05:00:00+00:00")
+
+    def test_un_verdict_ancien_sans_compteur_ne_rougit_pas(self):
+        """Le premier passage après ce changement ne recommentera pas l'issue."""
+        res = self.lancer([essai("Z.ai", False, "HTTP 429", code=429),
+                           essai("Gemini", False, "HTTP 503", code=503)],
+                          ancien={"panne": True, "quand": "2026-12-05T05:00:00+00:00"})
+        self.assertEqual(res["code"], 0)
+        self.assertEqual(res["verdict"]["suites_panne"], 2)
+        self.assertTrue(res["verdict"]["connue"])
+
+    def test_une_panne_qui_revient_redevient_rouge(self):
+        """Après un retour au vert, la panne suivante est une nouvelle."""
+        res = self.lancer([essai("Z.ai", False, "HTTP 429", code=429),
+                           essai("Gemini", False, "HTTP 503", code=503)],
+                          ancien={"panne": False, "suites_panne": 0,
+                                  "panne_depuis": None})
+        self.assertEqual(res["code"], 1)
+        self.assertEqual(res["verdict"]["suites_panne"], 1)
+        self.assertFalse(res["verdict"]["connue"])
+        self.assertTrue(res["verdict"]["panne_depuis"])
+
     def test_un_fournisseur_sans_cle_est_muet_dans_le_tableau(self):
         res = self.lancer([essai("Z.ai", False, "aucune clé configurée"),
                            essai("Gemini", False, "aucune clé configurée")])

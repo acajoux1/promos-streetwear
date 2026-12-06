@@ -579,6 +579,37 @@ class TestVerdictDuCanari(unittest.TestCase):
             self.assertEqual(commun.canari_muet(), "")
 
 
+class TestPanneConnue(unittest.TestCase):
+    """Au-delà du premier passage, une panne sans fournisseur est un état connu."""
+
+    def verdict(self, contenu):
+        # Un verdict sans date n'est jamais cru : `verdict_canari()` le rejette.
+        contenu = dict(contenu, quand=datetime.now(timezone.utc).isoformat())
+        d = tempfile.mkdtemp()
+        chemin = Path(d) / "verdict.json"
+        chemin.write_text(json.dumps(contenu), encoding="utf-8")
+        return chemin
+
+    def lire(self, contenu):
+        chemin = self.verdict(contenu)
+        with mock.patch.dict(os.environ, {"PROMOS_VERDICT": str(chemin)}):
+            return commun.panne_connue()
+
+    def test_le_premier_passage_n_est_pas_connu(self):
+        self.assertFalse(self.lire({"panne": True, "suites_panne": 1}))
+
+    def test_une_panne_qui_dure_est_connue(self):
+        self.assertTrue(self.lire({"panne": True, "suites_panne": 2}))
+        self.assertTrue(self.lire({"panne": True, "suites_panne": 9}))
+
+    def test_un_verdict_sans_panne_n_est_pas_une_panne_connue(self):
+        self.assertFalse(self.lire({"panne": False, "suites_panne": 4}))
+        self.assertFalse(self.lire({"degrade": True}))
+
+    def test_un_compteur_illisible_ne_conclut_pas(self):
+        self.assertFalse(self.lire({"panne": True, "suites_panne": "beaucoup"}))
+
+
 class TestContratJson(unittest.TestCase):
     """La sonde peut demander la sortie JSON dont l'agent structure a besoin."""
 

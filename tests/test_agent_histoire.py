@@ -407,6 +407,7 @@ class TestCourtCircuitDuCanari(unittest.TestCase):
                 mock.patch.object(histoire.c, "a_une_cle", return_value=True), \
                 mock.patch.object(histoire.c, "canari_muet",
                                   return_value="le canari n'a vu personne"), \
+                mock.patch.object(histoire.c, "panne_connue", return_value=False), \
                 mock.patch.object(histoire, "fiche") as fiche, \
                 mock.patch.object(histoire.c, "resumer") as resume:
             self.assertEqual(histoire.main(), 1)
@@ -417,8 +418,34 @@ class TestCourtCircuitDuCanari(unittest.TestCase):
         with mock.patch.object(histoire.c, "a_une_cle", return_value=True), \
                 mock.patch.object(histoire.c, "canari_muet",
                                   return_value="le canari n'a vu personne"), \
+                mock.patch.object(histoire.c, "panne_connue", return_value=False), \
                 mock.patch.object(histoire.c, "diagnostic_fournisseurs") as diag, \
                 mock.patch.object(histoire.c, "resumer") as resume:
             self.assertEqual(histoire.diagnostic(), 1)
         diag.assert_not_called()
         self.assertIn("Passage sauté", resume.call_args[0][0])
+
+    def test_une_panne_connue_reste_verte(self):
+        """La panne est déjà signalée : le passage ne reposte pas d'échec."""
+        with mock.patch.object(histoire, "candidats", return_value=[(8, "kardo")]), \
+                mock.patch.object(histoire.c, "lire_json", return_value={"items": {}}), \
+                mock.patch.object(histoire.c, "a_une_cle", return_value=True), \
+                mock.patch.object(histoire.c, "canari_muet",
+                                  return_value="le canari n'a vu personne"), \
+                mock.patch.object(histoire.c, "panne_connue", return_value=True), \
+                mock.patch.object(histoire, "fiche") as fiche, \
+                mock.patch.object(histoire.c, "resumer") as resume:
+            self.assertEqual(histoire.main(), 0, "une panne connue ne doit plus être rouge")
+        fiche.assert_not_called()
+        self.assertIn("Dégradé", resume.call_args[0][0])
+
+    def test_le_diagnostic_d_une_panne_connue_reste_vert(self):
+        with mock.patch.object(histoire.c, "a_une_cle", return_value=True), \
+                mock.patch.object(histoire.c, "canari_muet",
+                                  return_value="le canari n'a vu personne"), \
+                mock.patch.object(histoire.c, "panne_connue", return_value=True), \
+                mock.patch.object(histoire.c, "diagnostic_fournisseurs") as diag, \
+                mock.patch.object(histoire.c, "resumer") as resume:
+            self.assertEqual(histoire.diagnostic(), 0)
+        diag.assert_not_called()
+        self.assertIn("Dégradé", resume.call_args[0][0])

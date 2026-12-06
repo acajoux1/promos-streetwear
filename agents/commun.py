@@ -211,6 +211,29 @@ def verdict_canari(max_age_heures=6):
     return v
 
 
+# Nombre de passages sans aucun fournisseur avant que la panne soit « connue » :
+# le premier ouvre l'issue, les suivants ne la commentent plus et laissent le
+# passage vert (même règle que `canari_ia.PASSAGES_PANNE`).
+PANNE_CONNUE_PASSAGES = 2
+
+
+def panne_connue(verdict=None):
+    """Vrai quand la panne dure déjà : inutile de la signaler de nouveau.
+
+    Le canari compte ses passages sans répondant (`suites_panne`) et date le
+    premier (`panne_depuis`). Au-delà du premier, la panne est un état connu :
+    le passage reste vert, l'issue déjà ouverte n'est plus commentée et
+    `incident.py` refuse de la refermer tant que personne ne répond.
+    """
+    v = verdict if isinstance(verdict, dict) else verdict_canari()
+    if not v or not v.get("panne"):
+        return False
+    try:
+        return int(v.get("suites_panne") or 0) >= PANNE_CONNUE_PASSAGES
+    except (TypeError, ValueError):
+        return False
+
+
 def canari_muet():
     """Pourquoi le passage peut s'arrêter tout de suite, ou "" s'il peut travailler.
 

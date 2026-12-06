@@ -243,10 +243,17 @@ def main():
     # refaire douze appels à 06:10 ne produit rien de plus et retarde l'issue.
     raison = commun.canari_muet()
     if raison:
-        print("Passage sauté : %s." % raison)
-        commun.resumer("## Notes de style\n\nPassage sauté : %s." % raison)
+        # Panne déjà signalée par le canari : le passage reste vert, l'issue
+        # ouverte n'est pas commentée une fois de plus, et l'état de panne est
+        # quand même enregistré pour que `etat.html` la montre.
+        connu = commun.panne_connue()
+        print("Passage sauté (%s) : %s." % ("panne connue" if connu else "panne", raison))
+        commun.resumer("## Notes de style\n\n%s — passage sauté : %s."
+                       % ("**Dégradé** (panne connue)" if connu else "Passage sauté", raison))
+        if connu:
+            commun.annotation("warning", "Panne IA connue, passage sauté : %s" % raison)
         enregistrer("panne")
-        return 1
+        return 0 if connu else 1
 
     cible = choisir(promos, cache, args.limit, args.refresh_days)
     print("%d article(s) à décrire (cache : %d, couverture de la cible : %.1f %%)."

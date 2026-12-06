@@ -332,6 +332,16 @@ def diagnostic():
         return 1
     raison = c.canari_muet()
     if raison:
+        if c.panne_connue():
+            # Panne déjà signalée : le passage reste vert, l'issue reste ouverte
+            # et ne reçoit pas un commentaire de plus chaque matin.
+            c.annotation("warning", "Panne IA connue, passage sauté : %s" % raison)
+            c.resumer("## Diagnostic des fournisseurs\n\n**Dégradé** — passage "
+                      "sauté : %s.\n\nLa panne est déjà connue et l'issue "
+                      "d'incident reste ouverte : ce passage ne la commente pas."
+                      % raison)
+            c.log("Passage sauté (panne connue) :", raison)
+            return 0
         c.resumer("## Diagnostic des fournisseurs\n\nPassage sauté : %s." % raison)
         c.log("Passage sauté :", raison)
         return 1
@@ -375,6 +385,13 @@ def main():
     # tenter seize marques à 05:20 ne fait que répéter la même panne.
     raison = c.canari_muet()
     if raison:
+        if c.panne_connue():
+            c.annotation("warning", "Panne IA connue, passage sauté : %s" % raison)
+            c.resumer("## Résultats par marque\n\n**Dégradé** — passage sauté : %s.\n\n"
+                      "La panne est déjà connue et l'issue d'incident reste "
+                      "ouverte : ce passage ne la commente pas." % raison)
+            c.log("Passage sauté (panne connue) :", raison)
+            return 0
         c.resumer("## Résultats par marque\n\nPassage sauté : %s." % raison)
         c.log("Passage sauté :", raison)
         return 1

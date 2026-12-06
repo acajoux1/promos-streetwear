@@ -115,7 +115,7 @@ class TestEtatDesPannes(unittest.TestCase):
                  "remise": 10} for i in range(3)]
 
     def lancer(self, suite, cache=None, argv=("enrich.py", "--limit", "5"),
-               canari="", horloge=None):
+               canari="", horloge=None, panne_connue=False):
         appels = []
 
         def faux(texte, *args, **kwargs):
@@ -136,6 +136,8 @@ class TestEtatDesPannes(unittest.TestCase):
                                                  return_value=True))
             pile.enter_context(mock.patch.object(enrich.commun, "canari_muet",
                                                  return_value=canari))
+            pile.enter_context(mock.patch.object(enrich.commun, "panne_connue",
+                                                 return_value=panne_connue))
             pile.enter_context(mock.patch.object(enrich.commun, "appeler",
                                                  side_effect=faux))
             pile.enter_context(mock.patch.object(enrich.time, "sleep"))
@@ -177,6 +179,14 @@ class TestEtatDesPannes(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(appels, [], "aucun appel quand le canari a déjà vu la panne")
         self.assertEqual(etat["dernier_code"], "panne")
+
+    def test_une_panne_connue_reste_verte(self):
+        """Une panne déjà signalée par le canari ne reposte pas d'échec."""
+        code, appels, etat = self.lancer([None], canari="le canari n'a vu personne",
+                                        panne_connue=True)
+        self.assertEqual(code, 0, "une panne connue ne doit plus être rouge")
+        self.assertEqual(appels, [], "aucun appel quand le canari a déjà vu la panne")
+        self.assertEqual(etat["dernier_code"], "panne", "l'état reste visible sur etat.html")
 
     def test_le_budget_de_temps_arrete_la_boucle(self):
         vus = []
