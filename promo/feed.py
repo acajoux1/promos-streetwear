@@ -180,6 +180,39 @@ def fiche_html(x, entree, maj):
     tailles = ('<div class="lbl">Tailles &amp; prix</div><div class="tabs">'
                + "".join(blocs) + "</div>") if blocs else ""
 
+    # Données structurées Product (JSON-LD), cohérentes avec les balises OG :
+    # même nom, image, description, url. Les rich results Google en dépendent.
+    offre = {
+        "@type": "Offer",
+        "url": str(x.get("lien") or ""),
+        "priceCurrency": "EUR",
+        "price": x.get("prix"),
+        "availability": "https://schema.org/InStock",
+    }
+    if str(x.get("boutique") or "").strip():
+        offre["seller"] = {"@type": "Organization", "name": str(x.get("boutique") or "")}
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": nom_affiche(x),
+        "image": image_absolue(x.get("image") or ""),
+        "description": resume,
+        "url": canonique,
+        "offers": offre,
+    }
+    marque = str(x.get("marque") or "").strip()
+    if marque:
+        ld["brand"] = {"@type": "Brand", "name": marque}
+    remise_val = x.get("remise")
+    if isinstance(remise_val, (int, float)) and not isinstance(remise_val, bool):
+        ld["additionalProperty"] = [
+            {"@type": "PropertyValue", "name": "Remise", "value": f"{remise_val} %"}
+        ]
+    # Sérialisation sûre dans un <script> : on échappe « </ » pour ne pas
+    # casser la balise, et on garde l'unicode lisible.
+    ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    json_ld_tag = f'<script type="application/ld+json">{ld_json}</script>'
+
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -197,6 +230,7 @@ def fiche_html(x, entree, maj):
 <meta property="og:url" content="{canonique}">
 <meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">
+{json_ld_tag}
 <link rel="icon" type="image/png" sizes="192x192" href="../icone-192.png">
 <link rel="stylesheet" href="../style.css">
 <title>{nom} — {prix} · PROMOS.</title>
