@@ -487,7 +487,7 @@ class TestFournisseurs(unittest.TestCase):
             "https://api.groq.com/openai/v1",
         ])
         self.assertEqual([f["modele"] for f in liste],
-                         ["glm-4-flash", "gemini-3.8-flash", "llama-4-scout"])
+                         ["glm-4.5-flash", "gemini-3.8-flash", "llama-4-scout"])
 
     def test_une_seule_base_et_un_seul_modele_valent_pour_toutes_les_cles(self):
         liste, _ = self.lire(

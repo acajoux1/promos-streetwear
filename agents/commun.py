@@ -32,7 +32,7 @@ def base_api():
 
 
 def modele():
-    return env("AI_MODEL", "glm-4-flash")
+    return env("AI_MODEL", "glm-4.5-flash")
 
 
 # Repli quand le fournisseur principal refuse : clé refusée (401/403), quota

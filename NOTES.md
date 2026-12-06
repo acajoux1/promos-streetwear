@@ -90,7 +90,7 @@
   quotidienne (`.github/workflows/agent-notes.yml`, 06:10) et pousse `data/descriptions.json`
   directement dans `main` : ce sont des données additives, et elles ne s'arrêtent plus quand
   l'agent histoire n'a pas de fournisseur. API compatible OpenAI : `AI_API_KEY`, `AI_API_BASE`
-  (défaut `https://api.z.ai/api/paas/v4`), `AI_MODEL` (défaut `glm-4-flash`), lus dans les
+     (défaut `https://api.z.ai/api/paas/v4`), `AI_MODEL` (défaut `glm-4.5-flash`), lus dans les
   secrets du dépôt, jamais dans le code. Les réponses hors bornes (60–320 caractères, pas d’URL,
   pas de prix, ponctuation finale) sont écartées. **Sans `AI_API_KEY`, le script n'écrit aucune
   note et sort en 0** : la collecte n’en dépend pas. Un bloc `_etat` (dernier code, dernière

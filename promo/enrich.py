@@ -35,7 +35,7 @@ le secours est tombé aussi.
 Variables d'environnement :
   AI_API_KEY           clé du fournisseur principal
   AI_API_BASE          base compatible OpenAI (défaut : Z.ai)
-  AI_MODEL             modèle (défaut : glm-4-flash)
+  AI_MODEL             modèle (défaut : glm-4.5-flash)
   AI_API_KEY_BACKUP    clé(s) de secours, séparées par des virgules
   AI_API_BASE_BACKUP   base(s) de secours (défaut : Gemini)
   AI_MODEL_BACKUP      modèle(s) de secours (défaut : gemini-3.5-flash-lite)
