@@ -62,6 +62,7 @@ const AIDES_APP = [
   "norm",
   "uniqueRawSizes",
   "getT",
+  "sizeOfferList",
   "catOf",
   "searchScore",
   "pass",
@@ -135,8 +136,8 @@ function creerPage(opts) {
      d'app.js. IDX et SZ_MAP restent vides et les offres comparées n'ont pas de
      prix par taille, d'où le repli de shoePriceBounds() sur x.prix ; les tailles
      cherchées, elles, sont lues dans les articles comme sur le site. */
-  sab.IDX = {};
-  sab.SZ_MAP = {};
+  sab.IDX = o.idx || {};
+  sab.SZ_MAP = o.sz || {};
   sab.sizeOfferList = () => ({});
   AIDES_APP.forEach((nom) => {
     vm.runInContext(decouper(nom), sab, { filename: "app.js#" + nom });
@@ -312,6 +313,26 @@ const AIDES_ARTICLES = {
   },
 };
 
+/* Articles dont le prix varie par taille, avec leurs données IDX/SZ_MAP
+   réalistes : min/max par lien, variantes par taille, prix par taille et repli
+   sur le prix de l'article. shoePriceBounds() doit lire ces données au lieu de
+   retomber sur x.prix. */
+const BORNES_ARTICLES = {
+  idx: { lien: "b-idx", nom: "Sneaker IDX", prix: 90 },
+  variantes: { lien: "b-var", nom: "Sneaker Var", prix: 90 },
+  prixParTaille: { lien: "b-ppt", nom: "Sneaker PPT", prix: 90 },
+  idxP: { lien: "b-idxp", nom: "Sneaker IdxP", prix: 90 },
+  repli: { lien: "b-repli", nom: "Sneaker Repli", prix: 75 },
+};
+const BORNES_IDX = {
+  "b-idx": { min: 80, max: 120 },
+  "b-idxp": { p: { "42": 85, "43": 95 } },
+};
+const BORNES_SZ = {
+  "b-var": { variantes: [{ taille: "42", prix: 90 }, { taille: "43", prix: 110 }] },
+  "b-ppt": { prix_par_taille: { "42": 95, "43": 105 } },
+};
+
 /* Les aides de classement d'app.js sur ces articles : le rayon déduit par
    catOf() et la recherche tolérante de searchScore() (synonyme, pluriel,
    taille, absence). */
@@ -339,12 +360,133 @@ function parcoursAides() {
   };
 }
 
+function parcoursBornes() {
+  const page = creerPage({ articles: BORNES_ARTICLES, idx: BORNES_IDX, sz: BORNES_SZ });
+  const a = BORNES_ARTICLES;
+  const out = {};
+  Object.keys(a).forEach((k) => {
+    out[k] = page.sab.shoePriceBounds(a[k]);
+  });
+  return out;
+}
+
+/* Propriétés de catOf() : le résultat reste dans l'ensemble des rayons
+   connus et la fonction est déterministe, sur des articles générés. */
+function parcoursProprietesCat() {
+  const { sab } = creerPage({ articles: {}, d: [] });
+  const rayonsPossibles = [
+    ["Footwear", "Sneakers"],
+    ["Apparel", "T-shirts"],
+    ["Apparel"],
+    ["Accessories", "Headwear"],
+    ["Apparel", "Underwear"],
+    [],
+  ];
+  const mots = ["sneakers", "shoes", "tee", "shirt", "hoodie", "boxer", "cap", "hat", "socks", "bag", "air", "force"];
+  const marques = ["Converse", "Nike", "Boutique B", "Adidas", "Puma"];
+  const boutiques = ["Boutique A", "Boutique B"];
+  let seed = 20261207;
+  function rnd() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  }
+  function pick(arr) {
+    return arr[Math.floor(rnd() * arr.length)];
+  }
+  const violations = [];
+  let total = 0;
+  for (let i = 0; i < 300; i++) {
+    const article = {
+      lien: "/products/" + pick(mots) + "-" + i,
+      nom: pick(mots) + (rnd() < 0.5 ? " Pro" : ""),
+      marque: pick(marques),
+      boutique: pick(boutiques),
+      cat: pick(rayonsPossibles),
+      tailles: rnd() < 0.6 ? [String(36 + Math.floor(rnd() * 12))] : [],
+    };
+    total++;
+    try {
+      const c = sab.catOf(article);
+      if (!["chau", "tee", "vet", "sub", "acc"].includes(c))
+        violations.push("catOf hors ensemble: " + c);
+      const c2 = sab.catOf(article);
+      if (c2 !== c) violations.push("catOf non déterministe");
+    } catch (e) {
+      violations.push("catOf exception: " + (e && e.stack ? e.stack : e));
+    }
+    if (violations.length >= 10) break;
+  }
+  return { total, violations };
+}
+
+/* Propriétés de searchScore() : résultat numérique non négatif, déterministe,
+   et 1 pour une recherche vide, sur des articles et requêtes générés. */
+function parcoursProprietesSearch() {
+  const { sab } = creerPage({ articles: {}, d: [] });
+  const mots = ["sneakers", "shoes", "tee", "shirt", "hoodie", "boxer", "cap", "hat", "socks", "bag", "air", "force", "manteau"];
+  const marques = ["Converse", "Nike", "Boutique B", "Adidas", "Puma"];
+  const boutiques = ["Boutique A", "Boutique B"];
+  const rayonsPossibles = [
+    ["Footwear", "Sneakers"],
+    ["Apparel", "T-shirts"],
+    ["Apparel"],
+    ["Accessories", "Headwear"],
+    ["Apparel", "Underwear"],
+    [],
+  ];
+  let seed = 7012026;
+  function rnd() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  }
+  function pick(arr) {
+    return arr[Math.floor(rnd() * arr.length)];
+  }
+  const violations = [];
+  let total = 0;
+  for (let i = 0; i < 300; i++) {
+    const article = {
+      lien: "/products/" + pick(mots) + "-" + i,
+      nom: pick(mots) + (rnd() < 0.5 ? " Pro" : ""),
+      marque: pick(marques),
+      boutique: pick(boutiques),
+      cat: pick(rayonsPossibles),
+      tailles: rnd() < 0.6 ? [String(36 + Math.floor(rnd() * 12))] : [],
+    };
+    const requetes = ["", "   ", pick(mots), pick(mots) + "s", "42", pick(mots) + " " + pick(mots), "manteau"];
+    for (const relax of [false, true]) {
+      for (const q of requetes) {
+        total++;
+        try {
+          const s = sab.searchScore(article, q, relax);
+          if (typeof s !== "number" || !Number.isFinite(s) || s < 0)
+            violations.push("searchScore non numérique/négatif: " + s);
+          const s2 = sab.searchScore(article, q, relax);
+          if (s2 !== s) violations.push("searchScore non déterministe");
+          if (q.trim() === "" && s !== 1) violations.push("recherche vide != 1: " + s);
+        } catch (e) {
+          violations.push("searchScore exception: " + (e && e.stack ? e.stack : e));
+        }
+        if (violations.length >= 10) break;
+      }
+      if (violations.length >= 10) break;
+    }
+    if (violations.length >= 10) break;
+  }
+  return { total, violations };
+}
+
 (async () => {
   const reel = await parcoursReel();
   const espion = await parcoursMoteurEspion();
   const filtres = await parcoursFiltres();
   const aides = parcoursAides();
-  process.stdout.write(JSON.stringify({ reel, espion, filtres, aides }));
+  const bornes = parcoursBornes();
+  const proprietesCat = parcoursProprietesCat();
+  const proprietesSearch = parcoursProprietesSearch();
+  process.stdout.write(
+    JSON.stringify({ reel, espion, filtres, aides, bornes, proprietesCat, proprietesSearch })
+  );
 })().catch((e) => {
   console.error(e && e.stack ? e.stack : e);
   process.exit(1);

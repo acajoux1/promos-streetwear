@@ -49,6 +49,9 @@ class TestVeillePremierPlan(unittest.TestCase):
         cls.espion = cls.runs["espion"]
         cls.filtres = cls.runs["filtres"]
         cls.aides = cls.runs["aides"]
+        cls.bornes = cls.runs["bornes"]
+        cls.proprietesCat = cls.runs["proprietesCat"]
+        cls.proprietesSearch = cls.runs["proprietesSearch"]
 
     def test_seuil_atteint(self):
         seuils = [n for n in self.reel["premier"] if n["t"] == "Seuil atteint"]
@@ -153,6 +156,28 @@ class TestVeillePremierPlan(unittest.TestCase):
         self.assertEqual(scores["absent"], 0)
         self.assertEqual(scores["absentRelax"], 0)
         self.assertEqual(scores["autreArticle"], 0)
+
+    def test_shoePriceBounds_sur_donnees_reelles(self):
+        # IDX/SZ_MAP réels : min/max par lien, variantes, prix par taille et
+        # repli sur le prix de l'article quand aucune donnée n'est présente.
+        bornes = self.bornes
+        self.assertEqual(bornes["idx"], {"min": 80, "max": 120})
+        self.assertEqual(bornes["variantes"], {"min": 90, "max": 110})
+        self.assertEqual(bornes["prixParTaille"], {"min": 95, "max": 105})
+        self.assertEqual(bornes["idxP"], {"min": 85, "max": 95})
+        self.assertEqual(bornes["repli"], {"min": 75, "max": 75})
+
+    def test_catOf_proprietes(self):
+        # catOf() reste dans l'ensemble des rayons connus et est déterministe,
+        # sur des articles générés plutôt que sur les six fixtures.
+        self.assertEqual(self.proprietesCat["violations"], [])
+        self.assertGreaterEqual(self.proprietesCat["total"], 100)
+
+    def test_searchScore_proprietes(self):
+        # searchScore() reste numérique, non négatif, déterministe et vaut 1
+        # pour une recherche vide, sur des articles et requêtes générés.
+        self.assertEqual(self.proprietesSearch["violations"], [])
+        self.assertGreaterEqual(self.proprietesSearch["total"], 100)
 
 
 if __name__ == "__main__":
