@@ -1,0 +1,20 @@
+{
+ "_maj": "2026-12-07T08:21:39",
+ "problemes": [
+  {
+   "fichier": "index.html",
+   "gravite": "moyenne",
+   "message": "1 bouton(s) sans texte visible"
+  },
+  {
+   "fichier": "app.js",
+   "gravite": "moyenne",
+   "message": "190 marque(s) sans histoire ; les plus fournies : adidas performance (31), bisous bisous bisous (20), end. label (18), columbia (16), axel arigato (16), keen (15), starcow (14), mizuno (14)"
+  },
+  {
+   "fichier": "descriptions",
+   "gravite": "basse",
+   "message": "4869/5187 article(s) sans note du radar"
+  }
+ ]
+}
