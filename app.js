@@ -116,9 +116,20 @@ var t=new Date(d+"T00:00:00Z").getTime();
 return (Date.now()-t)<=(n+1)*86400000;
 }
 function isDrop(x){return x.prec!=null&&x.prec>x.prix+0.01&&recent(x.chg,7)}
+var MARQUES_SYNONYMES={"nike sportswear":"nike","nike air":"nike","nike sb":"nike","adidas originals":"adidas","adidas performance":"adidas","adidas terrex":"adidas","the north face":"the north face","tnf":"the north face","carhartt wip":"carhartt","under armour":"under armour","dr martens":"dr martens","dr. martens":"dr martens","levi's":"levis","levis":"levis","vans vault":"vans","puma select":"puma","asics tiger":"asics","salomon sportstyle":"salomon","reebok classics":"reebok","hoka one one":"hoka","timberland pro":"timberland","calvin klein jeans":"calvin klein","champion reverse weave":"champion","lacoste live":"lacoste"};
+function normBrandName(s){
+s=String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+s=s.replace(/\s+/g," ");
+return MARQUES_SYNONYMES[s]||s;
+}
+function normModelName(s){
+return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+}
 function brandOf(x){return (x.marque||"").trim()}
-function bkey(x){return brandOf(x).toLowerCase()}
-function nkey(x){return (x.nom||"").toLowerCase().replace(/[^a-z0-9]+/g,"")}
+function bkey(x){return normBrandName(brandOf(x))}
+function nkey(x){return normModelName(x.nom||"")}
+function brandNorm(s){return normBrandName(s)}
+function modelKey(s){return normModelName(s)}
 function cleanSearchStr(s){
 return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }

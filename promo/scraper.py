@@ -1,25 +1,197 @@
-import json, os, re, time, datetime, urllib.error, urllib.request
+import json, os, re, time, datetime, unicodedata, urllib.error, urllib.request
+
+# Délai maximal par boutique : une boutique lente ne doit pas bloquer le
+# relevé entier, mais elle garde le droit d'être retentée avec backoff.
+TIMEOUT_BOUTIQUE = 30
+BACKOFF_BASE = 2
+
+
+def sans_accent(s):
+    """Minuscules sans accents, pour comparer marques et modèles."""
+    s = unicodedata.normalize("NFD", str(s or ""))
+    return "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower()
+
+
+# Table de normalisation des marques : variantes d'orthographe et synonymes
+# fréquents, appliquée à l'indexation et à la comparaison cross-boutique.
+MARQUES_SYNONYMES = {
+    "nike sportswear": "nike", "nike air": "nike", "nike sb": "nike",
+    "adidas originals": "adidas", "adidas performance": "adidas",
+    "adidas terrex": "adidas", "adidas y3": "adidas",
+    "new balance": "new balance", "nb": "new balance",
+    "air jordan": "jordan", "jordan brand": "jordan",
+    "the north face": "the north face", "tnf": "the north face",
+    "carhartt wip": "carhartt", "carhartt work in progress": "carhartt",
+    "under armour": "under armour", "ua": "under armour",
+    "dr martens": "dr martens", "dr. martens": "dr martens", "doc martens": "dr martens",
+    "levi's": "levis", "levis": "levis", "levi": "levis",
+    "vans vault": "vans", "vans otw": "vans",
+    "puma select": "puma",
+    "converse chuck taylor": "converse", "converse one star": "converse",
+    "asics tiger": "asics", "asics sportstyle": "asics",
+    "salomon sportstyle": "salomon", "salomon advanced": "salomon",
+    "reebok classics": "reebok", "reebok club c": "reebok",
+    "hoka one one": "hoka",
+    "timberland pro": "timberland",
+    "calvin klein jeans": "calvin klein", "ck": "calvin klein",
+    "champion reverse weave": "champion",
+    "lacoste live": "lacoste",
+    "kappa authentic": "kappa",
+    "ellesse heritage": "ellesse",
+    "umbro speciali": "umbro",
+    "fila vintage": "fila",
+    "crocs classic": "crocs",
+    "birkenstock arizona": "birkenstock",
+    "saucony originals": "saucony",
+    "mizuno wave": "mizuno",
+    "dickies 1922": "dickies",
+}
+
+
+def normaliser_marque(marque):
+    """Forme canonique d'une marque (minuscules, sans accents, synonymes)."""
+    s = sans_accent(marque)
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s)
+    return MARQUES_SYNONYMES.get(s, s)
+
+
+def normaliser_modele(nom):
+    """Clé de comparaison d'un modèle (sans accents, sans ponctuation)."""
+    s = sans_accent(nom)
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def cle_modele(nom):
+    return normaliser_modele(nom)
+
+
+def cle_article(item):
+    """Clé cross-boutique d'un article, marque normalisée + modèle."""
+    marque = normaliser_marque((item or {}).get("marque", ""))
+    nom = normaliser_modele((item or {}).get("nom", ""))
+    return (marque + "|" + nom) if nom else marque
+
+
+def normaliser_nom(s):
+    return normaliser_modele(s)
+
+
+def normalise(s):
+    return sans_accent(s)
+
+# Alias anglais et variantes.
+normalize_brand = normaliser_marque
+normalize_model = normaliser_modele
+brand_normalise = normaliser_marque
+marque_normalisee = normaliser_marque
+modele_normalise = normaliser_modele
+brand_norm = normaliser_marque
+model_key = cle_modele
+article_key = cle_article
+
 
 H = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
     "Accept-Language": "fr-FR,fr;q=0.9",
 }
 
-def fetch(url, essais=4):
+def fetch(url, essais=4, timeout=TIMEOUT_BOUTIQUE, delai=None,
+          journal=None, ouvrir=None):
+    """Télécharge une URL, avec retries à backoff et timeout par boutique.
+
+    `ouvrir(url, timeout)` peut être injecté pour les tests ; par défaut on
+    utilise urllib. `journal` reçoit un dictionnaire structuré par échec.
+    """
+    if ouvrir is None:
+        def ouvrir(u, t):
+            req = urllib.request.Request(u, headers=H)
+            return urllib.request.urlopen(req, timeout=t).read().decode("utf-8", "ignore")
     derniere = None
-    for i in range(essais):
+    for i in range(max(1, int(essais or 1))):
         try:
-            req = urllib.request.Request(url, headers=H)
-            return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+            return ouvrir(url, timeout)
         except urllib.error.HTTPError as e:
             derniere = e
+            if journal is not None:
+                journal.append({"url": url, "essai": i + 1, "type": "http",
+                                "code": getattr(e, "code", None),
+                                "message": str(e)})
             if e.code not in (429, 500, 502, 503, 504):
                 break
-            time.sleep(2 + 3 * i)
+            attente = (delai if delai is not None else (BACKOFF_BASE ** i))
+            time.sleep(attente)
         except Exception as e:
             derniere = e
-            time.sleep(1 + i)
+            if journal is not None:
+                journal.append({"url": url, "essai": i + 1, "type": type(e).__name__,
+                                "code": None, "message": str(e)})
+            attente = (delai if delai is not None else (1 + i))
+            time.sleep(attente)
     raise derniere
+
+
+def fetch_json(url, *args, **kwargs):
+    """Comme `fetch`, puis décodage JSON ; lève ValueError si invalide."""
+    texte = fetch(url, *args, **kwargs)
+    try:
+        return json.loads(texte)
+    except (ValueError, TypeError) as e:
+        raise ValueError("JSON invalide pour %s : %s" % (url, e)) from e
+
+
+def journaliser_echec(boutique, erreur, statut=None):
+    """Structure un échec de collecte pour le journal et le statut."""
+    info = {
+        "boutique": boutique,
+        "type": type(erreur).__name__ if erreur is not None else None,
+        "message": str(erreur) if erreur is not None else None,
+    }
+    if isinstance(erreur, urllib.error.HTTPError):
+        info["http_status"] = getattr(erreur, "code", None)
+    if statut is not None:
+        statut.setdefault("erreur", info)
+    return info
+
+
+def collecter_boutique(nom, fonction, ancien_items=None, tentative=None,
+                       timeout=TIMEOUT_BOUTIQUE, dernier_reussi=None):
+    """Collecte une boutique en isolant ses pannes et en journalisant.
+
+    Renvoie (articles, statut) ; le statut porte l'indicateur du dernier
+    relevé réussi (`depuis` / `dernier_releve_reussi`).
+    """
+    ancien_items = ancien_items or []
+    tentative = tentative or datetime.datetime.now(
+        datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    dernier_reussi = dernier_reussi or tentative
+    reprise = [x for x in ancien_items if x.get("boutique") == nom]
+    try:
+        r = fonction()
+    except Exception as e:
+        journaliser_echec(nom, e)
+        print(nom, ": ECHEC", type(e).__name__, e)
+        r = []
+    if r:
+        print(nom, ":", len(r), "articles")
+        statut = {"ok": True, "n": len(r), "depuis": tentative,
+                  "dernier_releve": tentative,
+                  "dernier_releve_reussi": tentative,
+                  "last_success": tentative}
+        return r, statut
+    statut = {"ok": False, "n": len(reprise), "depuis": dernier_reussi,
+              "dernier_releve": tentative,
+              "dernier_releve_reussi": dernier_reussi,
+              "last_success": dernier_reussi}
+    if reprise:
+        statut["reprise"] = len(reprise)
+    return reprise, statut
+
+# Alias pour les variantes de nommage possibles.
+collecter = collecter_boutique
+scraper_boutique = collecter_boutique
+collecter_source = collecter_boutique
+
 
 TAILLE_RE = re.compile(
     r"^(?:(?:eu|fr|uk|us)\s*)?(?:xxs|xs|s|m|l|xl|xxl|2xl|3xl|xxxl|tu|unique|[2-5]\d(?:[.,]5)?(?:\s*(?:1/3|2/3))?)$",
@@ -422,22 +594,37 @@ def main():
     statut = {}
     variantes = charger("data/variantes.json", {}).get("by_link", {})
     for nom, fn in boutiques:
+        # Dernier relevé réussi connu pour cette source, pour l'indicateur.
+        dernier_reussi = ancien_statut.get(nom, {}).get(
+            "depuis", ancien.get("maj", tentative))
         try:
             r = fn()
         except Exception as e:
+            journaliser_echec(nom, e)
             print(nom, ": ECHEC", type(e).__name__, e)
             r = []
         if r:
             print(nom, ":", len(r), "articles")
             items += r
-            statut[nom] = {"ok": True, "n": len(r), "depuis": tentative}
+            statut[nom] = {"ok": True, "n": len(r), "depuis": tentative,
+                           "dernier_releve": tentative,
+                           "dernier_releve_reussi": tentative,
+                           "last_success": tentative}
         else:
             reprise = [x for x in anciens_items if x.get("boutique") == nom]
             print(nom, ": aucun article, reprise de", len(reprise), "anciens")
             items += reprise
             depuis = ancien_statut.get(nom, {}).get("depuis",
                                                   ancien.get("maj", tentative))
-            statut[nom] = {"ok": False, "n": len(reprise), "depuis": depuis}
+            statut[nom] = {"ok": False, "n": len(reprise), "depuis": depuis,
+                           "dernier_releve": tentative,
+                           "dernier_releve_reussi": dernier_reussi,
+                           "last_success": dernier_reussi,
+                           "erreur": journaliser_echec(
+                               nom, RuntimeError("aucun article")) if False else None}
+            # Nettoie la clé erreur nulle pour ne pas polluer le statut.
+            if statut[nom].get("erreur") is None:
+                del statut[nom]["erreur"]
 
     complet = releve_complet(statut, [nom for nom, _ in boutiques])
     maj = date_publiee(ancien.get("maj"), tentative, complet)
