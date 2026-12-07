@@ -19,6 +19,7 @@ on:
       - "etat.html"
       - "app.js"
       - "veille.js"
+      - "veille-moteur.js"
       - "style.css"
       - "sw.js"
 

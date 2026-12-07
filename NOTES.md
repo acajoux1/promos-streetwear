@@ -76,7 +76,7 @@
   Helvetica Neue / Arial puis sans-serif système.
 - Version du cache du service worker : calculée, plus recopiée (`version_sw.py`, lancé par le
   workflow avant la publication). Elle dérive du contenu des fichiers de `SHELL` (`sw.js` ; index,
-  `app.js`, `veille.js`, `style.css`, `manifest.json`, pages méthode et état, icône 192 et les cinq
+  `app.js`, `veille.js`, `veille-moteur.js`, `style.css`, `manifest.json`, pages méthode et état, icône 192 et les cinq
   visuels éditoriaux `img/story-*.jpg`) : elle change exactement quand l'un d'eux change, et
   `python3 -m promo.version_sw --verifier` dit si elle a pris du retard.
 - `feed.py` : écrit `feed.xml` (RSS 2.0, 60 dernières baisses) et `sitemap.xml` (accueil, méthode, état)
@@ -191,6 +191,16 @@ en plusieurs payloads ne se justifiait pas. Seule optimisation retenue : l'index
 **en même temps** que `promos.json` (`fetchSizeIndex` avant la requête, `applySizeIndex` après le
 parsing) au lieu d'attendre ; et `history.json` n'est chargé qu'après la grille, à l'inactivité.
 
+Depuis, le premier rendu ne dépend plus du tout de l'index : seul `promos.json` bloque l'affichage,
+`tailles_index.json` est appliqué une fois la grille dessinée (sans la tronquer : `shownN` est
+conservé et la grille redépliée), et `descriptions.json` n'est demandé qu'à l'ouverture d'une fiche.
+Les URL horodatées (`?…=Date.now()`) ont disparu : GitHub Pages peut répondre 304, et le service
+worker revalide les JSON de `data/` avec `no-cache` en indexant les entrées par chemin (une URL
+horodatée créait une entrée de cache par passage). `history.json` ne garde que les liens encore en
+promo. Enfin, un échec du premier chargement est retenté deux fois, et revenir sur l'onglet après
+quinze minutes recharge silencieusement les données : la page ne reste plus figée sur une copie
+ancienne en attendant un rechargement manuel.
+
 ## Monétisation — décision à prendre, pas encore codée
 
 Aucun lien affilié n'est posé aujourd'hui et aucun classement n'est vendu. Si la question se pose,
@@ -300,9 +310,18 @@ Les tests vivent dans `tests/` (paquet, lancé depuis la racine) :
 - Veille (`veille.js`) : notifications locales. À chaque relevé (événement `promos:maj` émis par
   `loadPromos`), chaque alerte enregistrée et chaque seuil personnel sont revérifiés ; jusqu'à quatre
   notifications sont envoyées par le service worker, une seule fois par article et par prix
-  (`ls("vus")`, borné à 400 repères). **Limite assumée : un site statique ne se réveille pas seul** —
-  la veille sonne quand le site est ouvert ou tant que l'onglet vit en arrière-plan. Le dire est
-  préférable à le laisser croire ; c'est écrit dans l'interface et sur la page méthode.
+  (`ls("vus")`, borné à 400 repères). **La veille se contrôle aussi en arrière-plan** quand
+  l'application est installée sur un navigateur qui gère Periodic Background Sync (Chrome/Android) :
+  `veille.js` enregistre la balise `veille-promos` (une fois par heure au mieux) et recopie seuils,
+  tailles suivies et repères dans le cache `veille` ; au réveil, le service worker refait les deux
+  contrôles purement numériques (seuil atteint, retour en stock) et notifie. Les alertes à filtres
+  restent au premier plan. À l'ouverture, les repères du cache sont fusionnés pour ne pas sonner deux
+  fois. Sans ce réveil, la veille reste celle du premier plan — c'est dit dans l'interface et sur la
+  page méthode. Les deux contrôles chiffrés sont calculés une seule fois, dans `veille-moteur.js`,
+  chargé par la page (`<script>`) comme par le service worker (`importScripts`) : une même alerte ne
+  peut pas diverger entre le premier plan et le réveil. `tests/test_veille_fond.py` rejoue l'événement
+  `periodicsync` dans un faux navigateur (`tests/veille_fond_harness.js`) et vérifie seuil atteint,
+  retour en stock et absence de doublon au réveil suivant.
 - Seuil par article : « M'alerter sous X € » dans la fiche, stocké avec le nom de l'article, prévient
   dès que le prix passe sous le seuil (et non seulement en cas de baisse déclarée par la boutique).
 - Comparateur : la fiche liste les autres boutiques du même modèle, triées par prix, avec le prix de
@@ -400,6 +419,10 @@ Les tests vivent dans `tests/` (paquet, lancé depuis la racine) :
   seul canal.
 - `menage.yml` + `menage.py` (lundi) : ferme les pull requests d'agent sans activité depuis
   trente jours et supprime leur branche. Les PR humaines ne sont jamais touchées.
+- **Veille en arrière-plan** : sur une application installée, `periodicsync` réveille le service
+  worker environ une fois par heure ; il relit `data/promos.json` et l'index des tailles, compare aux
+  seuils et aux tailles suivies (miroir dans le cache `veille`, préservé lors des mises à jour du
+  cache) et notifie. Aucun serveur, aucun compte ; les alertes à filtres restent au premier plan.
 - `.github/dependabot.yml` : PR mensuelles pour les actions GitHub et la version épinglée de
   Playwright ; `tests.yml` les vérifie avant fusion.
 - Restent manuels, par nature : les secrets `AI_API_KEY_BACKUP` (clé Gemini gratuite) et

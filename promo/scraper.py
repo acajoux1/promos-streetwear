@@ -461,8 +461,12 @@ def main():
 
     maj_historique(history, items, jour)
 
+    # On ne garde que les liens encore en promo : un article sorti du catalogue
+    # ne fera plus jamais avancer son historique, et les entrées orphelines
+    # alourdissaient le fichier livré sans servir aucune fiche.
     limite = (now - datetime.timedelta(days=HIST_FENETRE_JOURS)).strftime("%Y-%m-%d")
-    history = {k: v for k, v in history.items() if v.get("v", jour) >= limite}
+    history = {k: v for k, v in history.items()
+               if k in liens and v.get("v", jour) >= limite}
 
     sante = rapport_sante(statut, anciens_items)
 

@@ -952,7 +952,7 @@ setTimeout(function(){window.scrollTo(0,v.y)},80);
 }
 
 function fetchSizeIndex(){
-return fetch("data/tailles_index.json?"+Date.now()).then(function(r){
+return fetch("data/tailles_index.json").then(function(r){
 if(!r.ok)return {};
 return r.json();
 }).catch(function(){return {}});
@@ -965,7 +965,7 @@ return IDX;
 }
 function loadSizeDetail(){
 if(DETAIL_P)return DETAIL_P;
-DETAIL_P=fetch("data/prix_tailles.json?"+Date.now()).then(function(r){
+DETAIL_P=fetch("data/prix_tailles.json").then(function(r){
 if(!r.ok)throw new Error("HTTP "+r.status);
 return r.json();
 }).then(function(j){
@@ -984,7 +984,7 @@ return DETAIL_P;
 
 function loadHistory(){
 if(HIST_LOAD)return HIST_LOAD;
-HIST_LOAD=fetch("data/history.json?"+Date.now()).then(function(r){
+HIST_LOAD=fetch("data/history.json").then(function(r){
 if(!r.ok)return {};
 return r.json();
 }).then(function(j){
@@ -994,10 +994,11 @@ return HIST;
 return HIST_LOAD;
 }
 
+var chargeLe=0;
 function loadPromos(isAuto){
-// Les deux fichiers partent ensemble : l'index n'attend plus le parsing des promos.
-var idxP=fetchSizeIndex();
-return fetch("data/promos.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){
+// Seul promos.json bloque le premier rendu : l'index des tailles (1,1 Mo) est
+// demandé une fois la grille affichée, puis appliqué sans la recharger.
+return fetch("data/promos.json").then(function(r){return r.json()}).then(function(j){
 var changed=!MAJ||MAJ!==j.maj;
 D=j.items||[];
 MAJ=j.maj;
@@ -1009,7 +1010,7 @@ BRN[bkey(x)]=brandOf(x);
 x._titleClean=cleanSearchStr((x.marque||"")+" "+(x.nom||""));
 x._allClean=cleanSearchStr((x.marque||"")+" "+(x.nom||"")+" "+(x.boutique||"")+" "+((x.cat||[]).join(" ")));
 });
-return idxP.then(applySizeIndex).then(function(){
+chargeLe=Date.now();
 buildDup();
 FAV=ls("fav")||{};
 var snap=ls("snap");
@@ -1047,6 +1048,17 @@ if(!isAuto)noterVisite();
 document.dispatchEvent(new CustomEvent("promos:maj",{detail:{maj:j.maj}}));
 annotateBasSuivi();
 renderSelection();
+/* Les tailles arrivent après le premier rendu : les cartes et les filtres sont
+   redessinés à ce moment-là, sans recharger promos.json ni remonter la page. */
+return fetchSizeIndex().then(function(jidx){
+applySizeIndex(jidx);
+buildSizes();
+/* draw() repart à PER cartes : on redéplie celles déjà chargées, sinon
+   l'index tronque la grille d'une position restaurée ou d'un défilement
+   entamé pendant son téléchargement. */
+var garde=0,n=shownN;
+apply(true);
+while(shownN<n&&shownN<L.length&&garde++<60)more();
 });
 });
 }
@@ -1059,13 +1071,22 @@ else setTimeout(run,1500);
 })();
 
 chargerVisite();
-/* Les deux caches sont optionnels : sans eux, la fiche s'affiche exactement
-   comme avant. */
-loadDescs();
+/* Cache optionnel de la fiche : les descriptions (95 Ko) ne sont demandées
+   qu'à l'ouverture d'une fiche, par paintMot, pour ne pas peser sur le premier
+   écran. histoires.json reste chargé ici : il est minuscule. */
 loadHistoiresExtra();
 loadPromos(false).catch(function(){
 $("g").innerHTML="";
-$("maj").textContent="Données introuvables : connectez-vous ou lancez la tâche dans Actions.";
+$("maj").textContent="Données introuvables : nouvelle tentative en cours…";
+/* Réessai borné : un réseau qui manque une fois au démarrage ne doit pas
+   laisser la page vide jusqu'au prochain rechargement manuel. */
+var essais=0;
+(function relancer(){
+if(essais++>=2)return;
+setTimeout(function(){
+loadPromos(false).catch(relancer);
+},4000*essais);
+})();
 });
 
 setInterval(function(){
@@ -1073,6 +1094,15 @@ if(document.visibilityState==="visible"&&!drawerOpen()&&!sheetOpen()){
 loadPromos(true).catch(function(){});
 }
 },3600000);
+
+/* Revenir sur l'onglet après un moment le remet à jour sans action : la
+   collecte tourne chaque heure, mais la copie affichée peut dater d'hier. */
+document.addEventListener("visibilitychange",function(){
+if(document.visibilityState!=="visible")return;
+if(!chargeLe||Date.now()-chargeLe<900000)return;
+if(drawerOpen()||sheetOpen())return;
+loadPromos(true).catch(function(){});
+});
 
 function favCount(){$("cFav").textContent="♥ "+Object.keys(FAV).length;$("cFav").className="fbtn"+(onlyFav?" on":"")}
 /* Une recherche se lit dans la grille : on y va dès qu'un mot est saisi,
@@ -1458,7 +1488,7 @@ HISTOIRES["levis"]=HISTOIRES["levi's"];
 var HIST_EXTRA={},HIST_EXTRA_P=null;
 function loadHistoiresExtra(){
 if(HIST_EXTRA_P)return HIST_EXTRA_P;
-HIST_EXTRA_P=fetch("data/histoires.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(j){HIST_EXTRA=(j&&j.items)||{};return HIST_EXTRA}).catch(function(){HIST_EXTRA={};return HIST_EXTRA});
+HIST_EXTRA_P=fetch("data/histoires.json").then(function(r){return r.ok?r.json():{}}).then(function(j){HIST_EXTRA=(j&&j.items)||{};return HIST_EXTRA}).catch(function(){HIST_EXTRA={};return HIST_EXTRA});
 return HIST_EXTRA_P;
 }
 function histoireOf(x){
@@ -1778,7 +1808,7 @@ sec.hidden=false;
 var DESC=null,DESC_P=null;
 function loadDescs(){
 if(DESC_P)return DESC_P;
-DESC_P=fetch("data/descriptions.json?"+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(j){DESC=(j&&j.items)||{};return DESC}).catch(function(){DESC={};return DESC});
+DESC_P=fetch("data/descriptions.json").then(function(r){return r.ok?r.json():{}}).then(function(j){DESC=(j&&j.items)||{};return DESC}).catch(function(){DESC={};return DESC});
 return DESC_P;
 }
 function descOf(l){var v=DESC&&DESC[l];if(!v)return "";return typeof v==="string"?v:(v.d||"")}
@@ -2433,7 +2463,7 @@ apply(true);
 var band=$("promoBand");
 if(band){
 if(ls("promoOff")===1)band.remove();
-else fetch("data/promo_band.json?t="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(b){
+else fetch("data/promo_band.json").then(function(r){return r.ok?r.json():null}).then(function(b){
 var t=b&&typeof b.texte==="string"?b.texte.trim():"";
 if(!t){band.remove();return}
 var fin=b.jusqua?new Date(b.jusqua):null;

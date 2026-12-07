@@ -11,7 +11,11 @@ dépendance), données collectées chaque heure par GitHub Actions et publiées 
 
 - `index.html`, `app.js`, `style.css` : l’interface (filtres par catégorie et par type, par genre,
   prix, tailles, marques, fiche produit, favoris, comparateur).
-- `veille.js` : notifications locales (alertes, seuils, retours en stock), sans serveur.
+- `veille.js` : notifications locales (alertes, seuils, retours en stock), sans serveur ; sur une
+  application installée, le service worker les contrôle aussi en arrière-plan quand le navigateur
+  le permet.
+- `veille-moteur.js` : le calcul commun des deux alertes chiffrées (seuil atteint, retour en stock),
+  chargé par la page comme par le service worker pour qu’ils signalent la même chose.
 - `sw.js`, `manifest.json` : service worker et installation en PWA.
 - `boutiques.json` : les sources (nom, type, collection soldée, préfixe produit). En ajouter une
   suffit : le scraper et le canari la prennent en compte.

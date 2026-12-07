@@ -40,6 +40,43 @@ var s=ls("seuils");
 SEUILS=(s&&typeof s==="object")?s:{};
 }
 
+/* Miroir de la veille pour le service worker : seuils, tailles suivies et
+   marques déjà notifiées, dans le cache « veille » (lisible hors ligne et en
+   arrière-plan). Aucun autre fichier n’est concerné. */
+function miroir(){
+if(!("caches" in window))return Promise.resolve();
+var cfg={seuils:ls("seuils")||{},retours:ls("retours")||{},vus:ls("vus")||{},maj:Date.now()};
+return caches.open("veille").then(function(c){
+return c.put("veille.json",new Response(JSON.stringify(cfg),{headers:{"Content-Type":"application/json"}}));
+}).catch(function(){});
+}
+/* Une notification envoyée en arrière-plan a marqué son prix dans le cache :
+   on reprend ces repères pour ne pas resignaler la même baisse à l’ouverture. */
+function adopterMarques(){
+if(!("caches" in window))return Promise.resolve();
+return caches.open("veille").then(function(c){return c.match("veille.json")}).then(function(r){
+return r?r.json():null;
+}).then(function(cfg){
+if(!cfg||!cfg.vus)return;
+var vus=ls("vus")||{};
+Object.keys(cfg.vus).forEach(function(k){
+if(!vus[k]||vus[k]<cfg.vus[k])vus[k]=cfg.vus[k];
+});
+ls("vus",vus);
+}).catch(function(){});
+}
+/* Demande au navigateur de réveiller le service worker pour la veille. Seules
+   les applications installées sur un navigateur qui gère Periodic Background
+   Sync (Chrome/Android) acceptent ; partout ailleurs l’appel est ignoré et la
+   veille reste celle du premier plan. */
+function fond(){
+if(!("serviceWorker" in navigator))return Promise.resolve();
+return navigator.serviceWorker.ready.then(function(reg){
+if(!("periodicSync" in reg))return;
+return reg.periodicSync.register("veille-promos",{minInterval:3600000}).catch(function(){});
+}).catch(function(){});
+}
+
 /* Compare le dernier relevé aux alertes et aux seuils, et sonne une fois. */
 function verifier(){
 charger();
@@ -60,27 +97,16 @@ out.push({t:"Alerte · "+a.name,b:x.nom+" — "+f(x.prix)+" chez "+x.boutique,l:
 });
 });
 
-Object.keys(SEUILS).forEach(function(l){
-var x=M()[l],s=SEUILS[l];
-if(!x||!s||!(s.prix>0))return;
-if(!(x.prix<=s.prix))return;
-var k="s:"+l+":"+x.prix;
-if(vus[k])return;
-out.push({t:"Seuil atteint",b:x.nom+" à "+f(x.prix)+" (objectif "+f(s.prix)+")",l:l,k:k});
-});
-
-/* Retour en stock : une taille surveillée depuis la fiche redevient disponible. */
+/* Seuil atteint et retour en stock : la même logique que le réveil en
+   arrière-plan (veille-moteur.js), partagée avec le service worker. */
 var retours=ls("retours")||{};
-Object.keys(retours).forEach(function(l){
-var x=M()[l];
-if(!x)return;
-Object.keys(retours[l]||{}).forEach(function(sz){
-if(!(W.sizePrice&&W.sizePrice(l,sz)>0))return;
-var k="r:"+l+":"+sz;
-if(vus[k])return;
-out.push({t:"Retour en stock",b:x.nom+" — taille "+sz+" de nouveau disponible",l:l,k:k});
-});
-});
+out=out.concat(W.VeilleMoteur.alertes({
+seuils:SEUILS,
+retours:retours,
+vus:vus,
+article:function(l){return M()[l]},
+taille:function(l,sz){return W.sizePrice?W.sizePrice(l,sz):0}
+}));
 
 /* Moins cher ailleurs : un article dont le prix est surveillé se trouve à 15 %
    de moins ou plus dans une autre boutique du même modèle. */
@@ -131,7 +157,7 @@ h+='<div class="sh-act"><button type="button" class="fbtn" data-v-act="perm">Act
 }else if(p==="granted"){
 h+='<div class="sh-act"><button type="button" class="fbtn" data-v-act="test">Vérifier maintenant</button></div>';
 }
-h+='<div class="veille-note">La veille est locale : elle sonne quand le site est ouvert, ou tant que l’onglet reste en arrière-plan. Un site statique ne peut pas se réveiller seul, nous ne prétendons donc pas le contraire.</div>';
+h+='<div class="veille-note">La veille reste locale. Quand l’application est installée et que le navigateur accepte les réveils en arrière-plan (Chrome, Android), elle se contrôle aussi une fois par heure environ sans ouvrir le site ; sinon elle sonne à l’ouverture ou tant que l’onglet vit en arrière-plan. Rien n’est envoyé à un serveur.</div>';
 var ret=ls("retours")||{};
 var rk=[];
 Object.keys(ret).forEach(function(l){
@@ -189,6 +215,8 @@ if(act==="perm"){
 demander().then(function(p){
 if(p==="granted"){
 notifier("PROMOS. · veille active","Vous serez prévenu dès qu’une alerte ou un seuil est atteint.",null);
+miroir();
+fond();
 }
 majAlertes();
 });
@@ -213,6 +241,8 @@ SEUILS[l]={prix:v,nom:(x&&x.nom)||""};
 ls("seuils",SEUILS);
 if(permission()==="default")demander();
 majSeuil(l);
+miroir();
+fond();
 return;
 }
 if(act==="delret"){
@@ -220,6 +250,7 @@ var rr=ls("retours")||{};
 var lr=b.getAttribute("data-l"),sr=b.getAttribute("data-sz");
 if(rr[lr]){delete rr[lr][sr];if(!Object.keys(rr[lr]).length)delete rr[lr]}
 ls("retours",rr);
+miroir();
 majAlertes();
 return;
 }
@@ -227,6 +258,7 @@ if(act==="del"){
 charger();
 delete SEUILS[l];
 ls("seuils",SEUILS);
+miroir();
 var w=$("seuilWrap");
 if(w&&document.getElementById("sheet").className==="open")majSeuil(l);
 else majAlertes();
@@ -241,8 +273,11 @@ verifier();
 
 /* Une visite, un contrôle : les nouveautés déjà vues ne resonnent pas. */
 window.addEventListener("load",function(){
+adopterMarques();
+miroir();
+if(permission()==="granted")fond();
 setTimeout(function(){charger();verifier()},2500);
 });
 
-W.Veille={verifier:verifier,demander:demander,ficheHtml:ficheHtml,majAlertes:majAlertes};
+W.Veille={verifier:verifier,demander:demander,ficheHtml:ficheHtml,majAlertes:majAlertes,fond:fond};
 })();

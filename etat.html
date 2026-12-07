@@ -104,9 +104,9 @@ h+='</tbody></table>';
 box.innerHTML=h;
 }
 Promise.all([
-fetch("data/sante.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
-fetch("data/etat.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
- fetch("data/descriptions.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+fetch("data/sante.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+fetch("data/etat.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+ fetch("data/descriptions.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
 ]).then(function(res){
 render(res[0],res[1],res[2]);
 }).catch(function(){
