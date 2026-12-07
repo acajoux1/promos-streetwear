@@ -12,39 +12,38 @@ const vm = require("vm");
 const racine = path.join(__dirname, "..");
 const lire = (nom) => fs.readFileSync(path.join(racine, nom), "utf8");
 
-/* app.js est un script global (aucune IIFE) : pass(), shoePriceBounds(), catOf()
-   et searchScore() y sont des globales, celles que veille.js appelle sur window
-   et celles que compute() applique à chaque article. Plutôt que de les réécrire
-   ici — des copies à garder d'accord —, on découpe leur source dans app.js et on
-   la rejoue : le test exerce le code de l'interface lui-même, donc aucune
-   divergence possible. Si l'une change de dépendances ou disparaît, le harnais
-   échoue bruyamment au lieu de tester une version périmée. Le compte d'accolades
-   suffit : aucune de ces fonctions n'a d'accolade dans une chaîne. Les
-   déclarations reprises (`var SUB=…;`, `var SYN={…};`) n'ont pas de point-virgule
-   à l'intérieur, donc la première `;` les termine. */
+/* app.js est un script global (aucune IIFE) : ses aides sont les globales que
+   veille.js appelle sur window et que compute() applique à chaque article.
+   Plutôt que de les réécrire ici — des copies à garder d'accord —, on découpe
+   leur source dans app.js et on la rejoue : le test exerce le code de
+   l'interface lui-même, donc aucune divergence possible. Si l'une change de
+   dépendances ou disparaît, le harnais échoue bruyamment au lieu de tester une
+   version périmée. Le compte d'accolades suffit : aucune de ces fonctions n'a
+   d'accolade dans une chaîne. Les déclarations reprises (`var SUB=…;`,
+   `var SYN={…};`) n'ont pas de point-virgule à l'intérieur, donc la première
+   `;` les termine. */
 const APP = lire("app.js");
 function decouper(nom) {
   const fonction = new RegExp("^function " + nom + "\\(", "m").exec(APP);
-  const declaration = new RegExp("^var " + nom + "=", "m").exec(APP);
-  const debut = fonction && (!declaration || fonction.index < declaration.index) ? fonction.index : -1;
-  if (debut >= 0) {
+  if (fonction) {
     let profondeur = 0;
-    for (let i = APP.indexOf("{", debut); i < APP.length; i++) {
+    for (let i = APP.indexOf("{", fonction.index); i < APP.length; i++) {
       if (APP[i] === "{") profondeur++;
-      else if (APP[i] === "}" && --profondeur === 0) return APP.slice(debut, i + 1);
+      else if (APP[i] === "}" && --profondeur === 0) return APP.slice(fonction.index, i + 1);
     }
     throw new Error("fin de " + nom + "() introuvable dans app.js");
   }
+  const declaration = new RegExp("^var " + nom + "=", "m").exec(APP);
   if (!declaration) throw new Error("app.js ne définit plus " + nom);
   const fin = APP.indexOf(";", declaration.index);
   if (fin < 0) throw new Error("fin de var " + nom + " introuvable dans app.js");
   return APP.slice(declaration.index, fin + 1);
 }
 
-/* Aides d'app.js reprises avec leurs dépendances propres au fichier (regex de
-   rayons, table des synonymes, normalisation des tailles). L'ordre suit celui
-   de app.js : les déclarations sont affectées avant les fonctions qui les
-   lisent. */
+/* Les aides reprises et leurs dépendances propres au fichier : regex de rayons
+   (SUB…SHOEB), COND et normCond pour l'état d'une taille, table des synonymes
+   et normalisation. Les `var` d'abord, puis les fonctions, qui sont hissées de
+   toute façon. */
 const AIDES_APP = [
   "LM",
   "SUB",
@@ -316,8 +315,8 @@ const AIDES_ARTICLES = {
 /* Les aides de classement d'app.js sur ces articles : le rayon déduit par
    catOf() et la recherche tolérante de searchScore() (synonyme, pluriel,
    taille, absence). */
-async function parcoursAides() {
-  const { sab } = creerPage({ articles: AIDES_ARTICLES, d: [] });
+function parcoursAides() {
+  const { sab } = creerPage({ articles: AIDES_ARTICLES });
   const a = AIDES_ARTICLES;
   return {
     cats: {
@@ -344,7 +343,7 @@ async function parcoursAides() {
   const reel = await parcoursReel();
   const espion = await parcoursMoteurEspion();
   const filtres = await parcoursFiltres();
-  const aides = await parcoursAides();
+  const aides = parcoursAides();
   process.stdout.write(JSON.stringify({ reel, espion, filtres, aides }));
 })().catch((e) => {
   console.error(e && e.stack ? e.stack : e);
