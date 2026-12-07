@@ -6,6 +6,11 @@ signaler les mêmes seuils et retours en stock, une seule fois, et le faire en
 passant par le moteur partagé `veille-moteur.js` plutôt qu'en recalculant pour
 son compte. Le harnais Node observe à la fois les notifications envoyées et les
 arguments remis au moteur.
+
+Les deux contrôles restés dans la page — alerte à filtres enregistrés et offre
+15 % moins chère ailleurs — ont leur propre scénario : ils doivent notifier une
+seule fois, ignorer un article qui ne passe pas le filtre et une remise sous le
+seuil de 15 %.
 """
 
 import json
@@ -36,6 +41,7 @@ class TestVeillePremierPlan(unittest.TestCase):
         cls.runs = json.loads(cls.resultat.stdout)
         cls.reel = cls.runs["reel"]
         cls.espion = cls.runs["espion"]
+        cls.filtres = cls.runs["filtres"]
 
     def test_seuil_atteint(self):
         seuils = [n for n in self.reel["premier"] if n["t"] == "Seuil atteint"]
@@ -77,6 +83,32 @@ class TestVeillePremierPlan(unittest.TestCase):
         # ses alertes, rien de l'espion ne sortirait.
         self.assertEqual(len(self.espion["premierePage"]), 1)
         self.assertEqual(self.espion["premierePage"][0]["b"], "espion")
+
+    def test_alerte_filtree_notifie_une_fois(self):
+        alertes = [n for n in self.filtres["premier"] if n["t"] == "Alerte · Baskets"]
+        self.assertEqual(len(alertes), 1)
+        self.assertEqual(alertes[0]["b"], "Baskets D — 100,00 € chez Boutique B")
+        self.assertEqual(alertes[0]["tag"], "a4")
+        self.assertIn("a:a4", self.filtres["vusApres"])
+
+    def test_moins_cher_ailleurs_notifie_une_fois(self):
+        # 80 € contre 100 € suivis : 20 % de moins, au-delà du seuil de 15 %.
+        offres = [n for n in self.filtres["premier"] if n["t"] == "Moins cher ailleurs"]
+        self.assertEqual(len(offres), 1)
+        self.assertEqual(offres[0]["b"], "Baskets D à 80,00 € (vous suivez 100,00 €)")
+        self.assertEqual(offres[0]["tag"], "a4")
+        self.assertIn("x:a4:8000", self.filtres["vusApres"])
+
+    def test_filtres_ni_doublon_ni_faux_positif(self):
+        # Rien pour l'offre à 90 € (10 %, sous le seuil) ni pour l'article qui
+        # ne passe pas le filtre (autre boutique), et aucun doublon au passage
+        # suivant : seules les deux alertes attendues ont marqué leurs repères.
+        self.assertEqual(len(self.filtres["premier"]), 2)
+        bodies = [n["b"] for n in self.filtres["premier"]]
+        self.assertFalse([b for b in bodies if "Bottes E" in b or "Veste F" in b])
+        self.assertEqual(sorted(self.filtres["vusApres"]), ["a:a4", "x:a4:8000"])
+        self.assertEqual(self.filtres["second"], [])
+        self.assertEqual(self.filtres["signaleSecond"], 0)
 
 
 if __name__ == "__main__":

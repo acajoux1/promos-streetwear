@@ -1,6 +1,8 @@
 /* Harnais de test : charge veille.js dans un faux navigateur et appelle sa
    vérification de premier plan (W.Veille.verifier), puis recommence avec un
-   moteur espion pour voir ce que la page lui transmet. Imprime du JSON.
+   moteur espion pour voir ce que la page lui transmet, et enfin avec une alerte
+   à filtres et deux offres comparées pour les deux contrôles qui restent dans
+   veille.js. Imprime du JSON.
    Appelé par tests/test_veille_page.py, jamais par le site. */
 const fs = require("fs");
 const path = require("path");
@@ -24,7 +26,8 @@ const ARTICLES = {
 const TAILLES = { "a2|42": 59.9, "a2|41": 0, "a3|42": 0 };
 
 /* Faux navigateur minimal : localStorage, notifications, page. */
-function creerPage() {
+function creerPage(opts) {
+  const o = opts || {};
   const stock = {};
   const notifs = [];
   const sab = {};
@@ -65,15 +68,29 @@ function creerPage() {
   sab.clearTimeout = clearTimeout;
   sab.Promise = Promise;
 
-  sab.D = [];
-  sab.NEWS = {};
-  sab.M = ARTICLES;
+  sab.D = o.d || [];
+  sab.NEWS = o.news || {};
+  sab.M = o.articles || ARTICLES;
   sab.sizePrice = (l, sz) => TAILLES[l + "|" + sz] || 0;
   sab.deepLink = (l) => l;
+  /* Répliques minimales de app.js : le filtre enregistré et le prix le plus
+     bas d'une offre comparée, sans charger toute l'interface. */
+  sab.pass = (x, F) => {
+    if (!F) return false;
+    if (F.cat && F.cat !== "all" && x.cat !== F.cat) return false;
+    if (F.b && x.boutique !== F.b) return false;
+    if (x.remise < F.r) return false;
+    return true;
+  };
+  sab.shoePriceBounds = (y) => {
+    const p = Number(y && y.prix) || 0;
+    return { min: p, max: p };
+  };
 
-  sab.localStorage.setItem("seuils", JSON.stringify(SEUILS));
-  sab.localStorage.setItem("retours", JSON.stringify(RETOURS));
+  sab.localStorage.setItem("seuils", JSON.stringify(o.seuils || SEUILS));
+  sab.localStorage.setItem("retours", JSON.stringify(o.retours || RETOURS));
   sab.localStorage.setItem("vus", JSON.stringify({}));
+  sab.localStorage.setItem("alerts", JSON.stringify(o.alerts || []));
   return { sab, notifs, stock, lire: (k) => JSON.parse(stock[k] || "null") };
 }
 
@@ -124,10 +141,74 @@ async function parcoursMoteurEspion() {
   return { appels, signale: n, premierePage: page.notifs.slice() };
 }
 
+/* Deux contrôles restés dans la page : une alerte à filtres et le repérage
+   d'une offre 15 % moins chère ailleurs. Un article y répond ; un article qui
+   ne passe pas le filtre, une offre à 10 % de moins (sous le seuil de 15 %) et
+   une offre plus chère ne doivent rien dire. */
+const FILTRES_ARTICLES = {
+  a4: {
+    lien: "a4",
+    nom: "Baskets D",
+    prix: 100,
+    boutique: "Boutique B",
+    cat: "Sneakers",
+    remise: 30,
+    _alt: [{ lien: "x4", prix: 80 }],
+  },
+  a5: {
+    lien: "a5",
+    nom: "Bottes E",
+    prix: 100,
+    boutique: "Boutique B",
+    cat: "Sneakers",
+    remise: 30,
+    _alt: [{ lien: "x5", prix: 90 }],
+  },
+  a6: {
+    lien: "a6",
+    nom: "Veste F",
+    prix: 100,
+    boutique: "Boutique A",
+    cat: "Sneakers",
+    remise: 30,
+  },
+};
+
+async function parcoursFiltres() {
+  const page = creerPage({
+    articles: FILTRES_ARTICLES,
+    d: Object.values(FILTRES_ARTICLES),
+    /* Seuils volontairement inatteignables (1 €) : les articles sont suivis
+       pour la comparaison entre boutiques sans ajouter d'alerte de seuil. */
+    seuils: { a4: { prix: 1, nom: "Baskets D" }, a5: { prix: 1, nom: "Bottes E" } },
+    retours: {},
+    news: { a4: 1, a6: 1 },
+    alerts: [{ name: "Baskets", f: { cat: "Sneakers", b: "Boutique B", r: 0 } }],
+  });
+  vm.runInContext(lire("veille-moteur.js"), page.sab, { filename: "veille-moteur.js" });
+  vm.runInContext(lire("veille.js"), page.sab, { filename: "veille.js" });
+
+  const premier = page.sab.Veille.verifier();
+  await reposer();
+  const notifsPremier = page.notifs.slice();
+  const vusApres = Object.keys(page.lire("vus") || {});
+
+  const second = page.sab.Veille.verifier();
+  await reposer();
+  return {
+    signalePremier: premier,
+    premier: notifsPremier,
+    vusApres,
+    signaleSecond: second,
+    second: page.notifs.slice(notifsPremier.length),
+  };
+}
+
 (async () => {
   const reel = await parcoursReel();
   const espion = await parcoursMoteurEspion();
-  process.stdout.write(JSON.stringify({ reel, espion }));
+  const filtres = await parcoursFiltres();
+  process.stdout.write(JSON.stringify({ reel, espion, filtres }));
 })().catch((e) => {
   console.error(e && e.stack ? e.stack : e);
   process.exit(1);
