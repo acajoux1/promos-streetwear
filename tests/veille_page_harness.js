@@ -11,6 +11,25 @@ const vm = require("vm");
 const racine = path.join(__dirname, "..");
 const lire = (nom) => fs.readFileSync(path.join(racine, nom), "utf8");
 
+/* app.js est un script global (aucune IIFE) : pass() et shoePriceBounds() y
+   sont des globales, celles que veille.js appelle sur window. Plutôt que de les
+   réécrire ici — deux copies à garder d'accord —, on découpe leur source dans
+   app.js et on la rejoue : le test exerce le code de l'interface lui-même, donc
+   aucune divergence possible. Si l'une des deux change de dépendances, le
+   harnais échoue bruyamment au lieu de tester une version périmée. Le compte
+   d'accolades suffit : ces deux fonctions n'ont pas d'accolade dans une chaîne. */
+function extraireFonction(source, nom) {
+  const debut = source.indexOf("function " + nom + "(");
+  if (debut < 0) throw new Error("app.js ne définit plus " + nom + "()");
+  let profondeur = 0;
+  for (let i = source.indexOf("{", debut); i < source.length; i++) {
+    if (source[i] === "{") profondeur++;
+    else if (source[i] === "}" && --profondeur === 0) return source.slice(debut, i + 1);
+  }
+  throw new Error("fin de " + nom + "() introuvable dans app.js");
+}
+const APP = lire("app.js");
+
 /* Mêmes cas que le réveil en arrière-plan : un seuil atteint, un seuil non
    atteint, une taille revenue en stock, une taille toujours épuisée. */
 const SEUILS = {
@@ -73,19 +92,18 @@ function creerPage(opts) {
   sab.M = o.articles || ARTICLES;
   sab.sizePrice = (l, sz) => TAILLES[l + "|" + sz] || 0;
   sab.deepLink = (l) => l;
-  /* Répliques minimales de app.js : le filtre enregistré et le prix le plus
-     bas d'une offre comparée, sans charger toute l'interface. */
-  sab.pass = (x, F) => {
-    if (!F) return false;
-    if (F.cat && F.cat !== "all" && x.cat !== F.cat) return false;
-    if (F.b && x.boutique !== F.b) return false;
-    if (x.remise < F.r) return false;
-    return true;
-  };
-  sab.shoePriceBounds = (y) => {
-    const p = Number(y && y.prix) || 0;
-    return { min: p, max: p };
-  };
+
+  /* Le vrai filtre et le vrai prix d'une offre comparée, repris d'app.js. Le
+     filtre du scénario n'a ni catégorie ni recherche : les aides de
+     classification de pass() (catOf, searchScore…) ne sont donc jamais lues.
+     IDX est vide et les offres n'ont pas de prix par taille, d'où le repli de
+     shoePriceBounds() sur x.prix. */
+  sab.IDX = {};
+  sab.sizeOfferList = () => ({});
+  vm.runInContext(extraireFonction(APP, "pass"), sab, { filename: "app.js#pass" });
+  vm.runInContext(extraireFonction(APP, "shoePriceBounds"), sab, {
+    filename: "app.js#shoePriceBounds",
+  });
 
   sab.localStorage.setItem("seuils", JSON.stringify(o.seuils || SEUILS));
   sab.localStorage.setItem("retours", JSON.stringify(o.retours || RETOURS));
@@ -142,48 +160,48 @@ async function parcoursMoteurEspion() {
 }
 
 /* Deux contrôles restés dans la page : une alerte à filtres et le repérage
-   d'une offre 15 % moins chère ailleurs. Un article y répond ; un article qui
-   ne passe pas le filtre, une offre à 10 % de moins (sous le seuil de 15 %) et
-   une offre plus chère ne doivent rien dire. */
-const FILTRES_ARTICLES = {
-  a4: {
+   d'une offre 15 % moins chère ailleurs. a4 répond aux deux ; a5 n'offre que
+   10 % de moins et a6 vient d'une autre boutique, donc rien pour eux. */
+const FILTRES = [
+  {
     lien: "a4",
     nom: "Baskets D",
     prix: 100,
     boutique: "Boutique B",
-    cat: "Sneakers",
     remise: 30,
     _alt: [{ lien: "x4", prix: 80 }],
   },
-  a5: {
+  {
     lien: "a5",
     nom: "Bottes E",
     prix: 100,
     boutique: "Boutique B",
-    cat: "Sneakers",
     remise: 30,
     _alt: [{ lien: "x5", prix: 90 }],
   },
-  a6: {
-    lien: "a6",
-    nom: "Veste F",
-    prix: 100,
-    boutique: "Boutique A",
-    cat: "Sneakers",
-    remise: 30,
-  },
-};
+  { lien: "a6", nom: "Veste F", prix: 100, boutique: "Boutique A", remise: 30 },
+];
+/* La forme que app.js enregistre pour une alerte (curF) : un filtre réduit à la
+   boutique, ce qui laisse de côté la classification des articles. */
+const FILTRE = { cat: "all", b: "Boutique B", r: 0, pm: null, sz: [], br: [], re: false, q: "" };
 
 async function parcoursFiltres() {
+  const articles = {};
+  FILTRES.forEach((x) => {
+    articles[x.lien] = x;
+  });
   const page = creerPage({
-    articles: FILTRES_ARTICLES,
-    d: Object.values(FILTRES_ARTICLES),
-    /* Seuils volontairement inatteignables (1 €) : les articles sont suivis
-       pour la comparaison entre boutiques sans ajouter d'alerte de seuil. */
-    seuils: { a4: { prix: 1, nom: "Baskets D" }, a5: { prix: 1, nom: "Bottes E" } },
+    articles,
+    /* Les alertes à filtres lisent la liste affichée : a5 n'y figure pas, il
+       ne sert qu'à la comparaison, et a6 y figure pour que pass() le voie et
+       le rejette (autre boutique). */
+    d: FILTRES.filter((x) => x.lien !== "a5"),
+    /* Seuils suivis mais non atteints (50 € contre 100 €) : ils font entrer les
+       deux articles dans la comparaison entre boutiques sans alerte de seuil. */
+    seuils: { a4: { prix: 50, nom: "Baskets D" }, a5: { prix: 50, nom: "Bottes E" } },
     retours: {},
     news: { a4: 1, a6: 1 },
-    alerts: [{ name: "Baskets", f: { cat: "Sneakers", b: "Boutique B", r: 0 } }],
+    alerts: [{ name: "Baskets", f: FILTRE }],
   });
   vm.runInContext(lire("veille-moteur.js"), page.sab, { filename: "veille-moteur.js" });
   vm.runInContext(lire("veille.js"), page.sab, { filename: "veille.js" });

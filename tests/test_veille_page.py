@@ -10,7 +10,9 @@ arguments remis au moteur.
 Les deux contrôles restés dans la page — alerte à filtres enregistrés et offre
 15 % moins chère ailleurs — ont leur propre scénario : ils doivent notifier une
 seule fois, ignorer un article qui ne passe pas le filtre et une remise sous le
-seuil de 15 %.
+seuil de 15 %. Le harnais y emploie le vrai `pass()` et le vrai
+`shoePriceBounds()` découpés dans `app.js` : le test ne peut pas vérifier une
+réplique restée en arrière.
 """
 
 import json
@@ -99,13 +101,17 @@ class TestVeillePremierPlan(unittest.TestCase):
         self.assertEqual(offres[0]["tag"], "a4")
         self.assertIn("x:a4:8000", self.filtres["vusApres"])
 
-    def test_filtres_ni_doublon_ni_faux_positif(self):
-        # Rien pour l'offre à 90 € (10 %, sous le seuil) ni pour l'article qui
-        # ne passe pas le filtre (autre boutique), et aucun doublon au passage
-        # suivant : seules les deux alertes attendues ont marqué leurs repères.
-        self.assertEqual(len(self.filtres["premier"]), 2)
-        bodies = [n["b"] for n in self.filtres["premier"]]
-        self.assertFalse([b for b in bodies if "Bottes E" in b or "Veste F" in b])
+    def test_filtres_rien_d_autre_ni_doublon(self):
+        # Exactement les deux alertes attendues : rien pour l'offre à 90 €
+        # (10 %, sous le seuil) ni pour l'article d'une autre boutique, rien au
+        # passage suivant, et deux repères seulement.
+        self.assertEqual(
+            [(n["t"], n["b"]) for n in self.filtres["premier"]],
+            [
+                ("Alerte · Baskets", "Baskets D — 100,00 € chez Boutique B"),
+                ("Moins cher ailleurs", "Baskets D à 80,00 € (vous suivez 100,00 €)"),
+            ],
+        )
         self.assertEqual(sorted(self.filtres["vusApres"]), ["a:a4", "x:a4:8000"])
         self.assertEqual(self.filtres["second"], [])
         self.assertEqual(self.filtres["signaleSecond"], 0)
