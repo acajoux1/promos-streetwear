@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-06T14:05:46+00:00",
+  "derniere_reussite": "2026-12-07T07:40:17+00:00",
   "fournisseur": "Z.ai",
-  "notes": 309,
+  "notes": 321,
   "repli": true
  },
- "_maj": "2026-12-06T14:05:46+00:00",
+ "_maj": "2026-12-07T07:40:17+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -77,9 +77,17 @@
    "d": "Sneaker Louis Vuitton en cuir blanc avec signature vert pomme, silhouette sportive emblématique de la maison. Pièce signature réinterprétant le style urbain avec le savoir-faire artisanal de la marque.",
    "t": "2026-12-06T14:09:16+00:00"
   },
+  "https://dimension-stores.com/products/1ac512": {
+   "d": "Sneakers Louis Vuitton en cuir avec imprimé monogramme et détails floraux. Silhouette emblématique de la maison revisitée avec une touche contemporaine.",
+   "t": "2026-12-07T07:40:34+00:00"
+  },
   "https://dimension-stores.com/products/1ac520": {
    "d": "Silhouette de skate à lâche, cuir vert profond avec l'insigne LV en relief. Accessoire iconique des collections récentes de Louis Vuitton, jouant sur le contraste entre le luxe et l'urbain.",
    "t": "2026-12-01T08:29:20+00:00"
+  },
+  "https://dimension-stores.com/products/1ade11": {
+   "d": "Sneaker LV Skate en cuir vert, noir et crème, avec logo LV contrasté. Pièce emblématique de l'entrée de Louis Vuitton dans le streetwear.",
+   "t": "2026-12-07T07:40:32+00:00"
   },
   "https://dimension-stores.com/products/1adf58": {
    "d": "Sneakers Louis Vuitton en denim gris et blanc, silhouette sportive réinterprétée par la maison. Détail signature de la marque sur cette version décontractée de la Trainer.",
@@ -88,6 +96,10 @@
   "https://dimension-stores.com/products/1adg87": {
    "d": "Sneakers en cuir noir avec semelle vulcanisée, design épuré inspiré du skateboard. Pièce emblématique de la collection streetwear de la maison parisienne.",
    "t": "2026-12-06T14:13:31+00:00"
+  },
+  "https://dimension-stores.com/products/1i80-291-004-1i80-191-004b": {
+   "d": "Bape Sta Brazil, silhouette emblématique de la marque japonaise revisité en édition brésilienne. Cuir premium avec logo caractéristique, pièce rare dans l'histoire des collaborations BAPE.",
+   "t": "2026-12-07T07:40:48+00:00"
   },
   "https://dimension-stores.com/products/2eg293-3kzu-f0004": {
    "d": "Sneakers Prada Cloudbust thunder knit en coloris Danube Blue, silhouette sportive avec technologie thunder knit et emblème Prada discret.",
@@ -201,6 +213,10 @@
    "d": "Sneakers Dior B22 White Blue, silhouette sportive en cuir blanc avec détails bleus. Modèle emblématique de la collection masculine, alliant héritage et innovation technique.",
    "t": "2026-12-06T14:08:53+00:00"
   },
+  "https://dimension-stores.com/products/3sn231yxx-h868-coloris": {
+   "d": "Sneakers Dior B22 Grey White, silhouette sportive minimaliste en cuir blanc avec détails gris. Signature de l'élégance streetwear de la maison.",
+   "t": "2026-12-07T07:40:24+00:00"
+  },
   "https://dimension-stores.com/products/3sn231zcq-h561": {
    "d": "Sneakers Dior B22 Blue Yellow, silhouette sportive en cuir avec contraste bleu-jaune. Édition limitée dans l'héritage de la ligne masculine Dior B.",
    "t": "2026-12-06T14:06:33+00:00"
@@ -268,6 +284,10 @@
   "https://dimension-stores.com/products/433c529b1581-c503": {
    "d": "Chemise Dior Bleu Ciel en coton, coupe standard avec logo brodé sur la poitrine. Pièce signature de la ligne streetwear de la maison.",
    "t": "2026-12-06T14:11:22+00:00"
+  },
+  "https://dimension-stores.com/products/45204760": {
+   "d": "Sneakers Dior B30 aux coloris blanc, jaune et vert. Silhouette emblématique revisitée avec des détails contrastants typiques de l'esthétique contemporaine de la maison.",
+   "t": "2026-12-07T07:40:27+00:00"
   },
   "https://dimension-stores.com/products/517319w07u01000": {
    "d": "Sneakers Balenciaga Speed Trainer avec lacets, silhouette distinctive en cuir noir et blanc. Pièce iconique de la marque, reconnaissable à son design épuré et technologique.",
@@ -445,6 +465,10 @@
    "d": "La Air Jordan 1 Mid Altitude Green adopte la silhouette classique avec un upper en cuir et détail de Swoosh. Cette version mid s'inscrit dans l'héritage de la marque avec une couleur distinctive.",
    "t": "2026-12-06T14:12:09+00:00"
   },
+  "https://dimension-stores.com/products/bq6472-079": {
+   "d": "La silhouette emblématique de la Jordan 1 Mid revisite le classique coloris Bred Toe avec son upper en cuir et son design distinctif. Cette version intermédiaire incarne l'héritage du modèle iconique tout en proposant une approche contemporaine de la sneaker culte.",
+   "t": "2026-12-07T07:40:51+00:00"
+  },
   "https://dimension-stores.com/products/bq6817-401": {
    "d": "Dunk SB Low à silhouette classique en cuir perforé, inspirée des couleurs du golf. Détail signature Swoosh sur le côté, modèle emblématique de la ligne skate de Nike.",
    "t": "2026-12-06T14:14:12+00:00"
@@ -617,6 +641,10 @@
    "d": "La silhouette iconique Air Jordan 5 revisitée dans une version What The, assemblant plusieurs colorways emblématiques de la lignée. Un hommage à l'histoire de la Jordan Brand à travers son modèle le plus reconnaissable.",
    "t": "2026-12-06T14:15:08+00:00"
   },
+  "https://dimension-stores.com/products/cz8667-600": {
+   "d": "Sneakers Nike Zoom Vomero 5 Bright Crimson, silhouette emblématique avec amorti Zoom Air et revêtement en mesh. Édition colorée réinterprétant le modèle culte des années 2000.",
+   "t": "2026-12-07T07:40:42+00:00"
+  },
   "https://dimension-stores.com/products/db0732-200-dj6249-200": {
    "d": "La silhouette iconique des Air Jordan 4 revisitée en coloris Taupe Haze, avec son emblématique système de lacets croisés et son amorti Air visible. Un modèle emblématique de l'héritage Jordan, revisité dans une palette terre discrète.",
    "t": "2026-12-06T14:07:40+00:00"
@@ -680,6 +708,10 @@
   "https://dimension-stores.com/products/dh1348-001": {
    "d": "Sneaker Nike Air Max 1 revisitée par Patta avec motif waves et détails dorés. Silhouette iconique de la marque, associée à une collaboration exclusive.",
    "t": "2026-12-06T14:06:54+00:00"
+  },
+  "https://dimension-stores.com/products/dh1348-004": {
+   "d": "Sneakers Nike Air Max 1 avec motif aquatique Patta. Silhouette emblématique revisitée par le collecteur néerlandais.",
+   "t": "2026-12-07T07:40:39+00:00"
   },
   "https://dimension-stores.com/products/dh2684-400": {
    "d": "Sacai et Nike collaborent sur cette silhouette LD Waffle SF, fusionnant design rétro et innovation. Détails déstructurés et coloris bleu nuit caractérisent cette édition limitée.",
@@ -849,6 +881,10 @@
    "d": "Sneakers Nike Air Max Plus Bred Reflective, silhouette emblématique avec unité Air visible et détails réfléchis, emblème du design streetwear des années 90.",
    "t": "2026-12-06T14:09:28+00:00"
   },
+  "https://dimension-stores.com/products/dz5485-106": {
+   "d": "La silhouette iconique de la Jordan 1 Retro High OG revisitée en noir avec un contraste de couleurs sur l'empeigne. Un classique réinterprété qui perpétue l'héritage du basket dans une version contemporaine.",
+   "t": "2026-12-07T07:40:20+00:00"
+  },
   "https://dimension-stores.com/products/dz7293-001": {
    "d": "Sneakers Nike Hot Step 2 en collaboration avec Drake sous la ligne NOCTA, silhouette sportive en cuir noir avec détails contrastants. Édition limitée marquant l'engagement créatif de la marque avec l'artiste.",
    "t": "2026-12-06T14:09:41+00:00"
@@ -872,6 +908,10 @@
   "https://dimension-stores.com/products/fb8482-100": {
    "d": "Dunk High en cuir Light Orewood Brown, silhouette iconique revisitée avec une teinte terre cuite. Édition limitée chez Dimension Stores, conservant l'ADN Nike tout en apportant une touche discrète.",
    "t": "2026-12-06T14:18:46+00:00"
+  },
+  "https://dimension-stores.com/products/fb9149-800": {
+   "d": "Sneakers Nike Zoom Vomero 5 en cuir synthétique orange vif, emblème de la technologie amorti Zoom Air. Modèle iconique revisité avec une silhouette épurée et dynamique.",
+   "t": "2026-12-07T07:40:45+00:00"
   },
   "https://dimension-stores.com/products/fb9927-200": {
    "d": "Sneakers Jordan Air Jordan 4 Retro SE Craft olive en cuir de qualité avec détails rétro, emblématique silhouette de la Jordan Brand revisitée dans une teinte olive distinctive.",
@@ -1025,6 +1065,10 @@
    "d": "Sneakers New Balance 1906D Protection Pack en coloris Turtledove, silhouette emblématique revisité avec renforts techniques. Matériaux premium et design signature de la ligne Protection Pack.",
    "t": "2026-12-06T14:17:56+00:00"
   },
+  "https://dimension-stores.com/products/m1906nln": {
+   "d": "Sneakers New Balance 1906 LUNAR YEAR, silhouette réinterprétée avec des détails inspirés du Nouvel An lunaire, alliant héritage de la marque et esthétique contemporaine.",
+   "t": "2026-12-07T07:40:37+00:00"
+  },
   "https://dimension-stores.com/products/m1906rbg": {
    "d": "Sneakers New Balance 1906R en toile grise, silhouette rétro avec détails techniques emblématiques de la ligne 1906. Version Castlerock Rain Cloud, collaboration avec Dimension Stores revisitant un modèle iconique.",
    "t": "2026-12-06T14:13:38+00:00"
@@ -1176,6 +1220,10 @@
   "https://www.endclothing.com/en-eu/products/dime-classic-steampunk-hoodie-dimesp2541ash": {
    "d": "Hoodie en coton de la marque Dime, silhouette classique avec capuche. Détails steampunk caractéristiques, emblématique de l'estétique urbaine de la marque.",
    "t": "2026-12-06T14:12:51+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/end-x-the-great-frog-t-shirt-end-tgfts-blk": {
+   "d": "T-shirt en coton blanc signature de la collaboration END. x The Great Frog, avec logo brodé sur la poitrine. Pièce emblématique de la capsule streetwear londonienne.",
+   "t": "2026-12-07T07:40:29+00:00"
   },
   "https://www.endclothing.com/en-eu/products/entire-studios-dem-loose-jeans-esw-s25-11006-ma": {
    "d": "Pantalon loose-fit en denim avec coupe évasée, signature du style décontracté d'Entire Studios. Pièce emblématique de la marque, revisitée pour une silhouette moderne et confortable.",
