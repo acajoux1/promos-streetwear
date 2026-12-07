@@ -13,6 +13,10 @@ seule fois, ignorer un article qui ne passe pas le filtre et une remise sous le
 seuil de 15 %. Le harnais y emploie le vrai `pass()` et le vrai
 `shoePriceBounds()` découpés dans `app.js` : le test ne peut pas vérifier une
 réplique restée en arrière.
+
+Un dernier scénario exerce de la même façon les aides de classement d'`app.js`,
+`catOf()` et `searchScore()`, sur des articles aux champs réels (nom, rayon,
+étiquettes, tailles) plutôt que sur des bouchons.
 """
 
 import json
@@ -44,6 +48,7 @@ class TestVeillePremierPlan(unittest.TestCase):
         cls.reel = cls.runs["reel"]
         cls.espion = cls.runs["espion"]
         cls.filtres = cls.runs["filtres"]
+        cls.aides = cls.runs["aides"]
 
     def test_seuil_atteint(self):
         seuils = [n for n in self.reel["premier"] if n["t"] == "Seuil atteint"]
@@ -115,6 +120,39 @@ class TestVeillePremierPlan(unittest.TestCase):
         self.assertEqual(sorted(self.filtres["vusApres"]), ["a:a4", "x:a4:8000"])
         self.assertEqual(self.filtres["second"], [])
         self.assertEqual(self.filtres["signaleSecond"], 0)
+
+    def test_catOf_classe_les_articles_reels(self):
+        # Rayon de la boutique quand il parle (sneakers, t-shirts, accessoires),
+        # titre sinon (air force), et lingerie avant le reste du vestiaire.
+        self.assertEqual(
+            self.aides["cats"],
+            {
+                "sneakers": "chau",
+                "tee": "tee",
+                "hoodie": "vet",
+                "boxer": "sub",
+                "casquette": "acc",
+                "sansRayon": "chau",
+            },
+        )
+
+    def test_searchScore_accepte_synonyme_pluriel_et_taille(self):
+        # « baskets » trouve « sneakers » par synonyme, « sneakers » marque en
+        # plus le titre, « 42 » tombe sur la taille, et une recherche vide
+        # laisse tout passer.
+        scores = self.aides["scores"]
+        self.assertEqual(scores["synonyme"], 9)
+        self.assertEqual(scores["pluriel"], 66)
+        self.assertEqual(scores["taille"], 3)
+        self.assertEqual(scores["vide"], 1)
+
+    def test_searchScore_ecarte_les_articles_hors_sujet(self):
+        # Aucun mot cherché (même en mode tolérant) et aucun synonyme d'un
+        # autre article : la recherche élimine au lieu de classer au hasard.
+        scores = self.aides["scores"]
+        self.assertEqual(scores["absent"], 0)
+        self.assertEqual(scores["absentRelax"], 0)
+        self.assertEqual(scores["autreArticle"], 0)
 
 
 if __name__ == "__main__":

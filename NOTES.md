@@ -326,9 +326,11 @@ Les tests vivent dans `tests/` (paquet, lancé depuis la racine) :
   ses seuils, ses retours, ses articles et ses tailles au moteur partagé au lieu de recalculer. Ce
   même test couvre les deux contrôles restés dans la page : une alerte à filtres enregistrés et une
   offre 15 % moins chère ailleurs, chacun notifié une seule fois, sans faux positif pour un article
-  hors filtre ni pour une remise de 10 %. Le harnais y emploie `pass()` et `shoePriceBounds()`
-  découpés à la volée dans `app.js` plutôt que des copies : ces deux contrôles ne peuvent pas
-tester une version périmée de l'interface.
+  hors filtre ni pour une remise de 10 %. Le harnais y emploie `pass()`, `shoePriceBounds()`,
+  `catOf()` et `searchScore()` découpés à la volée dans `app.js` plutôt que des copies, ces deux
+  dernières sur des articles aux champs réels : aucun de ces contrôles ne peut tester une version
+  périmée de l'interface, et le harnais échoue si l'une des fonctions disparaît ou change de
+  dépendances.
 - Seuil par article : « M'alerter sous X € » dans la fiche, stocké avec le nom de l'article, prévient
   dès que le prix passe sous le seuil (et non seulement en cas de baisse déclarée par la boutique).
 - Comparateur : la fiche liste les autres boutiques du même modèle, triées par prix, avec le prix de

@@ -1,8 +1,9 @@
 /* Harnais de test : charge veille.js dans un faux navigateur et appelle sa
    vérification de premier plan (W.Veille.verifier), puis recommence avec un
-   moteur espion pour voir ce que la page lui transmet, et enfin avec une alerte
+   moteur espion pour voir ce que la page lui transmet, puis avec une alerte
    à filtres et deux offres comparées pour les deux contrôles qui restent dans
-   veille.js. Imprime du JSON.
+   veille.js, et enfin sur les aides de classement d'app.js (catOf, searchScore)
+   exercées sur des articles réels. Imprime du JSON.
    Appelé par tests/test_veille_page.py, jamais par le site. */
 const fs = require("fs");
 const path = require("path");
@@ -11,24 +12,62 @@ const vm = require("vm");
 const racine = path.join(__dirname, "..");
 const lire = (nom) => fs.readFileSync(path.join(racine, nom), "utf8");
 
-/* app.js est un script global (aucune IIFE) : pass() et shoePriceBounds() y
-   sont des globales, celles que veille.js appelle sur window. Plutôt que de les
-   réécrire ici — deux copies à garder d'accord —, on découpe leur source dans
-   app.js et on la rejoue : le test exerce le code de l'interface lui-même, donc
-   aucune divergence possible. Si l'une des deux change de dépendances, le
-   harnais échoue bruyamment au lieu de tester une version périmée. Le compte
-   d'accolades suffit : ces deux fonctions n'ont pas d'accolade dans une chaîne. */
-function extraireFonction(source, nom) {
-  const debut = source.indexOf("function " + nom + "(");
-  if (debut < 0) throw new Error("app.js ne définit plus " + nom + "()");
-  let profondeur = 0;
-  for (let i = source.indexOf("{", debut); i < source.length; i++) {
-    if (source[i] === "{") profondeur++;
-    else if (source[i] === "}" && --profondeur === 0) return source.slice(debut, i + 1);
-  }
-  throw new Error("fin de " + nom + "() introuvable dans app.js");
-}
+/* app.js est un script global (aucune IIFE) : pass(), shoePriceBounds(), catOf()
+   et searchScore() y sont des globales, celles que veille.js appelle sur window
+   et celles que compute() applique à chaque article. Plutôt que de les réécrire
+   ici — des copies à garder d'accord —, on découpe leur source dans app.js et on
+   la rejoue : le test exerce le code de l'interface lui-même, donc aucune
+   divergence possible. Si l'une change de dépendances ou disparaît, le harnais
+   échoue bruyamment au lieu de tester une version périmée. Le compte d'accolades
+   suffit : aucune de ces fonctions n'a d'accolade dans une chaîne. Les
+   déclarations reprises (`var SUB=…;`, `var SYN={…};`) n'ont pas de point-virgule
+   à l'intérieur, donc la première `;` les termine. */
 const APP = lire("app.js");
+function decouper(nom) {
+  const fonction = new RegExp("^function " + nom + "\\(", "m").exec(APP);
+  const declaration = new RegExp("^var " + nom + "=", "m").exec(APP);
+  const debut = fonction && (!declaration || fonction.index < declaration.index) ? fonction.index : -1;
+  if (debut >= 0) {
+    let profondeur = 0;
+    for (let i = APP.indexOf("{", debut); i < APP.length; i++) {
+      if (APP[i] === "{") profondeur++;
+      else if (APP[i] === "}" && --profondeur === 0) return APP.slice(debut, i + 1);
+    }
+    throw new Error("fin de " + nom + "() introuvable dans app.js");
+  }
+  if (!declaration) throw new Error("app.js ne définit plus " + nom);
+  const fin = APP.indexOf(";", declaration.index);
+  if (fin < 0) throw new Error("fin de var " + nom + " introuvable dans app.js");
+  return APP.slice(declaration.index, fin + 1);
+}
+
+/* Aides d'app.js reprises avec leurs dépendances propres au fichier (regex de
+   rayons, table des synonymes, normalisation des tailles). L'ordre suit celui
+   de app.js : les déclarations sont affectées avant les fonctions qui les
+   lisent. */
+const AIDES_APP = [
+  "LM",
+  "SUB",
+  "TEE",
+  "ACC",
+  "SHOE",
+  "APP",
+  "SHOEB",
+  "COND",
+  "SYN",
+  "cleanSearchStr",
+  "pathOf",
+  "searchVariants",
+  "splitSizeLabel",
+  "normCond",
+  "norm",
+  "uniqueRawSizes",
+  "getT",
+  "catOf",
+  "searchScore",
+  "pass",
+  "shoePriceBounds",
+];
 
 /* Mêmes cas que le réveil en arrière-plan : un seuil atteint, un seuil non
    atteint, une taille revenue en stock, une taille toujours épuisée. */
@@ -93,16 +132,15 @@ function creerPage(opts) {
   sab.sizePrice = (l, sz) => TAILLES[l + "|" + sz] || 0;
   sab.deepLink = (l) => l;
 
-  /* Le vrai filtre et le vrai prix d'une offre comparée, repris d'app.js. Le
-     filtre du scénario n'a ni catégorie ni recherche : les aides de
-     classification de pass() (catOf, searchScore…) ne sont donc jamais lues.
-     IDX est vide et les offres n'ont pas de prix par taille, d'où le repli de
-     shoePriceBounds() sur x.prix. */
+  /* Le filtre, le prix d'une offre comparée et les aides de classement, repris
+     d'app.js. IDX et SZ_MAP restent vides et les offres comparées n'ont pas de
+     prix par taille, d'où le repli de shoePriceBounds() sur x.prix ; les tailles
+     cherchées, elles, sont lues dans les articles comme sur le site. */
   sab.IDX = {};
+  sab.SZ_MAP = {};
   sab.sizeOfferList = () => ({});
-  vm.runInContext(extraireFonction(APP, "pass"), sab, { filename: "app.js#pass" });
-  vm.runInContext(extraireFonction(APP, "shoePriceBounds"), sab, {
-    filename: "app.js#shoePriceBounds",
+  AIDES_APP.forEach((nom) => {
+    vm.runInContext(decouper(nom), sab, { filename: "app.js#" + nom });
   });
 
   sab.localStorage.setItem("seuils", JSON.stringify(o.seuils || SEUILS));
@@ -222,11 +260,92 @@ async function parcoursFiltres() {
   };
 }
 
+/* Articles tels que la page les reçoit, avec leurs vrais champs (nom, marque,
+   boutique, rayon, étiquettes, tailles) : les aides de classement travaillent
+   sur ces données, pas sur des bouchons. a15 n'a pas de rayon, comme beaucoup
+   de fiches, et se classe par son titre. */
+const AIDES_ARTICLES = {
+  sneakers: {
+    lien: "https://boutique-a.example/products/sneakers-chuck-70",
+    nom: "Sneakers Chuck 70",
+    marque: "Converse",
+    boutique: "Boutique A",
+    cat: ["Footwear", "Sneakers"],
+    tailles: ["42", "43"],
+  },
+  tee: {
+    lien: "/products/tee-shirt-logo",
+    nom: "T-shirt Logo",
+    marque: "Boutique B",
+    boutique: "Boutique B",
+    cat: ["Apparel", "T-shirts"],
+    tailles: ["S"],
+  },
+  hoodie: {
+    lien: "/products/hoodie-heavyweight",
+    nom: "Hoodie Heavyweight",
+    marque: "Boutique B",
+    boutique: "Boutique B",
+    cat: ["Apparel"],
+    tailles: ["L"],
+  },
+  boxer: {
+    lien: "/products/boxer-coton",
+    nom: "Boxer Coton",
+    marque: "Boutique B",
+    boutique: "Boutique B",
+    cat: ["Apparel", "Underwear"],
+    tailles: ["M"],
+  },
+  casquette: {
+    lien: "/products/casquette-noire",
+    nom: "Casquette Noire",
+    marque: "Boutique A",
+    boutique: "Boutique A",
+    cat: ["Accessories", "Headwear"],
+    tailles: [],
+  },
+  sansRayon: {
+    lien: "/products/air-force-1",
+    nom: "Air Force 1",
+    marque: "Nike",
+    boutique: "Boutique A",
+  },
+};
+
+/* Les aides de classement d'app.js sur ces articles : le rayon déduit par
+   catOf() et la recherche tolérante de searchScore() (synonyme, pluriel,
+   taille, absence). */
+async function parcoursAides() {
+  const { sab } = creerPage({ articles: AIDES_ARTICLES, d: [] });
+  const a = AIDES_ARTICLES;
+  return {
+    cats: {
+      sneakers: sab.catOf(a.sneakers),
+      tee: sab.catOf(a.tee),
+      hoodie: sab.catOf(a.hoodie),
+      boxer: sab.catOf(a.boxer),
+      casquette: sab.catOf(a.casquette),
+      sansRayon: sab.catOf(a.sansRayon),
+    },
+    scores: {
+      synonyme: sab.searchScore(a.sneakers, "baskets", false),
+      pluriel: sab.searchScore(a.sneakers, "sneakers", false),
+      taille: sab.searchScore(a.sneakers, "42", false),
+      absent: sab.searchScore(a.sneakers, "manteau", false),
+      absentRelax: sab.searchScore(a.sneakers, "manteau", true),
+      autreArticle: sab.searchScore(a.boxer, "baskets", false),
+      vide: sab.searchScore(a.sneakers, "  ", false),
+    },
+  };
+}
+
 (async () => {
   const reel = await parcoursReel();
   const espion = await parcoursMoteurEspion();
   const filtres = await parcoursFiltres();
-  process.stdout.write(JSON.stringify({ reel, espion, filtres }));
+  const aides = await parcoursAides();
+  process.stdout.write(JSON.stringify({ reel, espion, filtres, aides }));
 })().catch((e) => {
   console.error(e && e.stack ? e.stack : e);
   process.exit(1);
