@@ -6,6 +6,7 @@ le nombre de relevés au lieu de suivre le catalogue. Ces tests tiennent les
 deux fenêtres, à l'unité et dans le vrai passage de collecte.
 """
 import contextlib
+import io
 import json
 import os
 import tempfile
@@ -13,6 +14,7 @@ import unittest
 from datetime import date, timedelta
 from unittest import mock
 
+from promo import retention
 from promo import scraper
 from promo.retention import (
     HISTORIQUE_JOURS,
@@ -157,6 +159,64 @@ class TestPassageBorneLesFichiers(unittest.TestCase):
             record = payload["by_link"][LIEN]
             self.assertEqual(len(record["variantes"]), PRIX_TAILLES_TAILLES)
             self.assertEqual(payload["total"], 1)
+
+
+class TestSimulation(unittest.TestCase):
+    """`--simulation` annonce l'effet de la rétention sans rien écrire."""
+
+    VIEUX = "https://a.test/products/vieux"
+
+    def preparer(self, dossier, history, tailles, liens=None):
+        os.makedirs(os.path.join(dossier, "data"))
+        liens = (LIEN, self.VIEUX) if liens is None else liens
+        with open(os.path.join(dossier, "data/promos.json"), "w", encoding="utf-8") as f:
+            json.dump({"maj": JOUR, "items": [{"lien": lien} for lien in liens]}, f)
+        with open(os.path.join(dossier, "data/history.json"), "w", encoding="utf-8") as f:
+            json.dump(history, f)
+        with open(os.path.join(dossier, "data/prix_tailles.json"), "w", encoding="utf-8") as f:
+            json.dump(tailles, f)
+
+    def test_compte_les_exclusions_sans_toucher_aux_fichiers(self):
+        vieux = (date.fromisoformat(LIMITE) - timedelta(days=3)).isoformat()
+        history = {
+            LIEN: entree(JOUR),
+            self.VIEUX: entree(vieux),
+            "https://a.test/products/parti-1": entree(JOUR),
+            "https://a.test/products/parti-2": entree(JOUR),
+        }
+        tailles = {"maj": JOUR, "total": 1,
+                   "by_link": {LIEN: fiche(PRIX_TAILLES_TAILLES + 5)}}
+        with tempfile.TemporaryDirectory() as d:
+            self.preparer(d, history, tailles)
+            avant = {}
+            for nom in ("promos.json", "history.json", "prix_tailles.json"):
+                with open(os.path.join(d, "data", nom), "rb") as f:
+                    avant[nom] = f.read()
+            sortie = io.StringIO()
+            with dans(d), contextlib.redirect_stdout(sortie):
+                code = retention.main(["--simulation"])
+            texte = sortie.getvalue()
+            for nom, contenu in avant.items():
+                with open(os.path.join(d, "data", nom), "rb") as f:
+                    self.assertEqual(f.read(), contenu, nom + " modifié")
+        self.assertEqual(code, 0)
+        self.assertIn("4 entrée(s) → 1", texte)
+        self.assertIn("hors catalogue : 2", texte)
+        self.assertIn("trop vieilles : 1", texte)
+        self.assertIn("5 taille(s) au-delà du plafond de %d" % PRIX_TAILLES_TAILLES,
+                      texte)
+        self.assertIn("aucun fichier n'a été modifié", texte)
+
+    def test_sans_option_rappelle_l_usage(self):
+        sortie = io.StringIO()
+        with contextlib.redirect_stdout(sortie):
+            self.assertEqual(retention.main([]), 2)
+        self.assertIn("--simulation", sortie.getvalue())
+
+    def test_fichiers_absents_signales(self):
+        with tempfile.TemporaryDirectory() as d, dans(d), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(retention.main(["--simulation"]), 1)
 
 
 if __name__ == "__main__":

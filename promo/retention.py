@@ -6,7 +6,13 @@ réécrits à chaque passage horaire. Sans borne explicite, ce qui y entre une
 fois y reste : l'historique garderait une entrée par lien jamais revu, et son
 fichier suivrait le nombre de relevés plutôt que le catalogue. Les fenêtres
 sont ici, et `tests/test_retention.py` vérifie qu'elles tiennent.
+
+`python3 -m promo.retention --simulation` dit ce que l'élagage changerait sur
+les fichiers livrés (entrées, points, tailles, octets) sans rien écrire.
 """
+import json
+import sys
+from datetime import date, timedelta
 
 # Un point par jour et par changement de prix suffit à tracer la courbe ;
 # au-delà, elle ne dit plus rien et le fichier n'a pas à grandir avec l'âge.
@@ -18,6 +24,10 @@ HISTORIQUE_POINTS = 30
 # Ce qui peut encore enfler, c'est le bloc de tailles d'une fiche quand un flux
 # répète ses variantes ; le plafond couvre largement un vrai catalogue.
 PRIX_TAILLES_TAILLES = 40
+
+PROMOS = "data/promos.json"
+HISTORIQUE = "data/history.json"
+PRIX_TAILLES = "data/prix_tailles.json"
 
 
 def elaguer_historique(history, liens, jour):
@@ -34,10 +44,7 @@ def elaguer_historique(history, liens, jour):
     limite = _moins_jours(jour, HISTORIQUE_JOURS)
     garde = {}
     for lien, entree in history.items():
-        if lien not in liens or not isinstance(entree, dict):
-            continue
-        vu = str(entree.get("v") or entree.get("d") or jour)
-        if vu < limite:
+        if _motif_exclusion(lien, entree, liens, limite, jour):
             continue
         serie = entree.get("h")
         if isinstance(serie, list) and len(serie) > HISTORIQUE_POINTS:
@@ -76,8 +83,105 @@ def borner_prix_tailles(payload, taille_max=PRIX_TAILLES_TAILLES):
     return dict(payload, by_link=garde, total=len(garde))
 
 
+def mesurer(history, payload, liens, jour):
+    """Ce que la rétention changerait, en nombres et en octets.
+
+    Lecture seule : rien n'est écrit ni tronqué ici. Les motifs d'exclusion
+    viennent de la même fonction que l'élagage, donc le rapport ne peut pas
+    annoncer autre chose que ce que la collecte appliquera.
+    """
+    limite = _moins_jours(jour, HISTORIQUE_JOURS)
+    motifs = {"hors_catalogue": 0, "trop_vieux": 0}
+    points = 0
+    for lien, entree in history.items():
+        motif = _motif_exclusion(lien, entree, liens, limite, jour)
+        if motif:
+            motifs[motif] += 1
+        elif isinstance(entree.get("h"), list):
+            points += max(0, len(entree["h"]) - HISTORIQUE_POINTS)
+    garde = elaguer_historique(history, liens, jour)
+    fiches = payload.get("by_link")
+    fiches = fiches if isinstance(fiches, dict) else {}
+    coupees = 0
+    for fiche in fiches.values():
+        variantes = fiche.get("variantes") if isinstance(fiche, dict) else None
+        if isinstance(variantes, list):
+            coupees += max(0, len(variantes) - PRIX_TAILLES_TAILLES)
+    return {
+        "historique": {
+            "avant": len(history),
+            "apres": len(garde),
+            "hors_catalogue": motifs["hors_catalogue"],
+            "trop_vieux": motifs["trop_vieux"],
+            "points_coupes": points,
+            "octets_avant": _octets(history),
+            "octets_apres": _octets(garde),
+        },
+        "prix_tailles": {"fiches": len(fiches), "tailles_coupees": coupees},
+    }
+
+
+def main(argv=None):
+    """`--simulation` : rapport de rétention, sans écrire dans `data/`."""
+    argv = sys.argv[1:] if argv is None else argv
+    if "--simulation" not in argv:
+        print("Usage : python3 -m promo.retention --simulation")
+        return 2
+    promos = charger(PROMOS)
+    history = charger(HISTORIQUE)
+    prix = charger(PRIX_TAILLES)
+    manquants = [nom for nom, valeur in ((PROMOS, promos), (HISTORIQUE, history))
+                 if not valeur]
+    if manquants:
+        print("Fichiers absents ou illisibles : " + ", ".join(manquants))
+        return 1
+    liens = {x.get("lien") for x in promos.get("items") or []
+             if isinstance(x, dict) and x.get("lien")}
+    jour = str(promos.get("maj") or "")[:10] or date.today().isoformat()
+    r = mesurer(history, prix, liens, jour)
+    h = r["historique"]
+    print("Historique (%s) : %d entrée(s) → %d" % (jour, h["avant"], h["apres"]))
+    print("  hors catalogue : %d · trop vieilles : %d · points coupés : %d"
+          % (h["hors_catalogue"], h["trop_vieux"], h["points_coupes"]))
+    print("  %.1f Ko → %.1f Ko" % (h["octets_avant"] / 1024.0,
+                                   h["octets_apres"] / 1024.0))
+    p = r["prix_tailles"]
+    print("Prix par taille : %d fiche(s), %d taille(s) au-delà du plafond de %d"
+          % (p["fiches"], p["tailles_coupees"], PRIX_TAILLES_TAILLES))
+    print("Simulation : aucun fichier n'a été modifié.")
+    return 0
+
+
+def charger(chemin):
+    """JSON lu en lecture seule ; absent ou illisible vaut dictionnaire vide."""
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _motif_exclusion(lien, entree, liens, limite, jour):
+    """Raison pour laquelle une entrée d'historique sort, ou ``None``."""
+    if lien not in liens or not isinstance(entree, dict):
+        return "hors_catalogue"
+    vu = str(entree.get("v") or entree.get("d") or jour)
+    if vu < limite:
+        return "trop_vieux"
+    return None
+
+
+def _octets(valeur):
+    """Poids du JSON compact, tel qu'il est publié."""
+    return len(json.dumps(valeur, ensure_ascii=False,
+                          separators=(",", ":")).encode("utf-8"))
+
+
 def _moins_jours(jour, jours):
     """Date ``AAAA-MM-JJ`` reculée de `jours`, en texte comparable."""
-    from datetime import date, timedelta
-
     return (date.fromisoformat(str(jour)[:10]) - timedelta(days=jours)).isoformat()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
