@@ -1,10 +1,12 @@
 /* État, filtres, recherche, filtres actifs et démarrage de l'interface.
    `app-accueil.js` et `app-fiche.js` sont chargés avant ce fichier : les
    appels de démarrage en bas les trouvent donc déjà définis. */
-var PER=48,D=[],M={},SZ_MAP={},FAV={},NEWS={},hasNew=false,L=[],onlyFav=false,onlyNew=false,onlyDrop=false,onlyTop=false,onlyRE=false,tm,SZ={},BR={},BRN={},CAT="all",GEN="all",TYPE="all",SYS="EU",shownN=0,cur=null,pickedSize="",io=null,dirty=false,dirtyF=false,hs=0,ign=false,PROFILE_TAB=false,raf=0,topOn=false,MAJ="",PROFIL_FILTER=false,onlyVisite=false,RELAX=false,STYL="all";
+var PER=48,D=[],M={},SZ_MAP={},FAV={},NEWS={},hasNew=false,L=[],onlyFav=false,onlyNew=false,onlyDrop=false,onlyTop=false,onlyRE=false,onlyWatch=false,tm,SZ={},BR={},BRN={},CAT="all",GEN="all",TYPE="all",SYS="EU",shownN=0,cur=null,pickedSize="",io=null,dirty=false,dirtyF=false,hs=0,ign=false,PROFILE_TAB=false,raf=0,topOn=false,MAJ="",PROFIL_FILTER=false,onlyVisite=false,RELAX=false,STYL="all";
 var PRIX_VISITE=null,VISITE_T=0,BAISSES={};
 var IDX={},HIST={},HIST_LOAD=null,DETAIL_P=null,DETAIL_LOADED=false,DEDUP=true;
 var BRLIST=[],BRNAME={},BRCNT={},BRQ="";
+var HIDDEN_BRANDS={};
+var WATCH={};
 var PROF_KIND="haut",PROF_SYS="EU";
 PROFIL_FILTER=!!ls("profFiltre");
 var RE_OK=["Laced Run"];
@@ -136,6 +138,36 @@ function modelKey(s){return normModelName(s)}
 function cleanSearchStr(s){
 return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 }
+/* Tolérance aux fautes de frappe : distance d'édition <= 2 sur les mots. */
+function _lev(a,b){
+if(a===b)return 0;
+if(!a.length)return b.length;
+if(!b.length)return a.length;
+var prev=[],cur=[];
+for(var j=0;j<=b.length;j++)prev[j]=j;
+for(var i=1;i<=a.length;i++){
+cur[0]=i;
+for(var j=1;j<=b.length;j++){
+var c=(a.charAt(i-1)===b.charAt(j-1))?0:1;
+cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+c);
+}
+var t=prev;prev=cur;cur=t;
+}
+return prev[b.length];
+}
+function fuzzyHas(hay,needle){
+needle=String(needle||"").trim();
+if(!needle)return true;
+if(hay.indexOf(needle)>=0)return true;
+var words=hay.split(/\s+/);
+for(var i=0;i<words.length;i++){
+var w=words[i];
+if(w.length<3||Math.abs(w.length-needle.length)>2)continue;
+if(_lev(w,needle)<=2)return true;
+if(w.indexOf(needle)===0||needle.indexOf(w)===0)return true;
+}
+return false;
+}
 function pathOf(x){
 var p=(x.lien||"").replace(/^https?:\/\/[^\/]+/,"");
 try{p=decodeURIComponent(p)}catch(e){}
@@ -149,6 +181,59 @@ m.forEach(function(t){if(/[a-z]/.test(t)&&/\d/.test(t)&&o.indexOf(t)<0)o.push(t)
 return o;
 }
 function savePrefs(){ls("prefs",{cat:CAT,gen:GEN,ty:TYPE,sty:STYL,tri:$("tri").value,sz:Object.keys(SZ),br:Object.keys(BR),b:$("boutique").value,r:+$("remise").value,pm:$("pmax").value,re:onlyRE,new:onlyNew,drop:onlyDrop,top:onlyTop,vis:onlyVisite,dup:DEDUP})}
+function _curProfileState(){
+return {cat:CAT,gen:GEN,ty:TYPE,sty:STYL,tri:$("tri").value,sz:Object.keys(SZ),br:Object.keys(BR),b:$("boutique").value,r:+$("remise").value,pm:$("pmax").value,q:$("q").value.trim(),new:onlyNew,drop:onlyDrop,top:onlyTop,re:onlyRE,vis:onlyVisite,dup:DEDUP};
+}
+function saveProfile(){
+var name=($("profName")||{}).value||"";name=name.trim();
+if(!name)return;
+var profs=ls("profiles")||{};
+profs[name]=_curProfileState();
+ls("profiles",profs);
+renderProfiles();
+if($("profName"))$("profName").value="";
+}
+function loadProfile(name){
+var profs=ls("profiles")||{};
+var p=profs[name];if(!p)return;
+if(["all","vet","chau","tee","sub","acc"].indexOf(p.cat)>=0)CAT=p.cat;
+if(["all","femme","homme","mixte"].indexOf(p.gen)>=0)GEN=p.gen;
+if(typeof p.ty==="string")TYPE=p.ty;
+if(["all","urbain","luxe","habille","classique"].indexOf(p.sty)>=0)STYL=p.sty;
+if(["remise","prix","prixd","pepite"].indexOf(p.tri)>=0)$("tri").value=p.tri;
+SZ={};(p.sz||[]).forEach(function(s){SZ[s]=1});
+BR={};(p.br||[]).forEach(function(b){BR[b]=1});
+if(typeof p.b==="string")$("boutique").value=p.b;
+if(p.r)$("remise").value=String(p.r);
+if(p.pm!==undefined&&p.pm!==null)$("pmax").value=p.pm;
+$("q").value=p.q||"";
+onlyNew=!!p.new;onlyDrop=!!p.drop;onlyTop=!!p.top;onlyRE=!!p.re;onlyVisite=!!p.vis;
+if(typeof p.dup==="boolean")DEDUP=p.dup;
+syncChips();
+syncUrl();
+apply();
+}
+function deleteProfile(name){
+var profs=ls("profiles")||{};
+delete profs[name];
+ls("profiles",profs);
+renderProfiles();
+}
+function renderProfiles(){
+var el=$("profList");if(!el)return;
+var profs=ls("profiles")||{};
+var names=Object.keys(profs);
+if(!names.length){el.innerHTML="Aucun profil sauvegardé.";return}
+el.innerHTML=names.map(function(n){
+var safe=JSON.stringify(n);
+return '<div style="display:flex;gap:6px;align-items:center;margin:4px 0"><button type="button" class="chip" data-loadprof='+safe+'>'+esc(n)+'</button><button type="button" class="chip" data-delprof='+safe+' aria-label="Supprimer">✕</button></div>';
+}).join("");
+/* Délégation : évite l'échappement fragile dans les attributs onclick. */
+if(!el._bound){el._bound=true;el.addEventListener("click",function(e){
+var lb=e.target.closest("[data-loadprof]");if(lb){loadProfile(lb.getAttribute("data-loadprof"));return}
+var db=e.target.closest("[data-delprof]");if(db){deleteProfile(db.getAttribute("data-delprof"))}
+});}
+}
 function loadPrefs(){
 var p=ls("prefs");
 if(!p)return;
@@ -166,18 +251,41 @@ onlyRE=!!p.re;onlyNew=!!p.new;onlyDrop=!!p.drop;onlyTop=!!p.top;onlyVisite=!!p.v
 if(typeof p.dup==="boolean")DEDUP=p.dup;
 syncChips();
 }
-/* Rayon et type dans l'URL (`?cat=vet&type=tshirt`) : une vue filtrée se
-   partage et survit au rechargement. L'URL explicite gagne sur les
-   préférences locales (loadPrefs est ignoré si l'URL porte cat/type), et
-   `replaceState` évite d'empiler l'historique. */
+/* Vue partageable : l'URL porte l'ensemble des filtres actifs, pas seulement
+   le rayon et le type. L'URL explicite gagne sur les préférences locales. */
+function _qp(name){
+var m=new RegExp("[?&]"+name+"=([^&]*)").exec(location.search);
+return m?decodeURIComponent(m[1]):null;
+}
 function fromUrl(){
 if(typeof location==="undefined")return;
 try{
 var m=/[?&]cat=([a-z]+)/.exec(location.search);
 if(m&&CL[m[1]])CAT=m[1];
-var t=/[?&]type=([^&]+)/.exec(location.search);
-t=t?decodeURIComponent(t[1]):"";
-if(TY_NAME[t])TYPE=t;
+var t=_qp("type");
+if(t&&TY_NAME[t])TYPE=t;
+var g=_qp("gen");
+if(g&&GEN_NAMES[g])GEN=g;
+var s=_qp("styl");
+if(s&&["all","urbain","luxe","habille","classique"].indexOf(s)>=0)STYL=s;
+var b=_qp("b");
+if(b!==null)$("boutique").value=b;
+var r=_qp("r");
+if(r!==null)$("remise").value=r;
+var pm=_qp("pm");
+if(pm!==null)$("pmax").value=pm;
+var q=_qp("q");
+if(q!==null)$("q").value=q;
+var sz=_qp("sz");
+SZ={};if(sz)sz.split(",").forEach(function(s){if(s)SZ[s]=1});
+var br=_qp("br");
+BR={};if(br)br.split(",").forEach(function(b){if(b)BR[b]=1});
+var flags=_qp("f");
+if(flags){
+var F=flags.split(",");
+onlyNew=F.indexOf("new")>=0;onlyDrop=F.indexOf("drop")>=0;onlyTop=F.indexOf("top")>=0;
+onlyRE=F.indexOf("re")>=0;onlyVisite=F.indexOf("vis")>=0;
+}
 }catch(e){}
 }
 function syncUrl(){
@@ -186,8 +294,29 @@ try{
 var p=[];
 if(CAT!=="all")p.push("cat="+CAT);
 if(TYPE!=="all")p.push("type="+encodeURIComponent(TYPE));
+if(GEN!=="all")p.push("gen="+GEN);
+if(STYL!=="all")p.push("styl="+STYL);
+var b=$("boutique").value;if(b)p.push("b="+encodeURIComponent(b));
+var r=$("remise").value;if(r&&r!=="0")p.push("r="+r);
+var pm=$("pmax").value;if(pm)p.push("pm="+encodeURIComponent(pm));
+var q=$("q").value.trim();if(q)p.push("q="+encodeURIComponent(q));
+var sz=Object.keys(SZ);if(sz.length)p.push("sz="+sz.map(encodeURIComponent).join(","));
+var br=Object.keys(BR);if(br.length)p.push("br="+br.map(encodeURIComponent).join(","));
+var flags=[];
+if(onlyNew)flags.push("new");if(onlyDrop)flags.push("drop");if(onlyTop)flags.push("top");
+if(onlyRE)flags.push("re");if(onlyVisite)flags.push("vis");
+if(flags.length)p.push("f="+flags.join(","));
 history.replaceState(history.state,"",location.pathname+(p.length?"?"+p.join("&"):"")+location.hash);
 }catch(e){}
+}
+function copyViewLink(){
+syncUrl();
+var url=location.href;
+if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){
+var el=document.querySelector('.res-head .fbtn');
+if(el){var old=el.textContent;el.textContent="Copié ✓";setTimeout(function(){el.textContent=old},1600)}
+}).catch(function(){})}
+else{prompt("Lien de cette vue :",url)}
 }
 /* Genre : l'étiquette de la boutique fait foi, sinon son rayon (URL), sinon
    le titre. Aucun signal explicite : l'article reste avec les unisexes, plutôt
@@ -469,7 +598,8 @@ if(sa!==sb)return sb-sa;
 return (BRCNT[b]||0)-(BRCNT[a]||0);
 });
 box.innerHTML=ks.length?ks.map(function(k){
-return '<button type="button" class="brand-row'+(BR[k]?" on":"")+'" data-b="'+esc(k)+'" aria-pressed="'+(BR[k]?"true":"false")+'"><span>'+esc(BRNAME[k]||k)+'</span><span class="cnt">'+(BRCNT[k]||0)+'</span></button>';
+var hidden=!!HIDDEN_BRANDS[k];
+return '<button type="button" class="brand-row'+(BR[k]?" on":"")+(hidden?" hidden-brand":"")+'" data-b="'+esc(k)+'" aria-pressed="'+(BR[k]?"true":"false")+'"><span>'+esc(BRNAME[k]||k)+'</span><span class="cnt">'+(BRCNT[k]||0)+'</span></button><button type="button" class="brand-hide" data-hide="'+esc(k)+'" aria-label="Masquer la marque" title="Masquer">'+(hidden?"↻":"✕")+'</button>';
 }).join(""):'<div class="s">Aucune marque trouvée</div>';
 }
 function buildDup(){
@@ -608,7 +738,7 @@ return '<button type="button" class="chip genb'+(GEN===g[0]?" on":"")+'" data-g=
 }).join("");
 }
 function syncChips(){
-[["cVisite",onlyVisite],["cNew",onlyNew],["cDrop",onlyDrop],["cTop",onlyTop],["cRE",onlyRE],["cDup",DEDUP]].forEach(function(p){
+[["cVisite",onlyVisite],["cWatch",onlyWatch],["cNew",onlyNew],["cDrop",onlyDrop],["cTop",onlyTop],["cRE",onlyRE],["cDup",DEDUP]].forEach(function(p){
 var el=$(p[0]);
 if(!el)return;
 el.className="chip"+(p[1]?" on":"");
@@ -976,6 +1106,12 @@ var bt=$("shFav");
 if(bt){bt.textContent=FAV[cur]?"♥":"♡"}
 return;
 }
+if(e.target.closest("#shWatch")){
+toggleWatch(cur);
+var bw=$("shWatch");
+if(bw){bw.textContent=WATCH[cur]?"★":"☆"}
+return;
+}
 if(e.target.closest("#shShare")){shareCur();return}
 var g=e.target.closest(".al-go");
 if(g){
@@ -1116,14 +1252,16 @@ var enPanne=Object.keys(j.statut||{}).filter(function(k){return j.statut[k].ok==
 $("maj").textContent="Dernier relevé complet le "+d.toLocaleDateString("fr-FR")+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" · "+relMaj+(enPanne?" · "+enPanne+" boutique"+(enPanne>1?"s":"")+" en échec":"");
 if(!isAuto){
 var bs=[];D.forEach(function(x){if(bs.indexOf(x.boutique)<0)bs.push(x.boutique)});
-bs.forEach(function(b){var o=document.createElement("option");o.value=b;o.textContent=b;$("boutique").appendChild(o)});
+bs.forEach(function(b){var o=document.createElement("option");o.value=b;var st=(j.statut||{})[b];var age="";if(st&&st.depuis){var ah=Math.max(0,(Date.now()-new Date(st.depuis).getTime())/3600000);age=ah<1?" (<1 h)":(ah<24?" ("+Math.round(ah)+" h)":" ("+Math.round(ah/24)+" j)");}o.textContent=b+age;$("boutique").appendChild(o)});
 }
 if(!hasNew)$("cNew").style.display="none";
 showWarn(j);
 updNewsAndFavBubble();
-if(!isAuto){var hasUrlParams=/[?&](cat|type)=/.test(location.search);if(!hasUrlParams)loadPrefs();fromUrl()}
+HIDDEN_BRANDS=ls("hiddenBrands")||{};
+WATCH=ls("watch")||{};
+if(!isAuto){var hasUrlParams=/[?&](cat|type|gen|styl|b=|r=|pm=|q=|sz=|br=|f=)/.test(location.search);if(!hasUrlParams)loadPrefs();fromUrl()}
 if(PROFIL_FILTER)syncProfFilter();
-renderCats();renderProfileSection();buildSizes();buildBrands();favCount();renderHome();
+renderCats();renderProfileSection();buildSizes();buildBrands();favCount();renderHome();renderProfiles();
 if(changed||!isAuto)apply(true);
 updBell();
 if(!isAuto)restoreView();
@@ -1200,6 +1338,14 @@ function toggleDrop(){onlyDrop=!onlyDrop;syncChips();apply()}
 function toggleTop(){onlyTop=!onlyTop;syncChips();apply()}
 function toggleRE(){onlyRE=!onlyRE;syncChips();apply()}
 function toggleVisite(){onlyVisite=!onlyVisite;syncChips();apply()}
+function toggleWatchFilter(){onlyWatch=!onlyWatch;syncChips();apply()}
+function toggleWatch(l){
+if(!l)return;
+if(WATCH[l])delete WATCH[l];else WATCH[l]=1;
+ls("watch",WATCH);
+var b=document.querySelector('.watchbtn[data-l="'+CSS.escape(l)+'"]');
+if(b)b.textContent=WATCH[l]?"★":"☆";
+}
 
 function resetAll(){
 $("q").value="";$("pmax").value="";
@@ -1273,6 +1419,15 @@ if(SZ[k]){delete SZ[k];s.classList.remove("on")}else{SZ[k]=1;s.classList.add("on
 s.setAttribute("aria-pressed",SZ[k]?"true":"false");
 apply();return;
 }
+var bh=e.target.closest(".brand-hide");
+if(bh){
+var hk=bh.getAttribute("data-hide");
+if(HIDDEN_BRANDS[hk])delete HIDDEN_BRANDS[hk];else HIDDEN_BRANDS[hk]=1;
+ls("hiddenBrands",HIDDEN_BRANDS);
+renderBrandList();
+apply();
+return;
+}
 var br=e.target.closest(".brand-row");
 if(br){
 var bk=br.getAttribute("data-b");
@@ -1330,7 +1485,7 @@ for(var i=0;i<terms.length;i++){
 var vars=searchVariants(terms[i]);
 var hit=false;
 for(var j=0;j<vars.length&&!hit;j++){
-if(allStr.indexOf(vars[j])>=0)hit=true;
+if(fuzzyHas(allStr,vars[j]))hit=true;
 }
 if(!hit&&/^\d{2}(?:[.,]5)?$/.test(terms[i])){
 if(!sizes)sizes=getT(x).map(function(s){return String(s).toLowerCase()});
@@ -1351,7 +1506,7 @@ terms.forEach(function(t){
 var best=0;
 searchVariants(t).forEach(function(v){
 if((" "+titleStr+" ").indexOf(" "+v+" ")>=0)best=Math.max(best,15);
-else if(titleStr.indexOf(v)>=0)best=Math.max(best,8);
+else if(fuzzyHas(titleStr,v))best=Math.max(best,8);
 });
 score+=best||2;
 });
@@ -1364,6 +1519,7 @@ return {q:$("q").value.trim(),cat:CAT,type:TYPE,gen:GEN,styl:STYL,b:$("boutique"
 }
 function pass(x,F,relax){
 if(F.cat!=="all"&&catOf(x)!==F.cat)return false;
+if(typeof HIDDEN_BRANDS!=="undefined"&&typeof bkey==="function"&&HIDDEN_BRANDS[bkey(x)])return false;
 if(F.type&&F.type!=="all"&&typeOf(x)!==F.type)return false;
 if(F.gen&&F.gen!=="all"&&genOf(x)!==F.gen)return false;
 if(F.styl&&F.styl!=="all"&&styleOf(x)!==F.styl)return false;
@@ -1411,6 +1567,7 @@ if(onlyNew&&!NEWS[x.lien])return false;
 if(onlyDrop&&!isDrop(x))return false;
 if(onlyTop&&x.inf)return false;
 if(onlyVisite&&!BAISSES[x.lien])return false;
+if(onlyWatch&&!WATCH[x.lien])return false;
 return pass(x,F,relax);
 });
 L.sort(function(a,c){

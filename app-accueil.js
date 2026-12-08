@@ -464,6 +464,7 @@ if(isDrop(x))tags+='<span class="tag td">↓ −'+f(x.prec-x.prix)+'</span>';
 if(fv&&fv.prix-x.prix>0.01)tags+='<span class="tag td">↓ −'+f(fv.prix-x.prix)+'</span>';
 if(x._alt)tags+=x._best?'<span class="tag tb">MEILLEUR PRIX</span>':'<span class="tag tg">MOINS CHER AILLEURS</span>';
 if(x._grpN>1)tags+='<span class="tag tb">'+x._grpN+' BOUTIQUES</span>';
+if(WATCH[x.lien])tags+='<span class="tag tw">SURVEILLÉ'+(BAISSES[x.lien]?' ↓':'')+'</span>';
 if(x.inf)tags+='<span class="tag tg">PRIX BARRÉ ?</span>';
 else if(catOf(x)!=="chau"&&x.pmin&&x.pmin<x.prix-0.5&&!isDrop(x))tags+='<span class="tag tg">DÉJÀ À '+f(x.pmin)+'</span>';
 }
@@ -475,7 +476,7 @@ var href=/^https?:\/\//.test(x.lien)?esc(x.lien):"#";
 /* L’image et le texte gardent l’ouverture de la fiche (comportement JS) ;
    le bouton « Voir l’offre » est un vrai lien boutique, avec l’affiliation
    intacte, et ouvre un nouvel onglet. */
-return '<div class="card'+(x.gone?" gone":"")+'" data-l="'+esc(x.lien)+'"><button class="fav'+(fv?" on":"")+'" data-l="'+esc(x.lien)+'" aria-label="Favori">'+(fv?"♥":"♡")+'</button><a class="cardlink" href="'+href+'" target="_blank" rel="noopener" aria-label="Voir la fiche : '+alt+'">'+(x.gone?"":'<span class="pct">−'+x.remise+' %</span>')+img+'</a><div class="in"><div class="b">'+esc(x.marque)+" · "+esc(x.boutique)+'</div><div class="t">'+esc(x.nom)+'</div>'+sigLine(x)+'<div><span class="now">'+priceRangeLabel(x)+'</span><span class="old">'+f(x.ancien_prix)+'</span></div><div class="s">'+esc(uSizes.join(", "))+'</div>'+tags+'<a class="offer" href="'+href+'" target="_blank" rel="noopener">Voir l’offre ↗</a></div></div>';
+return '<div class="card'+(x.gone?" gone":"")+'" data-l="'+esc(x.lien)+'" title="Remise −'+x.remise+' % · '+esc(priceRangeLabel(x))+' · '+esc(x.boutique)+'"><button class="fav'+(fv?" on":"")+'" data-l="'+esc(x.lien)+'" aria-label="Favori">'+(fv?"♥":"♡")+'</button><a class="cardlink" href="'+href+'" target="_blank" rel="noopener" aria-label="Voir la fiche : '+alt+'">'+(x.gone?"":'<span class="pct">−'+x.remise+' %</span>')+img+'</a><div class="in"><div class="b">'+esc(x.marque)+" · "+esc(x.boutique)+'</div><div class="t">'+esc(x.nom)+'</div>'+sigLine(x)+'<div><span class="now">'+priceRangeLabel(x)+'</span><span class="old">'+f(x.ancien_prix)+'</span></div><div class="s">'+esc(uSizes.join(", "))+'</div>'+tags+'<a class="offer" href="'+href+'" target="_blank" rel="noopener">Voir l’offre ↗</a></div></div>';
 }
 
 function render(){
@@ -493,6 +494,7 @@ if(onlyDrop)parts.push("Baisses");
 if(onlyTop)parts.push("Top 30");
 if(onlyRE)parts.push("La Réunion");
 if(onlyVisite)parts.push("Baissé depuis votre visite");
+if(onlyWatch)parts.push("Surveillés");
 var note="";
 if(Object.keys(SZ).length)note=" · articles sans taille indiquée masqués";
 if(onlyFav&&!L.length)note=" · touchez ♡ sur un article pour l’ajouter";
