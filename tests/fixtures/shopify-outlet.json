@@ -1,0 +1,42 @@
+{
+ "products": [
+  {
+   "id": 1001,
+   "title": "Samba OG Cloud White",
+   "handle": "samba-og-cloud-white",
+   "vendor": "adidas Originals",
+   "product_type": "Sneakers",
+   "tags": ["cat_sneakers", "gender:mens"],
+   "images": [{"src": "https://cdn.boutique.test/samba-og.jpg"}],
+   "variants": [
+    {"id": 11, "option1": "41", "price": "95.00", "compare_at_price": "145.00", "available": true},
+    {"id": 12, "option1": "42", "price": "99.00", "compare_at_price": "145.00", "available": true},
+    {"id": 13, "option1": "43", "price": "99.00", "compare_at_price": "145.00", "available": false}
+   ]
+  },
+  {
+   "id": 1002,
+   "title": "Chemise Denim Regular",
+   "handle": "chemise-denim-regular",
+   "vendor": "Carhartt WIP",
+   "product_type": "Shirts",
+   "tags": ["cat_shirts", "gender:womens"],
+   "images": [{"src": "https://cdn.boutique.test/chemise-denim.jpg"}],
+   "variants": [
+    {"id": 21, "option1": "M", "price": "80.00", "compare_at_price": null, "available": true}
+   ]
+  },
+  {
+   "id": 1003,
+   "title": "Lot de chaussettes",
+   "handle": "lot-chaussettes",
+   "vendor": "Starcow",
+   "product_type": "Socks",
+   "tags": ["cat_socks", "gender:unisex"],
+   "images": [],
+   "variants": [
+    {"id": 31, "option1": "41-43", "price": "12.00", "compare_at_price": "20.00", "available": false}
+   ]
+  }
+ ]
+}

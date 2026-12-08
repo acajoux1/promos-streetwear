@@ -1,0 +1,18 @@
+{
+ "products": [
+  {
+   "id": 2001,
+   "title": "Air Max 1 Patta Waves",
+   "handle": "air-max-1-patta-waves",
+   "vendor": "Nike",
+   "product_type": "Sneakers",
+   "tags": ["cat_sneakers", "gender:unisex"],
+   "images": [{"src": "https://cdn.dimension.test/air-max-1-patta.jpg"}],
+   "variants": [
+    {"id": 41, "option1": "43 / RECONDITIONNÉ / RD172", "option2": "RECONDITIONNÉ", "option3": "RD172", "price": "210.00", "compare_at_price": "280.00", "available": true},
+    {"id": 42, "option1": "42 / NEUF / RD171", "option2": "NEUF", "option3": "RD171", "price": "230.00", "compare_at_price": "280.00", "available": true},
+    {"id": 43, "option1": "44 / NEUF / RD173", "option2": "NEUF", "option3": "RD173", "price": "230.00", "compare_at_price": "280.00", "available": false}
+   ]
+  }
+ ]
+}

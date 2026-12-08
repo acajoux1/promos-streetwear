@@ -290,9 +290,12 @@ def ecrire_json(chemin, obj):
 
 
 def cles_histoires():
-    """Les clés du bloc HISTOIRES, alias compris (app.js ne les regroupe pas)."""
+    """Les clés du bloc HISTOIRES, alias compris (le bloc ne les regroupe pas).
+
+    Le bloc vit dans `app-accueil.js` depuis le découpage de l'interface.
+    """
     try:
-        src = lire_texte("app.js")
+        src = lire_texte("app-accueil.js")
         bloc = src[src.index("var HISTOIRES={"):src.index("function histoireOf")]
     except (OSError, ValueError):
         return set()

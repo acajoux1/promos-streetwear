@@ -196,5 +196,100 @@ class TestMainCollecte(unittest.TestCase):
             self.assertEqual(statut["erreur"]["type"], "TimeoutError")
 
 
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
+
+
+def fixture(nom):
+    with open(os.path.join(FIXTURES, nom), encoding="utf-8") as f:
+        return f.read()
+
+
+class TestAdaptateursFiges(unittest.TestCase):
+    """Contrat de chaque adaptateur sur une réponse figée, sans réseau.
+
+    Le canari vérifie en direct que la source ressemble encore à ce que le
+    scraper sait lire ; ces tests-ci couvrent l'autre moitié, qu'aucun contrôle
+    distant ne voit : un remaniement du scraper ne doit plus changer ce qu'on
+    sait extraire d'une réponse connue.
+    """
+
+    def shopify(self, maxpages=2):
+        page = fixture("shopify-outlet.json")
+        with mock.patch.object(scraper, "fetch",
+                              side_effect=[page, json.dumps({"products": []})]), \
+                mock.patch.object(scraper.time, "sleep"):
+            return scraper.shopify("Boutique Test", "https://boutique.test",
+                                  "/collections/outlet",
+                                  "https://boutique.test/products/",
+                                  maxpages=maxpages, auto=False)
+
+    def test_shopify_extrait_le_contrat_du_flux(self):
+        items = self.shopify()
+        self.assertEqual(len(items), 1)
+        it = items[0]
+        self.assertEqual(it["boutique"], "Boutique Test")
+        self.assertEqual(it["marque"], "adidas Originals")
+        self.assertEqual(it["nom"], "Samba OG Cloud White")
+        self.assertEqual(it["prix"], 95.0)
+        self.assertEqual(it["ancien_prix"], 145.0)
+        self.assertEqual(it["remise"], 34)
+        self.assertEqual(it["tailles"], ["41", "42"])
+        self.assertEqual(it["lien"],
+                         "https://boutique.test/products/samba-og-cloud-white")
+        self.assertEqual(it["image"], "https://cdn.boutique.test/samba-og.jpg")
+        self.assertEqual(it["cat"], ["cat_sneakers", "gender:mens", "Sneakers"])
+        # Prix par taille : seule la variante disponible la moins chère fait foi.
+        self.assertEqual(it["pt"]["41"], [95.0, 145.0])
+        # L'instantané des variantes part avec l'article, taille épuisée comprise.
+        self.assertEqual([v["taille"] for v in it["_variantes"]], ["41", "42", "43"])
+        self.assertFalse(it["_variantes"][2]["disponible"])
+
+    def test_shopify_ecarte_non_solde_et_epuise(self):
+        liens = [x["lien"] for x in self.shopify()]
+        self.assertNotIn("https://boutique.test/products/chemise-denim-regular", liens)
+        self.assertNotIn("https://boutique.test/products/lot-chaussettes", liens)
+
+    def test_dimension_garde_le_libelle_entier_d_une_variante(self):
+        # Dimension Stores encode la pointure, l'état et le numéro de pièce dans
+        # la même option : le libellé entier est conservé, sans quoi l'état et
+        # la pièce disparaîtraient de la fiche.
+        page = fixture("shopify-dimension.json")
+        with mock.patch.object(scraper, "fetch",
+                              side_effect=[page, json.dumps({"products": []})]), \
+                mock.patch.object(scraper.time, "sleep"):
+            items = scraper.shopify("Dimension Stores", "https://dimension.test",
+                                  "/collections/good-deals",
+                                  "https://dimension.test/products/",
+                                  maxpages=2, auto=False)
+        self.assertEqual(len(items), 1)
+        it = items[0]
+        self.assertEqual(it["tailles"],
+                         ["43 / RECONDITIONNÉ / RD172", "42 / NEUF / RD171"])
+        self.assertEqual(it["prix"], 210.0)
+        self.assertEqual(it["remise"], 25)
+        self.assertEqual([v["taille"] for v in it["_variantes"]],
+                         ["43 / RECONDITIONNÉ / RD172", "42 / NEUF / RD171",
+                          "44 / NEUF / RD173"])
+        self.assertFalse(it["_variantes"][2]["disponible"])
+
+    def test_footshop_extrait_le_balisage_et_ecarte_le_non_solde(self):
+        page = fixture("footshop-promos.html")
+        with mock.patch.object(scraper, "fetch", return_value=page), \
+                mock.patch.object(scraper.time, "sleep"):
+            items = scraper.footshop(maxpages=2)
+        self.assertEqual(len(items), 1)
+        it = items[0]
+        self.assertEqual(it["boutique"], "Footshop")
+        self.assertEqual(it["marque"], "Nike")
+        self.assertEqual(it["nom"], "Nike Air Max 90 Essential")
+        self.assertEqual(it["prix"], 89.99)
+        self.assertEqual(it["ancien_prix"], 129.99)
+        self.assertEqual(it["remise"], 31)
+        self.assertEqual(it["tailles"], ["42", "43"])
+        self.assertEqual(it["image"], "https://img.footshop.test/air-max-90.jpg")
+        self.assertEqual(it["lien"],
+                         "https://www.footshop.fr/fr/nike-air-max-90-essential.html")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

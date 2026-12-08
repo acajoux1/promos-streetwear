@@ -9,8 +9,9 @@ dépendance), données collectées chaque heure par GitHub Actions et publiées 
 
 ## Structure
 
-- `index.html`, `app.js`, `style.css` : l’interface (filtres par catégorie et par type, par genre,
-  prix, tailles, marques, fiche produit, favoris, comparateur).
+- `index.html`, `style.css` : la page. `app.js` porte l’état, les filtres, la recherche et le
+  démarrage ; `app-accueil.js` l’accueil éditorial, les cartes et la grille ; `app-fiche.js` la fiche
+  produit (tailles et prix, historique, comparateur, partage).
 - `veille.js` : notifications locales (alertes, seuils, retours en stock), sans serveur ; sur une
   application installée, le service worker les contrôle aussi en arrière-plan quand le navigateur
   le permet.
@@ -37,6 +38,8 @@ dépendance), données collectées chaque heure par GitHub Actions et publiées 
   fermeture des pull requests d’agents sans activité depuis trente jours.
 - `promo/version_sw.py` : version du cache du service worker, dérivée du contenu de la coquille.
 - `requirements-ci.txt` : dépendances de test épinglées (Playwright et son Chromium).
+- `verifier.sh` : tout vérifier en une commande (syntaxe JavaScript et Python, suite de tests,
+  version du cache du service worker).
 - `promo/enrich.py` : notes de style par article, écrites avec un modèle et affichées dans la fiche.
 - `agents/` et `.github/workflows/agent-*.yml` : deux agents autonomes — structure et expérience
   utilisateur d’un côté, histoires de marques vérifiées par leurs sources de l’autre. Ils travaillent
@@ -51,10 +54,11 @@ dépendance), données collectées chaque heure par GitHub Actions et publiées 
 
 ```sh
 python3 -m http.server 3001        # puis http://127.0.0.1:3001
-node --check app.js && node --check veille.js && node --check sw.js
+./verifier.sh                      # syntaxe, suite de tests, version du cache
 python3 -m unittest discover -p 'test*.py'
 python3 -m promo.pipeline            # collecte + prix par taille + flux, en local
 python3 -m promo.version_sw --verifier  # la version du cache suit-elle la coquille ?
+python3 -m promo.retention --simulation # ce que la rétention changerait, sans écrire
 ```
 
 Les tests d’interface demandent Playwright : `python3 -m pip install -r requirements-ci.txt &&

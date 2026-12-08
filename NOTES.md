@@ -76,7 +76,7 @@
   Helvetica Neue / Arial puis sans-serif système.
 - Version du cache du service worker : calculée, plus recopiée (`version_sw.py`, lancé par le
   workflow avant la publication). Elle dérive du contenu des fichiers de `SHELL` (`sw.js` ; index,
-  `app.js`, `veille.js`, `veille-moteur.js`, `style.css`, `manifest.json`, pages méthode et état, icône 192 et les cinq
+  `app-accueil.js`, `app-fiche.js`, `app.js`, `veille.js`, `veille-moteur.js`, `style.css`, `manifest.json`, pages méthode et état, icône 192 et les cinq
   visuels éditoriaux `img/story-*.jpg`) : elle change exactement quand l'un d'eux change, et
   `python3 -m promo.version_sw --verifier` dit si elle a pris du retard.
 - `feed.py` : écrit `feed.xml` (RSS 2.0, 60 dernières baisses) et `sitemap.xml` (accueil, méthode, état)
@@ -84,6 +84,10 @@
   Il écrit aussi les fiches `p/<modèle>-<hash>.html` des 40 meilleures remises : page statique
   avec balises OG, prix par taille et lien profond vers la fiche complète, ajoutée au plan du site.
   Elles servent au partage et au référencement, pas au parcours quotidien.
+- `data/promos-top.json` : les 200 meilleures baisses, réduites aux champs affichés, écrites par
+  `feed.py` et précachées par le service worker (`HORS_LIGNE`) pour une consultation hors ligne.
+  `data/audit.json` : trace du dernier audit de structure de l'agent du lundi (`agents/structure.py`),
+  commitée avec les données pour être relue sans les journaux d'un run.
 - `enrich.py` (le bot) : écrit une note de deux phrases par article dans `data/descriptions.json`,
   affichée sous « Le mot du radar » dans la fiche. Il choisit les articles sans note, puis les
   notes de plus de `--refresh-days` (45 j), `--limit` (12) par passage. Il a sa propre tâche
@@ -149,10 +153,15 @@
     deviner le fournisseur. Sans `AI_API_KEY_BACKUP`, le comportement est celui d'avant (réessais
     sur le principal). `enrich.py` (les notes de style) passe par le même `commun.appeler()` :
     il hérite du repli, et les 429 sur les descriptions ne bloquent plus le passage.
-- Historique : un point par jour et par changement de prix, plafonné à 30 points par article
-  (`HIST_MAX_POINTS`), et articles absents depuis 45 jours oubliés. La date de première observation
-  est gardée à part (`d`) pour que les badges annoncent l'ancienneté réelle du suivi même après
-  élagage. Le fichier reste borné au lieu de croître sans fin avec le nombre de relevés.
+- Historique et prix par taille : les bornes vivent dans `promo/retention.py`. Un point par jour et
+  par changement de prix, plafonné à 30 points par article (`HISTORIQUE_POINTS`), et articles sortis
+  du catalogue ou pas revus depuis 45 jours oubliés (`HISTORIQUE_JOURS`). La date de première
+  observation est gardée à part (`d`) pour que les badges annoncent l'ancienneté réelle du suivi même
+  après élagage. `prix_tailles.json` est un instantané réécrit à chaque passage : rien ne s'y accumule
+  d'un relevé à l'autre, mais le bloc de tailles d'une fiche est plafonné à 40 variantes, avec des
+  bornes recalculées sur celles qui restent.
+  `python3 -m promo.retention --simulation` affiche ce que la rétention changerait sur les fichiers
+  livrés (entrées, points, tailles, octets) sans écrire dans `data/`.
 - `verifie_sante.py` : lancé par le workflow **après** la publication. Il échoue — donc GitHub
   prévient le propriétaire — si le relevé a plus de 3 h, si le catalogue tombe sous 500 articles,
   si une boutique n'a pas répondu ou si `sante.json` signale un effondrement. Un échec ne bloque
@@ -234,6 +243,12 @@ Les tests vivent dans `tests/` (paquet, lancé depuis la racine) :
   puis `python -m unittest tests.test_interface`.
 - la version du cache du service worker (`tests/test_version_sw.py`), l'orchestrateur (`tests/test_pipeline.py`)
   et le contrôle du site publié (`tests/test_verifie_site.py`).
+- les adaptateurs sur une réponse figée par type de boutique (`tests/fixtures/`, sans réseau) : une
+  rupture de parsing se voit dans la suite, pas seulement le lendemain dans le canari.
+- le chargement des trois fichiers d'interface dans l'ordre de `index.html` (`tests/test_app_chargement.py`) :
+  le découpage en `app-accueil.js`, `app-fiche.js` et `app.js` ne peut pas perdre une globale au démarrage.
+- `./verifier.sh` : une seule commande pour la syntaxe JS des fichiers d'interface et du service worker,
+  `py_compile`, toute la suite et la version du cache ; elle s'arrête au premier échec.
 - Les deux workflows qui en ont besoin (horaire et tests) installent Playwright et Chromium ; le
   navigateur est mis en cache sur `~/.cache/ms-playwright`, la clé suivant `requirements-ci.txt`.
 
