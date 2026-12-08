@@ -6,7 +6,9 @@ set -e
 cd "$(dirname "$0")"
 
 echo "— syntaxe JavaScript"
-for fichier in app.js app-accueil.js app-fiche.js veille.js veille-moteur.js sw.js; do
+# Les motifs suivent les découpages : un nouveau fichier d'interface est
+# vérifié sans retoucher ce script.
+for fichier in app*.js veille*.js sw.js; do
     node --check "$fichier"
 done
 

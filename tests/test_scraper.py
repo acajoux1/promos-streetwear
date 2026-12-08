@@ -213,15 +213,16 @@ class TestAdaptateursFiges(unittest.TestCase):
     sait extraire d'une réponse connue.
     """
 
-    def shopify(self, maxpages=2):
-        page = fixture("shopify-outlet.json")
+    def shopify(self):
+        """Le flux d'outlet : une page pleine, puis la page vide qui l'arrête."""
         with mock.patch.object(scraper, "fetch",
-                              side_effect=[page, json.dumps({"products": []})]), \
+                              side_effect=[fixture("shopify-outlet.json"),
+                                           json.dumps({"products": []})]), \
                 mock.patch.object(scraper.time, "sleep"):
             return scraper.shopify("Boutique Test", "https://boutique.test",
                                   "/collections/outlet",
                                   "https://boutique.test/products/",
-                                  maxpages=maxpages, auto=False)
+                                  maxpages=2, auto=False)
 
     def test_shopify_extrait_le_contrat_du_flux(self):
         items = self.shopify()

@@ -166,11 +166,11 @@ class TestSimulation(unittest.TestCase):
 
     VIEUX = "https://a.test/products/vieux"
 
-    def preparer(self, dossier, history, tailles, liens=None):
+    def preparer(self, dossier, history, tailles):
         os.makedirs(os.path.join(dossier, "data"))
-        liens = (LIEN, self.VIEUX) if liens is None else liens
         with open(os.path.join(dossier, "data/promos.json"), "w", encoding="utf-8") as f:
-            json.dump({"maj": JOUR, "items": [{"lien": lien} for lien in liens]}, f)
+            json.dump({"maj": JOUR, "items": [{"lien": lien}
+                                               for lien in (LIEN, self.VIEUX)]}, f)
         with open(os.path.join(dossier, "data/history.json"), "w", encoding="utf-8") as f:
             json.dump(history, f)
         with open(os.path.join(dossier, "data/prix_tailles.json"), "w", encoding="utf-8") as f:

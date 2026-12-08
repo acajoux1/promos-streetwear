@@ -53,23 +53,24 @@ def elaguer_historique(history, liens, jour):
     return garde
 
 
-def borner_prix_tailles(payload, taille_max=PRIX_TAILLES_TAILLES):
+def borner_prix_tailles(payload):
     """Ramène chaque fiche de prix à son bloc de tailles publié.
 
     Un flux qui répète ses variantes (ou un parsing qui les dédouble) ferait
-    enfler une seule fiche ; au-delà de `taille_max`, les tailles en trop sont
-    coupées et les bornes recalculées sur celles qui restent, sans inventer de
-    prix. Le total publié suit toujours le nombre de fiches gardées.
+    enfler une seule fiche ; au-delà de `PRIX_TAILLES_TAILLES`, les tailles en
+    trop sont coupées et les bornes recalculées sur celles qui restent, sans
+    inventer de prix. Le total publié suit toujours le nombre de fiches gardées.
     """
-    fiches = payload.get("by_link")
-    if not isinstance(fiches, dict):
+    fiches = _fiches(payload)
+    if fiches is None:
         return payload
     garde, coupees = {}, 0
     for lien, fiche in fiches.items():
         variantes = fiche.get("variantes") if isinstance(fiche, dict) else None
-        if isinstance(variantes, list) and len(variantes) > taille_max:
-            coupees += len(variantes) - taille_max
-            gardees = variantes[:taille_max]
+        en_trop = _en_trop(variantes)
+        if en_trop:
+            coupees += en_trop
+            gardees = variantes[:PRIX_TAILLES_TAILLES]
             prix = [v["prix"] for v in gardees
                     if isinstance(v, dict) and isinstance(v.get("prix"), (int, float))
                     and not isinstance(v.get("prix"), bool)]
@@ -79,11 +80,11 @@ def borner_prix_tailles(payload, taille_max=PRIX_TAILLES_TAILLES):
         garde[lien] = fiche
     if coupees:
         print("{} taille(s) au-delà du plafond de {} par fiche écartée(s)."
-              .format(coupees, taille_max))
+              .format(coupees, PRIX_TAILLES_TAILLES))
     return dict(payload, by_link=garde, total=len(garde))
 
 
-def mesurer(history, payload, liens, jour):
+def rapport(history, prix, liens, jour):
     """Ce que la rétention changerait, en nombres et en octets.
 
     Lecture seule : rien n'est écrit ni tronqué ici. Les motifs d'exclusion
@@ -92,32 +93,27 @@ def mesurer(history, payload, liens, jour):
     """
     limite = _moins_jours(jour, HISTORIQUE_JOURS)
     motifs = {"hors_catalogue": 0, "trop_vieux": 0}
-    points = 0
     for lien, entree in history.items():
         motif = _motif_exclusion(lien, entree, liens, limite, jour)
         if motif:
             motifs[motif] += 1
-        elif isinstance(entree.get("h"), list):
-            points += max(0, len(entree["h"]) - HISTORIQUE_POINTS)
     garde = elaguer_historique(history, liens, jour)
-    fiches = payload.get("by_link")
-    fiches = fiches if isinstance(fiches, dict) else {}
-    coupees = 0
-    for fiche in fiches.values():
-        variantes = fiche.get("variantes") if isinstance(fiche, dict) else None
-        if isinstance(variantes, list):
-            coupees += max(0, len(variantes) - PRIX_TAILLES_TAILLES)
+    fiches = _fiches(prix) or {}
     return {
         "historique": {
             "avant": len(history),
             "apres": len(garde),
             "hors_catalogue": motifs["hors_catalogue"],
             "trop_vieux": motifs["trop_vieux"],
-            "points_coupes": points,
+            "points_coupes": _points(history) - _points(garde),
             "octets_avant": _octets(history),
             "octets_apres": _octets(garde),
         },
-        "prix_tailles": {"fiches": len(fiches), "tailles_coupees": coupees},
+        "prix_tailles": {
+            "fiches": len(fiches),
+            "tailles_coupees": sum(_en_trop(f.get("variantes"))
+                                   for f in fiches.values() if isinstance(f, dict)),
+        },
     }
 
 
@@ -137,8 +133,8 @@ def main(argv=None):
         return 1
     liens = {x.get("lien") for x in promos.get("items") or []
              if isinstance(x, dict) and x.get("lien")}
-    jour = str(promos.get("maj") or "")[:10] or date.today().isoformat()
-    r = mesurer(history, prix, liens, jour)
+    jour = str(promos.get("maj") or date.today())[:10]
+    r = rapport(history, prix, liens, jour)
     h = r["historique"]
     print("Historique (%s) : %d entrée(s) → %d" % (jour, h["avant"], h["apres"]))
     print("  hors catalogue : %d · trop vieilles : %d · points coupés : %d"
@@ -170,6 +166,25 @@ def _motif_exclusion(lien, entree, liens, limite, jour):
     if vu < limite:
         return "trop_vieux"
     return None
+
+
+def _fiches(prix):
+    """Les fiches de `prix_tailles.json`, ou ``None`` si le bloc manque."""
+    fiches = prix.get("by_link")
+    return fiches if isinstance(fiches, dict) else None
+
+
+def _en_trop(variantes):
+    """Tailles d'une fiche au-delà du plafond publié."""
+    if not isinstance(variantes, list):
+        return 0
+    return max(0, len(variantes) - PRIX_TAILLES_TAILLES)
+
+
+def _points(history):
+    """Points d'historique publiés, toutes séries confondues."""
+    return sum(len(e["h"]) for e in history.values()
+               if isinstance(e, dict) and isinstance(e.get("h"), list))
 
 
 def _octets(valeur):
