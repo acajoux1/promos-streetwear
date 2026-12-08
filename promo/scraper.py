@@ -140,7 +140,7 @@ def fetch_json(url, *args, **kwargs):
         raise ValueError("JSON invalide pour %s : %s" % (url, e)) from e
 
 
-def journaliser_echec(boutique, erreur, statut=None):
+def journaliser_echec(boutique, erreur):
     """Structure un échec de collecte pour le journal et le statut."""
     info = {
         "boutique": boutique,
@@ -149,15 +149,11 @@ def journaliser_echec(boutique, erreur, statut=None):
     }
     if isinstance(erreur, urllib.error.HTTPError):
         info["http_status"] = getattr(erreur, "code", None)
-        info["code"] = getattr(erreur, "code", None)
-        info["status"] = getattr(erreur, "code", None)
-    if statut is not None:
-        statut.setdefault("erreur", info)
     return info
 
 
 def collecter_boutique(nom, fonction, ancien_items=None, tentative=None,
-                       timeout=TIMEOUT_BOUTIQUE, dernier_reussi=None):
+                       dernier_reussi=None):
     """Collecte une boutique en isolant ses pannes et en journalisant.
 
     Renvoie (articles, statut) ; le statut porte l'indicateur du dernier
@@ -186,16 +182,11 @@ def collecter_boutique(nom, fonction, ancien_items=None, tentative=None,
               "dernier_releve": tentative,
               "dernier_releve_reussi": dernier_reussi,
               "last_success": dernier_reussi}
-    if erreur is not None:
+    if erreur:
         statut["erreur"] = erreur
     if reprise:
         statut["reprise"] = len(reprise)
     return reprise, statut
-
-# Alias pour les variantes de nommage possibles.
-collecter = collecter_boutique
-scraper_boutique = collecter_boutique
-collecter_source = collecter_boutique
 
 
 TAILLE_RE = re.compile(
@@ -604,7 +595,7 @@ def main():
             "depuis", ancien.get("maj", tentative))
         r, st = collecter_boutique(
             nom, fn, ancien_items=anciens_items, tentative=tentative,
-            timeout=TIMEOUT_BOUTIQUE, dernier_reussi=dernier_reussi)
+            dernier_reussi=dernier_reussi)
         items += r
         statut[nom] = st
 
