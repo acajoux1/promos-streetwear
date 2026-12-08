@@ -125,8 +125,9 @@ class TestVeillePremierPlan(unittest.TestCase):
         self.assertEqual(self.filtres["signaleSecond"], 0)
 
     def test_catOf_classe_les_articles_reels(self):
-        # Rayon de la boutique quand il parle (sneakers, t-shirts, accessoires),
-        # titre sinon (air force), et lingerie avant le reste du vestiaire.
+        # Rayon de la boutique quand il parle (sneakers, t-shirts, accessoires,
+        # maroquinerie), titre sinon (air force), et lingerie avant le reste du
+        # vestiaire.
         self.assertEqual(
             self.aides["cats"],
             {
@@ -135,6 +136,7 @@ class TestVeillePremierPlan(unittest.TestCase):
                 "hoodie": "vet",
                 "boxer": "sub",
                 "casquette": "acc",
+                "sac": "acc",
                 "sansRayon": "chau",
             },
         )

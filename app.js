@@ -166,6 +166,28 @@ onlyRE=!!p.re;onlyNew=!!p.new;onlyDrop=!!p.drop;onlyTop=!!p.top;onlyVisite=!!p.v
 if(typeof p.dup==="boolean")DEDUP=p.dup;
 syncChips();
 }
+/* Rayon et type dans l'URL (`?cat=vet&type=tshirt`) : une vue filtrée se
+   partage et survit au rechargement. L'URL explicite gagne sur les
+   préférences locales, et `replaceState` évite d'empiler l'historique. */
+function fromUrl(){
+if(typeof location==="undefined")return;
+try{
+var m=/[?&]cat=([a-z]+)/.exec(location.search);
+if(m&&CL[m[1]])CAT=m[1];
+var t=/[?&]type=([^&]+)/.exec(location.search);
+t=t?decodeURIComponent(t[1]):"";
+if(TY_NAME[t])TYPE=t;
+}catch(e){}
+}
+function syncUrl(){
+if(typeof location==="undefined"||typeof history==="undefined"||!history.replaceState)return;
+try{
+var p=[];
+if(CAT!=="all")p.push("cat="+CAT);
+if(TYPE!=="all")p.push("type="+encodeURIComponent(TYPE));
+history.replaceState(history.state,"",location.pathname+(p.length?"?"+p.join("&"):"")+location.hash);
+}catch(e){}
+}
 /* Genre : l'étiquette de la boutique fait foi, sinon son rayon (URL), sinon
    le titre. Aucun signal explicite : l'article reste avec les unisexes, plutôt
    que d'être rangé d'office dans un genre inventé. */
@@ -198,7 +220,7 @@ var txt=((x.nom||"")+" "+pathOf(x).replace(/[-_\/.]/g," ")).toLowerCase();
 var c;
 if(/underwear|lingerie|sous-v|boxers?|briefs?/.test(cat))c="sub";
 else if(/footwear|shoes|sneaker/.test(cat))c="chau";
-else if(/accessor|headwear|\bbags?\b|socks|\bhats?\b/.test(cat))c="acc";
+else if(/accessor|headwear|\bbags?\b|socks|\bhats?\b|bagage|maroquinerie/.test(cat))c="acc";
 else if(/apparel|clothing/.test(cat))c=SUB.test(txt)?"sub":((TEE.test(cat)||TEE.test(txt))?"tee":"vet");
 else if(SUB.test(txt))c="sub";
 else if(TEE.test(txt))c="tee";
@@ -214,7 +236,7 @@ x._c=c;return c;
 function typeCat(x){
 var t=((x.cat||[]).join(" ")).toLowerCase();
 if(/footwear|shoes|sneakers?/.test(t))return "chau";
-if(/accessor|headwear|bags?|socks|caps?|hats?/.test(t))return "acc";
+if(/accessor|headwear|bags?|socks|caps?|hats?|bagage|maroquinerie/.test(t))return "acc";
 if(/underwear|lingerie/.test(t))return "sub";
 return "vet";
 }
@@ -499,14 +521,42 @@ el.innerHTML=[['all','Tout']].concat(STYLES).map(function(s){
 return '<button type="button" class="chip styb'+(STYL===s[0]?" on":"")+'" data-sty="'+s[0]+'" aria-pressed="'+(STYL===s[0])+'">'+s[1]+'<span class="gcnt">'+cnt[s[0]]+'</span></button>';
 }).join("");
 }
+/* Compteurs par rayon : ils suivent le type, le genre et le style déjà
+   choisis, mais pas la catégorie elle-même, pour que « Tout » dise ce que
+   donnerait son retrait. */
+function catCounts(){
+var c={};
+D.forEach(function(x){
+if(TYPE!=="all"&&typeOf(x)!==TYPE)return;
+if(GEN!=="all"&&genOf(x)!==GEN)return;
+if(STYL!=="all"&&styleOf(x)!==STYL)return;
+c.all=(c.all||0)+1;
+var k=catOf(x);
+c[k]=(c[k]||0)+1;
+});
+return c;
+}
+function catChip(c,n,cls){
+return '<button type="button" class="chip '+cls+(c[0]===CAT?" on":"")+'" data-c="'+c[0]+'" aria-pressed="'+(c[0]===CAT)+'">'+c[1]+'<span class="gcnt">'+(n||0)+'</span></button>';
+}
 function renderCats(){
-$("cats").innerHTML=CATS.map(function(c){
-return '<button type="button" class="chip catb'+(c[0]===CAT?" on":"")+'" data-c="'+c[0]+'" aria-pressed="'+(c[0]===CAT)+'">'+c[1]+'</button>';
-}).join("");
+var n=catCounts();
+$("cats").innerHTML=CATS.map(function(c){return catChip(c,n[c[0]],"catb")}).join("");
+var bar=$("catBar");
+if(bar)bar.innerHTML=CATS.map(function(c){return catChip(c,n[c[0]],"catq")}).join("");
 renderTypes();
 renderGens();
 renderStyles();
 renderStyleTiles();
+}
+/* Changer de rayon depuis le tiroir ou la barre des résultats : le type
+   reste s'il existe encore dans le nouveau rayon, sinon il retombe sur
+   « Tout » via renderTypes(). */
+function setCat(c){
+CAT=c||"all";
+TYPE_MORE=false;
+pruneSZBR();
+renderCats();buildSizes();buildBrands();apply(true);
 }
 function typeCounts(){
 var c={};
@@ -631,6 +681,7 @@ var pn=$("pmNote");
 if(pn){var sk=Object.keys(SZ);pn.textContent=sk.length===1?"Prix de la taille "+sk[0]+" uniquement":""}
 renderPills();
 updHomeBtn();
+syncUrl();
 }
 function smartHome(){
 if(sheetOpen())closeSheet();
@@ -1069,7 +1120,7 @@ bs.forEach(function(b){var o=document.createElement("option");o.value=b;o.textCo
 if(!hasNew)$("cNew").style.display="none";
 showWarn(j);
 updNewsAndFavBubble();
-if(!isAuto)loadPrefs();
+if(!isAuto){loadPrefs();fromUrl()}
 if(PROFIL_FILTER)syncProfFilter();
 renderCats();renderProfileSection();buildSizes();buildBrands();favCount();renderHome();
 if(changed||!isAuto)apply(true);
@@ -1195,11 +1246,12 @@ apply();
 
 $("cats").addEventListener("click",function(e){
 var b=e.target.closest(".catb");
-if(!b)return;
-CAT=b.getAttribute("data-c");
-TYPE_MORE=false;
-pruneSZBR();
-renderCats();buildSizes();buildBrands();apply();
+if(b)setCat(b.getAttribute("data-c"));
+});
+var catBar=$("catBar");
+if(catBar)catBar.addEventListener("click",function(e){
+var b=e.target.closest(".catq");
+if(b)setCat(b.getAttribute("data-c"));
 });
 $("gens").addEventListener("click",function(e){
 var b=e.target.closest(".genb");

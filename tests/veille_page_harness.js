@@ -308,6 +308,14 @@ const AIDES_ARTICLES = {
     cat: ["Accessories", "Headwear"],
     tailles: [],
   },
+  sac: {
+    lien: "/products/sac-a-main-monogram",
+    nom: "Sac à main Monogram",
+    marque: "Boutique A",
+    boutique: "Boutique A",
+    cat: ["Bagages et maroquinerie"],
+    tailles: [],
+  },
   sansRayon: {
     lien: "/products/air-force-1",
     nom: "Air Force 1",
@@ -349,6 +357,7 @@ function parcoursAides() {
       hoodie: sab.catOf(a.hoodie),
       boxer: sab.catOf(a.boxer),
       casquette: sab.catOf(a.casquette),
+      sac: sab.catOf(a.sac),
       sansRayon: sab.catOf(a.sansRayon),
     },
     scores: {
