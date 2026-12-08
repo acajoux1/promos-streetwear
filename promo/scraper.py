@@ -508,9 +508,9 @@ def maj_historique(history, items, jour):
     la date de première observation reste à part (« d ») pour que les badges
     annoncent l'ancienneté réelle du suivi même après élagage. La longueur des
     séries n'est pas bornée ici : `elaguer_historique` (`promo.retention`) est
-    la seule borne, juste après, et c'est sur l'historique entier — pas sur les
-    seuls points qu'elle gardera — que se lisent « plus bas prix vu » (`pmin`)
-    et l'ancien prix plancher (`inf`).
+    la seule borne, juste après. « Plus bas prix vu » (`pmin`) est lui aussi
+    rangé dans l'entrée, et pas seulement déduit de la série : l'élagage coupe
+    les points anciens, et le badge doit survivre à leur disparition.
     """
     for x in items:
         h = history.setdefault(x["lien"], {"h": []})
@@ -532,7 +532,8 @@ def maj_historique(history, items, jour):
         if prev is not None:
             x["prec"] = prev
             x["chg"] = debut
-        pmin = min(e[1] for e in serie)
+        pmin = min([prix] + [e[1] for e in serie] + [h.get("pmin", prix)])
+        h["pmin"] = pmin
         if pmin < prix - 0.01:
             x["pmin"] = pmin
         ancs = [e[2] for e in serie if len(e) > 2]

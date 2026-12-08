@@ -179,27 +179,36 @@ class TestCollecterBoutique(unittest.TestCase):
         self.assertEqual(statut["erreur"]["type"], "ValueError")
 
 
-class TestHistoriqueSansCoupeIntermediaire(unittest.TestCase):
-    """`elaguer_historique` est la seule borne des séries.
+class TestPlusBasPrixVu(unittest.TestCase):
+    """« Plus bas prix vu » se garde hors de la série que l'élagage coupe.
 
-    `maj_historique` ne coupe rien : le fichier publié reste borné par
-    l'élagage, mais « plus bas prix vu » se lit sur l'historique entier, y
-    compris les points que l'élagage n'écrira pas.
+    Le fichier publié reste borné par `elaguer_historique`, mais le badge
+    « déjà à X » ne doit pas s'éteindre avec les vieux points qui le fondent.
     """
 
     LIEN = "https://a.test/products/piece"
     BAS = 50.0
+    ARTICLE = {"lien": LIEN, "prix": 90.0, "ancien_prix": 120.0,
+               "boutique": "BoutiqueTest", "nom": "Pièce", "tailles": ["M"]}
 
-    def test_pmin_lit_les_points_que_l_elagage_ecartera(self):
+    def _releve(self):
+        with mock.patch.object(
+                scraper, "sources",
+                return_value=[("BoutiqueTest", lambda: [dict(self.ARTICLE)])]):
+            self.assertEqual(scraper.main(), 0)
+        with open("data/promos.json", encoding="utf-8") as f:
+            publie = json.load(f)["items"][0]
+        with open("data/history.json", encoding="utf-8") as f:
+            garde = json.load(f)[self.LIEN]
+        return publie, garde
+
+    def test_pmin_survit_aux_points_elagues(self):
         aujourdhui = date.today()
         serie = [[(aujourdhui - timedelta(days=n)).isoformat(), 100.0, 120.0]
                  for n in range(HISTORIQUE_POINTS + 5, 0, -1)]
         # Le prix le plus bas est le point le plus ancien : hors des
-        # HISTORIQUE_POINTS derniers, donc invisible pour une coupe précoce.
+        # HISTORIQUE_POINTS derniers, donc emporté par l'élagage.
         serie[0][1] = self.BAS
-        history = {self.LIEN: {"h": serie, "v": serie[-1][0], "d": serie[0][0]}}
-        article = {"lien": self.LIEN, "prix": 90.0, "ancien_prix": 120.0,
-                   "boutique": "BoutiqueTest", "nom": "Pièce", "tailles": ["M"]}
         with tempfile.TemporaryDirectory() as d:
             os.chdir(RACINE)
             self.addCleanup(os.chdir, RACINE)
@@ -208,17 +217,18 @@ class TestHistoriqueSansCoupeIntermediaire(unittest.TestCase):
             with open("data/promos.json", "w", encoding="utf-8") as f:
                 json.dump({"maj": serie[-1][0], "items": [], "statut": {}}, f)
             with open("data/history.json", "w", encoding="utf-8") as f:
-                json.dump(history, f)
-            with mock.patch.object(scraper, "sources",
-                                   return_value=[("BoutiqueTest",
-                                                  lambda: [dict(article)])]):
-                self.assertEqual(scraper.main(), 0)
-            with open("data/promos.json", encoding="utf-8") as f:
-                publie = json.load(f)["items"][0]
-            with open("data/history.json", encoding="utf-8") as f:
-                garde = json.load(f)[self.LIEN]["h"]
+                json.dump({self.LIEN: {"h": serie, "v": serie[-1][0],
+                                       "d": serie[0][0]}}, f)
+            publie, garde = self._releve()
+            self.assertEqual(publie["pmin"], self.BAS)
+            self.assertEqual(garde["pmin"], self.BAS)
+            self.assertEqual(len(garde["h"]), HISTORIQUE_POINTS)
+            self.assertNotIn(self.BAS, [e[1] for e in garde["h"]])
+            # Relevé suivant : le point bas n'est plus dans la série, le badge
+            # doit quand même le retrouver dans l'entrée.
+            publie, garde = self._releve()
         self.assertEqual(publie["pmin"], self.BAS)
-        self.assertEqual(len(garde), HISTORIQUE_POINTS)
+        self.assertEqual(garde["pmin"], self.BAS)
 
 
 class TestMainCollecte(unittest.TestCase):
