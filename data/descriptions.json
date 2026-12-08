@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-07T07:40:17+00:00",
+  "derniere_reussite": "2026-12-08T07:23:09+00:00",
   "fournisseur": "Z.ai",
-  "notes": 321,
+  "notes": 333,
   "repli": true
  },
- "_maj": "2026-12-07T07:40:17+00:00",
+ "_maj": "2026-12-08T07:23:09+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -96,6 +96,10 @@
   "https://dimension-stores.com/products/1adg87": {
    "d": "Sneakers en cuir noir avec semelle vulcanisée, design épuré inspiré du skateboard. Pièce emblématique de la collection streetwear de la maison parisienne.",
    "t": "2026-12-06T14:13:31+00:00"
+  },
+  "https://dimension-stores.com/products/1ailg3": {
+   "d": "Sneaker Louis Vuitton en toile grise avec semelle épaisse, silhouette skate revisitée. Pièce emblématique de la fusion entre streetwear et luxe de la maison parisienne.",
+   "t": "2026-12-08T07:23:53+00:00"
   },
   "https://dimension-stores.com/products/1i80-291-004-1i80-191-004b": {
    "d": "Bape Sta Brazil, silhouette emblématique de la marque japonaise revisité en édition brésilienne. Cuir premium avec logo caractéristique, pièce rare dans l'histoire des collaborations BAPE.",
@@ -317,6 +321,10 @@
    "d": "La silhouette emblématique Air Jordan 1 revisité en version Mid avec un mélange de cuir et de mesh. La coloris Smoke Grey Anthracite offre une interprétation contemporaine du modèle iconique.",
    "t": "2026-12-06T14:12:12+00:00"
   },
+  "https://dimension-stores.com/products/554970-071": {
+   "d": "Nike Air Max 95 OG Neon (2015) : silhouette iconique avec unité Air visible et design inspiré des muscles humains. Réédition 2015 de la sneaker emblématique de 1995.",
+   "t": "2026-12-08T07:23:57+00:00"
+  },
   "https://dimension-stores.com/products/555088-026-575441-026": {
    "d": "La silhouette iconique des Air Jordan 1 Retro High OG Top 3 revisite le modèle emblématique avec un mélange de cuirs premium et de détails distinctifs, fidèle à l'héritage de Jordan Brand.",
    "t": "2026-12-06T14:18:30+00:00"
@@ -368,6 +376,14 @@
   "https://dimension-stores.com/products/640744-011": {
    "d": "Sneakers Nike Air Max 98 Vast Grey Fresh Mint. Silhouette emblématique avec unité Air Max visible, mélange de gris et de mint, signature du design rétro de la marque.",
    "t": "2026-12-06T14:07:23+00:00"
+  },
+  "https://dimension-stores.com/products/651795-tkvb8-1070": {
+   "d": "Ce t-shirt noir adopte une silhouette volontairement usée et une coupe élargie caractéristique des volumes amples de la maison. Les finitions déstructurées et les usures localisées prolongent la recherche de déconstruction qui définit les collections contemporaines de la marque.",
+   "t": "2026-12-08T07:23:47+00:00"
+  },
+  "https://dimension-stores.com/products/717598-400": {
+   "d": "Sneaker Nike Air Max Lunar 1 Deluxe en édition limitée, silhouette sportive avec technologie Air Max et Lunarlon. Détails inspirés du kabutomushi, rare dans l'histoire Nike pour son motif spécifique.",
+   "t": "2026-12-08T07:24:01+00:00"
   },
   "https://dimension-stores.com/products/741512207": {
    "d": "Chemise Stone Island en coton éponge, coupe ajustée, fermeture boutonnée. Textures marquées par des lavages variés, signature Stone Island Shadow Project.",
@@ -468,6 +484,14 @@
   "https://dimension-stores.com/products/bq6472-079": {
    "d": "La silhouette emblématique de la Jordan 1 Mid revisite le classique coloris Bred Toe avec son upper en cuir et son design distinctif. Cette version intermédiaire incarne l'héritage du modèle iconique tout en proposant une approche contemporaine de la sneaker culte.",
    "t": "2026-12-07T07:40:51+00:00"
+  },
+  "https://dimension-stores.com/products/bq6472-115": {
+   "d": "La silhouette Jordan Air Jordan 1 Mid Stealth présente un design emblématique en cuir avec des détails rétro, incarnant l'héritage de la marque dans un format mid.",
+   "t": "2026-12-08T07:23:38+00:00"
+  },
+  "https://dimension-stores.com/products/bq6817-008": {
+   "d": "Dunk SB Low ACG Terra de Nike, silhouette basse en cuir avec détails terreux. Appartient à la collection ACG (All Conditions Gear) pour un usage polyvalent.",
+   "t": "2026-12-08T07:24:08+00:00"
   },
   "https://dimension-stores.com/products/bq6817-401": {
    "d": "Dunk SB Low à silhouette classique en cuir perforé, inspirée des couleurs du golf. Détail signature Swoosh sur le côté, modèle emblématique de la ligne skate de Nike.",
@@ -641,6 +665,10 @@
    "d": "La silhouette iconique Air Jordan 5 revisitée dans une version What The, assemblant plusieurs colorways emblématiques de la lignée. Un hommage à l'histoire de la Jordan Brand à travers son modèle le plus reconnaissable.",
    "t": "2026-12-06T14:15:08+00:00"
   },
+  "https://dimension-stores.com/products/cz8149-700": {
+   "d": "Dunk High Michigan de Nike, silhouette emblématique revisité en cuir premium avec détails contrastants, pièce iconique de la collection universitaire de la marque.",
+   "t": "2026-12-08T07:24:05+00:00"
+  },
   "https://dimension-stores.com/products/cz8667-600": {
    "d": "Sneakers Nike Zoom Vomero 5 Bright Crimson, silhouette emblématique avec amorti Zoom Air et revêtement en mesh. Édition colorée réinterprétant le modèle culte des années 2000.",
    "t": "2026-12-07T07:40:42+00:00"
@@ -744,6 +772,10 @@
   "https://dimension-stores.com/products/dh6927-111-408452-111": {
    "d": "La silhouette emblématique des Air Jordan 4 revisitée en noir militaire, avec son système d' amortissement visible et son design iconique. Cette réédition maintient l'héritage de la Jordan Brand tout en adoptant une estétique sobre et moderne.",
    "t": "2026-12-06T14:06:00+00:00"
+  },
+  "https://dimension-stores.com/products/dh6927-111-408452-112": {
+   "d": "Sneakers Jordan 4 silhouette haute en cuir avec détails mesh et système Air. Réédition d'un modèle emblématique inspiré de la palette militaire des années 90.",
+   "t": "2026-12-08T07:23:43+00:00"
   },
   "https://dimension-stores.com/products/dh6927-140-408452-141": {
    "d": "Silhouette emblématique du basket réinterprétée en cuir blanc avec inserts marine. Quatrième signature de Jordan, reconnaissable à ses boucles de lacets distinctives.",
@@ -1017,6 +1049,10 @@
    "d": "Veste anagramme en coton sage, silhouette ample, collaboration emblématique avec Paula's Ibiza, pièce iconique de l'univers créatif de Loewe.",
    "t": "2026-12-06T14:17:47+00:00"
   },
+  "https://dimension-stores.com/products/hm6690-100": {
+   "d": "La silhouette emblématique de la Nike Air Max 1 revisitée en collaboration avec Jacquemus, présentée dans une coloration Sail and Summit White. Un modèle fusionnant l'héritage technologique de Nike avec l'esthétique minimaliste de la marque française.",
+   "t": "2026-12-08T07:23:30+00:00"
+  },
   "https://dimension-stores.com/products/hp5425": {
    "d": "Sneakers Adidas Yeezy 700 V3 Mono Safflower, silhouette volumineuse en mesh et Primeknit, détails réfléchis en Safflower, emblématique de la collaboration Kanye West.",
    "t": "2026-12-06T14:16:57+00:00"
@@ -1105,6 +1141,10 @@
    "d": "Sac à main en vernis Monogram avec finition rouge, silhouette classique emblématique de la maison, détail de logo reconnaissable et artisanat de luxe caractéristique.",
    "t": "2026-12-06T14:16:30+00:00"
   },
+  "https://dimension-stores.com/products/m92049": {
+   "d": "Sac à main Josephine Monogram Lin de Louis Vuitton, maroquinerie iconique en toile enduite signature avec motif monogramme, silhouette élégante et intérieur fonctionnel, pièce emblématique de l'histoire de la maison.",
+   "t": "2026-12-08T07:23:50+00:00"
+  },
   "https://dimension-stores.com/products/mm6-japanese-leather-black-big": {
    "d": "Sac cabas en cuir japonais noir, silhouette épurée typique de MM6. Détails minimalistes hérités de l'ADN déconstructé de la Maison Margiela.",
    "t": "2026-12-06T14:17:51+00:00"
@@ -1172,6 +1212,10 @@
   "https://dimension-stores.com/products/whatnot88": {
    "d": "Sneakers Balenciaga Track Rose, silhouette futuriste avec mesh et bandes élastiques. Pièce emblématique de l'esthétique techwear de la marque.",
    "t": "2026-12-06T14:15:10+00:00"
+  },
+  "https://dimension-stores.com/products/wl0-570811-tjvd7-9000": {
+   "d": "Hoodie oversize en coton avec logo BB brodé blanc. Pièce emblématique de l'esthétique contemporaine de la maison.",
+   "t": "2026-12-08T07:23:46+00:00"
   },
   "https://www.endclothing.com/en-eu/products/adanola-ultimate-asymmetric-double-strap-bralette-adbra-cbrown": {
    "d": "Bralette asymétrique à double bretelle Adanola, silhouette moderne en matière stretch. Pièce signature de la marque, alliant confort et esthétique streetwear minimaliste.",
@@ -1284,6 +1328,10 @@
   "https://www.endclothing.com/en-eu/products/skims-fleece-lounge-cargo-pants-wl-wlg-9938w-ash": {
    "d": "Pantalon cargo en fleece SKIMS, silhouette ample avec poches latérales. Évolution du style décontracté de la marque vers des pièces fonctionnelles et confortables.",
    "t": "2026-12-06T14:14:33+00:00"
+  },
+  "https://www.footshop.fr/fr/autres-accessoires/87541-footshop-christmas-wrapping-paper.html": {
+   "d": "Papier cadeau de Noël rouge, emballage universel typique des éditions festives de Footshop, rappelant les créations limitées de la marque.",
+   "t": "2026-12-08T07:23:26+00:00"
   },
   "https://www.footshop.fr/fr/chaussettes/52153-champion-stripe-sport-socks-black.html": {
    "d": "Chaussettes sport Champion à rayures noires, en coton stretch. Silhouette classique avec logo brodé, fidèle à l'héritage sportwear de la marque.",
