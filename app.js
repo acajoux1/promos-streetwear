@@ -168,7 +168,8 @@ syncChips();
 }
 /* Rayon et type dans l'URL (`?cat=vet&type=tshirt`) : une vue filtrée se
    partage et survit au rechargement. L'URL explicite gagne sur les
-   préférences locales, et `replaceState` évite d'empiler l'historique. */
+   préférences locales (loadPrefs est ignoré si l'URL porte cat/type), et
+   `replaceState` évite d'empiler l'historique. */
 function fromUrl(){
 if(typeof location==="undefined")return;
 try{
@@ -1120,7 +1121,7 @@ bs.forEach(function(b){var o=document.createElement("option");o.value=b;o.textCo
 if(!hasNew)$("cNew").style.display="none";
 showWarn(j);
 updNewsAndFavBubble();
-if(!isAuto){loadPrefs();fromUrl()}
+if(!isAuto){var hasUrlParams=/[?&](cat|type)=/.test(location.search);if(!hasUrlParams)loadPrefs();fromUrl()}
 if(PROFIL_FILTER)syncProfFilter();
 renderCats();renderProfileSection();buildSizes();buildBrands();favCount();renderHome();
 if(changed||!isAuto)apply(true);
