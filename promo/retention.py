@@ -38,9 +38,9 @@ def elaguer_historique(history, liens, jour):
     une entrée pas revue depuis `HISTORIQUE_JOURS` ne sert plus aucune fiche :
     les deux alourdissaient le fichier livré sans rien apporter. Les séries
     sont ramenées à leurs `HISTORIQUE_POINTS` derniers points ; la date de
-    première observation (`d`) et le plus bas prix vu (`pmin`) restent, eux,
-    pour que les badges annoncent l'ancienneté et le prix le plus bas réels
-    même après élagage.
+    première observation (`d`), le plus bas prix vu (`pmin`) et l'ancien prix
+    plancher (`inf`) restent, eux, pour que les badges annoncent l'ancienneté
+    et les extrêmes réels même après élagage.
     """
     limite = _moins_jours(jour, HISTORIQUE_JOURS)
     garde = {}
