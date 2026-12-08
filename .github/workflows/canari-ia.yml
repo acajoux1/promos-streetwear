@@ -41,7 +41,7 @@ jobs:
       AI_MODEL_SECOURS: ${{ secrets.AI_MODEL_SECOURS || vars.AI_MODEL_SECOURS }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Syntaxe
