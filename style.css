@@ -524,3 +524,39 @@ input,select{font-size:16px}
 /* Accessibilité : focus visible pour la navigation clavier. */
 :focus-visible { outline: 2px solid #f5c518; outline-offset: 2px; }
 button:focus:not(:focus-visible), a:focus:not(:focus-visible), input:focus:not(:focus-visible), select:focus:not(:focus-visible) { outline: none; }
+
+/* ---------- Mouvement : entrées, survols, suggestions ------------------
+   Le mouvement sert à lire la page (une carte arrive, une section se pose),
+   jamais à occuper l'écran. Les préférences de mouvement réduit coupent tout,
+   et les sections ne sont masquées que si le script a posé `reveal`. */
+@keyframes pv-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pv-pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+#g .card{animation:pv-rise .4s cubic-bezier(.2,.7,.3,1) backwards}
+#g .card:nth-child(2){animation-delay:.04s}
+#g .card:nth-child(3){animation-delay:.08s}
+#g .card:nth-child(4){animation-delay:.12s}
+#g .card:nth-child(5){animation-delay:.16s}
+#g .card:nth-child(6){animation-delay:.2s}
+#g .card:hover{transform:translateY(-2px)}
+#g .card:active{transform:translateY(0) scale(.997)}
+.card .cardlink img{transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.card:hover .cardlink img{transform:scale(1.03)}
+.tile,.trend-item{transition:transform .22s ease,border-color .22s ease}
+.tile:hover,.trend-item:hover{transform:translateY(-2px)}
+.home-sec.reveal{opacity:0;transform:translateY(14px)}
+.home-sec.reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
+#pourVous .trend-item{animation:pv-pop .34s cubic-bezier(.2,.7,.3,1) backwards}
+#pourVous .trend-item:nth-child(2){animation-delay:.05s}
+#pourVous .trend-item:nth-child(3){animation-delay:.1s}
+#pourVous .trend-item:nth-child(4){animation-delay:.15s}
+#pourVous .trend-item:nth-child(5){animation-delay:.2s}
+#pourVous .trend-item:nth-child(6){animation-delay:.25s}
+.sugg{margin-top:20px}
+.sugg .same-h{margin-bottom:8px}
+.pv-note{display:block;margin:-6px 0 10px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.home-sec[hidden]{display:none}
+#styleTiles .tile em{letter-spacing:.05em}
+@media (prefers-reduced-motion:reduce){
+.home-sec.reveal{opacity:1;transform:none}
+#g .card:hover,.tile:hover,.trend-item:hover,.card:hover .cardlink img{transform:none}
+}

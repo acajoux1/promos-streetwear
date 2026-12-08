@@ -47,7 +47,7 @@ jobs:
         with:
           node-version: "20"
       - name: Syntaxe JavaScript
-        run: node --check app.js && node --check veille.js && node --check sw.js
+        run: node --check app-accueil.js && node --check app-fiche.js && node --check app.js && node --check veille.js && node --check veille-moteur.js && node --check sw.js
       # Version épinglée : elle fixe aussi la version de Chromium installée.
       - name: Dépendances de test
         run: python -m pip install --disable-pip-version-check -r requirements-ci.txt

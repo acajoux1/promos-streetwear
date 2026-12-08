@@ -22,7 +22,10 @@ const lire = (nom) => fs.readFileSync(path.join(racine, nom), "utf8");
    d'accolade dans une chaîne. Les déclarations reprises (`var SUB=…;`,
    `var SYN={…};`) n'ont pas de point-virgule à l'intérieur, donc la première
    `;` les termine. */
-const APP = lire("app.js");
+/* L'interface est en trois fichiers depuis le découpage : les aides peuvent
+   vivre dans l'un ou l'autre, donc on cherche dans l'ensemble, dans l'ordre
+   de chargement de la page. */
+const APP = ["app-accueil.js", "app-fiche.js", "app.js"].map(lire).join("\n");
 function decouper(nom) {
   const fonction = new RegExp("^function " + nom + "\\(", "m").exec(APP);
   if (fonction) {

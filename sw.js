@@ -1,9 +1,9 @@
 importScripts("veille-moteur.js");
 
-var V="promos-6be72b16";
+var V="promos-c7197a89";
 // Ne pas précacher les gros JSON : l’installation du service worker ne doit pas
 // échouer lorsque les données produits dépassent le quota de cache disponible.
-var SHELL=["./","index.html","app.js","veille.js","veille-moteur.js","style.css","manifest.json","methode.html","etat.html","fonts/archivo-400.woff2","fonts/archivo-700.woff2","icone-192.png","img/story-rue.jpg","img/story-anime.jpg","img/story-skate.jpg","img/story-vente.jpg","img/story-basket.jpg"];
+var SHELL=["./","index.html","app-accueil.js","app-fiche.js","app.js","veille.js","veille-moteur.js","style.css","manifest.json","methode.html","etat.html","fonts/archivo-400.woff2","fonts/archivo-700.woff2","icone-192.png","img/story-rue.jpg","img/story-anime.jpg","img/story-skate.jpg","img/story-vente.jpg","img/story-basket.jpg"];
 // Précachés à part : la version du cache ne suit que la coquille, donc ces
 // fichiers changent à chaque relevé sans créer de nouveau cache. Ils rendent
 // l’application réellement consultable hors ligne.

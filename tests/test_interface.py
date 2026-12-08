@@ -1,7 +1,9 @@
 """Vérification de non-régression de l'interface, dans un vrai navigateur.
 
 Le workflow maj.yml installe Playwright et Chromium avant de lancer ces
-tests ; le module reste ignoré si Playwright est absent de l'environnement.
+tests. Quand ils ne peuvent pas tourner, le saut nomme la raison (Playwright
+absent, Chromium qui ne démarre pas) : un « OK (skipped=7) » ne doit pas se
+confondre avec une interface vérifiée.
 En local :
 
     pip install playwright && python -m playwright install --with-deps chromium
@@ -17,16 +19,17 @@ from promo import RACINE
 try:
     from playwright.sync_api import sync_playwright
 
-    HAS_PW = True
-except Exception:  # pragma: no cover - dépend de l'environnement
+    HAS_PW, RAISON = True, ""
+except Exception as e:  # pragma: no cover - dépend de l'environnement
     HAS_PW = False
+    RAISON = "playwright n'est pas installé (%s)" % type(e).__name__
 
 class _Silencieux(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
 
-@unittest.skipUnless(HAS_PW, "playwright absent : test d'interface ignoré")
+@unittest.skipUnless(HAS_PW, "interface non vérifiée : " + RAISON)
 class InterfaceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -37,8 +40,18 @@ class InterfaceTest(unittest.TestCase):
         cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
         cls.thread.start()
 
-        cls.pw = sync_playwright().start()
-        cls.navigateur = cls.pw.chromium.launch()
+        try:
+            cls.pw = sync_playwright().start()
+            cls.navigateur = cls.pw.chromium.launch()
+        except Exception as e:  # pragma: no cover - dépend de l'environnement
+            cls.httpd.shutdown()
+            if getattr(cls, "pw", None) is not None:
+                cls.pw.stop()
+            premier = str(e).strip().splitlines()
+            raise unittest.SkipTest(
+                "interface non vérifiée : Chromium ne démarre pas (%s)"
+                % (premier[0] if premier else type(e).__name__)
+            )
         cls.page = cls.navigateur.new_page(viewport={"width": 1280, "height": 900})
         cls.erreurs = []
         cls.page.on("pageerror", lambda e: cls.erreurs.append(str(e)))
