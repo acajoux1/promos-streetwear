@@ -1,6 +1,6 @@
 import json, os, re, time, datetime, unicodedata, urllib.error, urllib.request
 
-from promo.retention import HISTORIQUE_POINTS, elaguer_historique
+from promo.retention import elaguer_historique
 
 # Délai maximal par boutique : une boutique lente ne doit pas bloquer le
 # relevé entier, mais elle garde le droit d'être retentée avec backoff.
@@ -502,13 +502,15 @@ def rapport_sante(statut, anciens_items, seuil=0.5):
 
 
 def maj_historique(history, items, jour):
-    """Ajoute le relevé du jour et borne l'historique de chaque article.
+    """Ajoute le relevé du jour à l'historique de chaque article.
 
-    Un point par jour et par changement de prix suffit à tracer la courbe ; on
-    garde au plus HIST_MAX_POINTS points par article pour que le fichier livré
-    reste léger (les bornes sont dans `promo.retention`), et la date de
-    première observation à part (« d ») pour que les badges annoncent
-    l'ancienneté réelle du suivi même après élagage.
+    Un point par jour et par changement de prix suffit à tracer la courbe, et
+    la date de première observation reste à part (« d ») pour que les badges
+    annoncent l'ancienneté réelle du suivi même après élagage. La longueur des
+    séries n'est pas bornée ici : `elaguer_historique` (`promo.retention`) est
+    la seule borne, juste après, et c'est sur l'historique entier — pas sur les
+    seuls points qu'elle gardera — que se lisent « plus bas prix vu » (`pmin`)
+    et l'ancien prix plancher (`inf`).
     """
     for x in items:
         h = history.setdefault(x["lien"], {"h": []})
@@ -519,8 +521,6 @@ def maj_historique(history, items, jour):
         der = serie[-1] if serie else None
         if der is None or der[1] != prix or (len(der) > 2 and der[2] != anc):
             serie.append([jour, prix, anc])
-            if len(serie) > HISTORIQUE_POINTS:
-                del serie[:-HISTORIQUE_POINTS]
         h["v"] = jour
         prev = None
         debut = jour

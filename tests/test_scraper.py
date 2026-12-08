@@ -2,10 +2,14 @@ import json
 import os
 import tempfile
 import unittest
+from datetime import date, timedelta
 from unittest import mock
 from urllib import error as urlerror
 
 from promo import scraper
+from promo.retention import HISTORIQUE_POINTS
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class TestDatePubliee(unittest.TestCase):
@@ -173,6 +177,48 @@ class TestCollecterBoutique(unittest.TestCase):
         self.assertEqual(r, [])
         self.assertFalse(statut["ok"])
         self.assertEqual(statut["erreur"]["type"], "ValueError")
+
+
+class TestHistoriqueSansCoupeIntermediaire(unittest.TestCase):
+    """`elaguer_historique` est la seule borne des séries.
+
+    `maj_historique` ne coupe rien : le fichier publié reste borné par
+    l'élagage, mais « plus bas prix vu » se lit sur l'historique entier, y
+    compris les points que l'élagage n'écrira pas.
+    """
+
+    LIEN = "https://a.test/products/piece"
+    BAS = 50.0
+
+    def test_pmin_lit_les_points_que_l_elagage_ecartera(self):
+        aujourdhui = date.today()
+        serie = [[(aujourdhui - timedelta(days=n)).isoformat(), 100.0, 120.0]
+                 for n in range(HISTORIQUE_POINTS + 5, 0, -1)]
+        # Le prix le plus bas est le point le plus ancien : hors des
+        # HISTORIQUE_POINTS derniers, donc invisible pour une coupe précoce.
+        serie[0][1] = self.BAS
+        history = {self.LIEN: {"h": serie, "v": serie[-1][0], "d": serie[0][0]}}
+        article = {"lien": self.LIEN, "prix": 90.0, "ancien_prix": 120.0,
+                   "boutique": "BoutiqueTest", "nom": "Pièce", "tailles": ["M"]}
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(RACINE)
+            self.addCleanup(os.chdir, RACINE)
+            os.chdir(d)
+            os.makedirs("data")
+            with open("data/promos.json", "w", encoding="utf-8") as f:
+                json.dump({"maj": serie[-1][0], "items": [], "statut": {}}, f)
+            with open("data/history.json", "w", encoding="utf-8") as f:
+                json.dump(history, f)
+            with mock.patch.object(scraper, "sources",
+                                   return_value=[("BoutiqueTest",
+                                                  lambda: [dict(article)])]):
+                self.assertEqual(scraper.main(), 0)
+            with open("data/promos.json", encoding="utf-8") as f:
+                publie = json.load(f)["items"][0]
+            with open("data/history.json", encoding="utf-8") as f:
+                garde = json.load(f)[self.LIEN]["h"]
+        self.assertEqual(publie["pmin"], self.BAS)
+        self.assertEqual(len(garde), HISTORIQUE_POINTS)
 
 
 class TestMainCollecte(unittest.TestCase):
