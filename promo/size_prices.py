@@ -6,6 +6,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
 
+from promo.retention import borner_prix_tailles
+
 USER_AGENT = (
     "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
     "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
@@ -472,6 +474,9 @@ def run_size_prices(input_path: str = "data/promos.json", output_path: str = "da
         print("{} fiche(s) de prix en double écartée(s) par lien.".format(doublons))
     payload = {"maj": source.get("maj") if isinstance(source, dict) else None,
                "total": len(by_link), "by_link": by_link}
+    # Une fiche, un bloc de tailles borné : un flux qui répète ses variantes ne
+    # doit pas pouvoir faire enfler le fichier livré.
+    payload = borner_prix_tailles(payload)
     with open(output_path, "w", encoding="utf-8") as output_file:
         json.dump(payload, output_file, ensure_ascii=False, separators=(",", ":"))
     if index_path:

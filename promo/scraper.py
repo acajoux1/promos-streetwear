@@ -1,5 +1,7 @@
 import json, os, re, time, datetime, unicodedata, urllib.error, urllib.request
 
+from promo.retention import HISTORIQUE_POINTS, elaguer_historique
+
 # Délai maximal par boutique : une boutique lente ne doit pas bloquer le
 # relevé entier, mais elle garde le droit d'être retentée avec backoff.
 TIMEOUT_BOUTIQUE = 30
@@ -499,17 +501,14 @@ def rapport_sante(statut, anciens_items, seuil=0.5):
     return sante
 
 
-HIST_MAX_POINTS = 30
-HIST_FENETRE_JOURS = 45
-
-
 def maj_historique(history, items, jour):
     """Ajoute le relevé du jour et borne l'historique de chaque article.
 
     Un point par jour et par changement de prix suffit à tracer la courbe ; on
     garde au plus HIST_MAX_POINTS points par article pour que le fichier livré
-    reste léger, et la date de première observation à part (« d ») pour que les
-    badges annoncent l'ancienneté réelle du suivi même après élagage.
+    reste léger (les bornes sont dans `promo.retention`), et la date de
+    première observation à part (« d ») pour que les badges annoncent
+    l'ancienneté réelle du suivi même après élagage.
     """
     for x in items:
         h = history.setdefault(x["lien"], {"h": []})
@@ -520,8 +519,8 @@ def maj_historique(history, items, jour):
         der = serie[-1] if serie else None
         if der is None or der[1] != prix or (len(der) > 2 and der[2] != anc):
             serie.append([jour, prix, anc])
-            if len(serie) > HIST_MAX_POINTS:
-                del serie[:-HIST_MAX_POINTS]
+            if len(serie) > HISTORIQUE_POINTS:
+                del serie[:-HISTORIQUE_POINTS]
         h["v"] = jour
         prev = None
         debut = jour
@@ -621,12 +620,10 @@ def main():
 
     maj_historique(history, items, jour)
 
-    # On ne garde que les liens encore en promo : un article sorti du catalogue
-    # ne fera plus jamais avancer son historique, et les entrées orphelines
-    # alourdissaient le fichier livré sans servir aucune fiche.
-    limite = (now - datetime.timedelta(days=HIST_FENETRE_JOURS)).strftime("%Y-%m-%d")
-    history = {k: v for k, v in history.items()
-               if k in liens and v.get("v", jour) >= limite}
+    # Le fichier suit le catalogue, pas le nombre de relevés : entrées sorties
+    # du catalogue et entrées trop anciennes tombent (bornes dans
+    # `promo.retention`, vérifiées par `tests/test_retention.py`).
+    history = elaguer_historique(history, liens, jour)
 
     sante = rapport_sante(statut, anciens_items)
 
