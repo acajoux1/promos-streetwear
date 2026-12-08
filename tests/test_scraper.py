@@ -1,4 +1,9 @@
+import json
+import os
+import tempfile
 import unittest
+from unittest import mock
+from urllib import error as urlerror
 
 from promo import scraper
 
@@ -88,6 +93,107 @@ class TestChoixOffre(unittest.TestCase):
         self.assertEqual(scraper.marque_de("Air Jordan 1 Low"), "Air Jordan")
         self.assertEqual(scraper.marque_de("New Balance 550"), "New Balance")
         self.assertEqual(scraper.marque_de("Veste inconnue"), "Veste")
+
+
+class TestFetchResilience(unittest.TestCase):
+    def test_timeout_reessaie_puis_leve(self):
+        appels = {"n": 0}
+
+        def ouvrir(url, timeout):
+            appels["n"] += 1
+            raise TimeoutError("delai depasse")
+
+        with mock.patch.object(scraper.time, "sleep"):
+            with self.assertRaises(TimeoutError):
+                scraper.fetch("http://exemple.test", essais=3, ouvrir=ouvrir, delai=0)
+        self.assertEqual(appels["n"], 3)
+
+    def test_http_5xx_reessaie_puis_leve(self):
+        appels = {"n": 0}
+
+        def ouvrir(url, timeout):
+            appels["n"] += 1
+            raise urlerror.HTTPError(url, 503, "indisponible", {}, None)
+
+        with mock.patch.object(scraper.time, "sleep"):
+            with self.assertRaises(urlerror.HTTPError) as ctx:
+                scraper.fetch("http://exemple.test", essais=4, ouvrir=ouvrir, delai=0)
+        self.assertEqual(ctx.exception.code, 503)
+        self.assertEqual(appels["n"], 4)
+
+    def test_http_4xx_ne_reessaie_pas(self):
+        appels = {"n": 0}
+
+        def ouvrir(url, timeout):
+            appels["n"] += 1
+            raise urlerror.HTTPError(url, 404, "introuvable", {}, None)
+
+        with mock.patch.object(scraper.time, "sleep"):
+            with self.assertRaises(urlerror.HTTPError):
+                scraper.fetch("http://exemple.test", essais=4, ouvrir=ouvrir, delai=0)
+        self.assertEqual(appels["n"], 1)
+
+    def test_fetch_json_invalide_leve_valueerror(self):
+        with mock.patch.object(scraper, "fetch", return_value="{pas du json"):
+            with self.assertRaises(ValueError):
+                scraper.fetch_json("http://exemple.test")
+
+
+class TestCollecterBoutique(unittest.TestCase):
+    def test_journalise_timeout_et_reprend_les_anciens(self):
+        anciens = [{"boutique": "B", "lien": "http://x/1"}]
+
+        def fn():
+            raise TimeoutError("delai depasse")
+
+        r, statut = scraper.collecter_boutique(
+            "B", fn, ancien_items=anciens, tentative="2026-12-08T00:00:00Z",
+            dernier_reussi="2026-12-07T00:00:00Z")
+        self.assertEqual(r, anciens)
+        self.assertFalse(statut["ok"])
+        self.assertEqual(statut["erreur"]["type"], "TimeoutError")
+        self.assertEqual(statut["erreur"]["boutique"], "B")
+        self.assertEqual(statut["dernier_releve_reussi"], "2026-12-07T00:00:00Z")
+
+    def test_journalise_http_5xx(self):
+        def fn():
+            raise urlerror.HTTPError("http://x", 500, "boom", {}, None)
+
+        r, statut = scraper.collecter_boutique("B", fn, tentative="T")
+        self.assertEqual(r, [])
+        self.assertFalse(statut["ok"])
+        self.assertEqual(statut["erreur"]["type"], "HTTPError")
+        self.assertEqual(statut["erreur"]["http_status"], 500)
+
+    def test_journalise_json_invalide(self):
+        def fn():
+            raise ValueError("JSON invalide")
+
+        r, statut = scraper.collecter_boutique("B", fn, tentative="T")
+        self.assertEqual(r, [])
+        self.assertFalse(statut["ok"])
+        self.assertEqual(statut["erreur"]["type"], "ValueError")
+
+
+class TestMainCollecte(unittest.TestCase):
+    def test_main_utilise_collecter_boutique_pour_chaque_source(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            os.makedirs("data", exist_ok=True)
+            source = mock.Mock(side_effect=TimeoutError("delai depasse"))
+
+            def faux_charger(chemin, defaut):
+                return defaut
+
+            with mock.patch.object(scraper, "sources", return_value=[("BoutiqueTest", source)]), \
+                 mock.patch.object(scraper, "charger", side_effect=faux_charger):
+                code = scraper.main()
+            self.assertEqual(code, 0)
+            source.assert_called_once()
+            with open("data/promos.json", encoding="utf-8") as f:
+                statut = json.load(f)["statut"]["BoutiqueTest"]
+            self.assertFalse(statut["ok"])
+            self.assertEqual(statut["erreur"]["type"], "TimeoutError")
 
 
 if __name__ == "__main__":

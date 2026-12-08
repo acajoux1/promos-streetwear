@@ -149,6 +149,8 @@ def journaliser_echec(boutique, erreur, statut=None):
     }
     if isinstance(erreur, urllib.error.HTTPError):
         info["http_status"] = getattr(erreur, "code", None)
+        info["code"] = getattr(erreur, "code", None)
+        info["status"] = getattr(erreur, "code", None)
     if statut is not None:
         statut.setdefault("erreur", info)
     return info
@@ -166,10 +168,11 @@ def collecter_boutique(nom, fonction, ancien_items=None, tentative=None,
         datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dernier_reussi = dernier_reussi or tentative
     reprise = [x for x in ancien_items if x.get("boutique") == nom]
+    erreur = None
     try:
         r = fonction()
     except Exception as e:
-        journaliser_echec(nom, e)
+        erreur = journaliser_echec(nom, e)
         print(nom, ": ECHEC", type(e).__name__, e)
         r = []
     if r:
@@ -183,6 +186,8 @@ def collecter_boutique(nom, fonction, ancien_items=None, tentative=None,
               "dernier_releve": tentative,
               "dernier_releve_reussi": dernier_reussi,
               "last_success": dernier_reussi}
+    if erreur is not None:
+        statut["erreur"] = erreur
     if reprise:
         statut["reprise"] = len(reprise)
     return reprise, statut
@@ -597,34 +602,11 @@ def main():
         # Dernier relevé réussi connu pour cette source, pour l'indicateur.
         dernier_reussi = ancien_statut.get(nom, {}).get(
             "depuis", ancien.get("maj", tentative))
-        try:
-            r = fn()
-        except Exception as e:
-            journaliser_echec(nom, e)
-            print(nom, ": ECHEC", type(e).__name__, e)
-            r = []
-        if r:
-            print(nom, ":", len(r), "articles")
-            items += r
-            statut[nom] = {"ok": True, "n": len(r), "depuis": tentative,
-                           "dernier_releve": tentative,
-                           "dernier_releve_reussi": tentative,
-                           "last_success": tentative}
-        else:
-            reprise = [x for x in anciens_items if x.get("boutique") == nom]
-            print(nom, ": aucun article, reprise de", len(reprise), "anciens")
-            items += reprise
-            depuis = ancien_statut.get(nom, {}).get("depuis",
-                                                  ancien.get("maj", tentative))
-            statut[nom] = {"ok": False, "n": len(reprise), "depuis": depuis,
-                           "dernier_releve": tentative,
-                           "dernier_releve_reussi": dernier_reussi,
-                           "last_success": dernier_reussi,
-                           "erreur": journaliser_echec(
-                               nom, RuntimeError("aucun article")) if False else None}
-            # Nettoie la clé erreur nulle pour ne pas polluer le statut.
-            if statut[nom].get("erreur") is None:
-                del statut[nom]["erreur"]
+        r, st = collecter_boutique(
+            nom, fn, ancien_items=anciens_items, tentative=tentative,
+            timeout=TIMEOUT_BOUTIQUE, dernier_reussi=dernier_reussi)
+        items += r
+        statut[nom] = st
 
     complet = releve_complet(statut, [nom for nom, _ in boutiques])
     maj = date_publiee(ancien.get("maj"), tentative, complet)
