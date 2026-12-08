@@ -6,7 +6,7 @@
 <description>Les dernières baisses de prix relevées heure par heure dans cinq boutiques streetwear.</description>
 <language>fr</language>
 <atom:link href="https://acajoux1.github.io/promos-streetwear/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 08 Dec 2026 07:09:10 +0000</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 09:00:24 +0000</lastBuildDate>
 <item>
 <title>Patagonia Light Gust Jacket Old Growth Green — 116,00 €</title>
 <link>https://www.starcowparis.com/products/patagonia-light-gust-jacket-old-growth-green</link>
@@ -174,6 +174,13 @@
 <guid isPermaLink="false">https://lacedrun.com/products/bb550vtb#20261208-82.95</guid>
 <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
 <description>Ancien prix 164.98 € · remise 50 % — Tailles : 44 — Boutique : Laced Run</description>
+</item>
+<item>
+<title>Clarks MAYCLIFFE KHAKI — 87,56 €</title>
+<link>https://lacedrun.com/products/maycliffe-khaki</link>
+<guid isPermaLink="false">https://lacedrun.com/products/maycliffe-khaki#20261208-87.56</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+<description>Ancien prix 174.19 € · remise 50 % — Tailles : 40 — Boutique : Laced Run</description>
 </item>
 <item>
 <title>Adidas Originals ADIFOAM SLTN WONDER QUARTZ — 55,30 €</title>
@@ -419,13 +426,6 @@
 <guid isPermaLink="false">https://www.starcowparis.com/products/the-north-face-bc-gear-box-m-summit-gold#20261208-95.0</guid>
 <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
 <description>Ancien prix 150.00 € · remise 37 % — Tailles : U — Boutique : Starcow Paris</description>
-</item>
-<item>
-<title>The North Face HKE Utility Wind Jacket TNF Black Homme — 116,00 €</title>
-<link>https://www.starcowparis.com/products/the-north-face-hke-util-wind-jacket-tnf-black-homme</link>
-<guid isPermaLink="false">https://www.starcowparis.com/products/the-north-face-hke-util-wind-jacket-tnf-black-homme#20261208-116.0</guid>
-<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-<description>Ancien prix 183.00 € · remise 37 % — Tailles : XL — Boutique : Starcow Paris</description>
 </item>
 </channel>
 </rss>
