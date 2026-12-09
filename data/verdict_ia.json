@@ -1,13 +1,12 @@
 {
- "code": null,
+ "code": 429,
  "connue": false,
  "contrat": {
   "Gemini": true,
-  "Groq": true,
-  "Z.ai": true
+  "Groq": true
  },
- "degrade": false,
- "detail": "",
+ "degrade": true,
+ "detail": "Z.ai (HTTP 429 : {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}})",
  "durees": {
   "Gemini": [
    4.11,
@@ -20,7 +19,8 @@
    0.7,
    0.66,
    0.48,
-   18.36
+   18.36,
+   5.56
   ],
   "Groq": [
    0.56,
@@ -29,7 +29,8 @@
    0.26,
    0.22,
    0.31,
-   0.37
+   0.37,
+   0.23
   ],
   "Z.ai": [
    0.58,
@@ -42,21 +43,23 @@
    0.57,
    1.18,
    0.89,
-   3.03
+   3.03,
+   0.58
   ]
  },
- "fournisseur": "",
- "muets": [],
+ "fournisseur": "Z.ai",
+ "muets": [
+  "Z.ai"
+ ],
  "panne": false,
  "panne_depuis": null,
- "quand": "2026-12-08T05:58:45+00:00",
+ "quand": "2026-12-09T06:39:42+00:00",
  "repli": true,
  "repondants": [
-  "Z.ai",
   "Gemini",
   "Groq"
  ],
- "suites_degrade": 0,
+ "suites_degrade": 1,
  "suites_panne": 0,
  "total": 3
 }
