@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-08T07:23:09+00:00",
+  "derniere_reussite": "2026-12-09T07:51:25+00:00",
   "fournisseur": "Z.ai",
-  "notes": 333,
+  "notes": 345,
   "repli": true
  },
- "_maj": "2026-12-08T07:23:09+00:00",
+ "_maj": "2026-12-09T07:51:25+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -345,6 +345,10 @@
    "d": "La silhouette emblématique de la Jordan Air 1 revisitée en cuir premium avec coloris Heritage. Un modèle iconique qui incarne l'héritage du basket et l'influence culturelle de la marque.",
    "t": "2026-12-06T14:12:15+00:00"
   },
+  "https://dimension-stores.com/products/555088-402-575441-402": {
+   "d": "La Air Jordan 1 Retro High Hyper Royal Smoke Grey arbore une silhouette emblématique en cuir avec un dégradé de bleu et gris, rappelant les coloris vintage de la Jordan Brand.",
+   "t": "2026-12-09T07:52:59+00:00"
+  },
   "https://dimension-stores.com/products/555088-404-575441-404-aq2664-404-aq2665-404": {
    "d": "La silhouette iconique de la Jordan 1 Retro High OG revisitéée dans un coloris Dark Marina Blue. Un classique revisité qui conserve l'ADN fondateur de la Jordan Brand avec son cuir premium et son design emblématique.",
    "t": "2026-12-06T14:11:34+00:00"
@@ -477,6 +481,10 @@
    "d": "Sneakers Nike Shox TL Wolf en gris avec détails lime blast. Silhouette emblématique de la ligne Shox, technologie d'amortissement caractéristique.",
    "t": "2026-12-06T14:15:47+00:00"
   },
+  "https://dimension-stores.com/products/b75571-fu8961-fu9005": {
+   "d": "Sneakers Adidas Yeezy Boost 700 Wave Runner, silhouette rétro-futuriste en mesh et cuir, emblème de la collaboration entre Adidas et Kanye West.",
+   "t": "2026-12-09T07:52:46+00:00"
+  },
   "https://dimension-stores.com/products/bq6472-031": {
    "d": "La Air Jordan 1 Mid Altitude Green adopte la silhouette classique avec un upper en cuir et détail de Swoosh. Cette version mid s'inscrit dans l'héritage de la marque avec une couleur distinctive.",
    "t": "2026-12-06T14:12:09+00:00"
@@ -552,6 +560,10 @@
   "https://dimension-stores.com/products/ck9246-102": {
    "d": "La silhouette iconique des Air Jordan 3 revisité dans une palette de couleurs Neapolitan Dark Mocha, mêlant cuir et suède pour un rendu texturé distinctif. Cette édition perpétue l'héritage design emblématique de la Jordan Brand avec une approche contemporaine.",
    "t": "2026-12-06T14:11:39+00:00"
+  },
+  "https://dimension-stores.com/products/ck9246-108-441141-108-654964-108": {
+   "d": "La silhouette iconique des Air Jordan 3 revisitée en cuir laser orange vif. Un modèle emblématique de la Jordan Brand, reconnaissable à son système d' amorti visible et son design audacieux.",
+   "t": "2026-12-09T07:53:08+00:00"
   },
   "https://dimension-stores.com/products/cn1084-200-cn1085-200-cq3565-200-cq3567-200": {
    "d": "Silhouette emblématique revisitée par Travis Scott avec un coloris olive. Détails signature et construction premium dans l'héritage Jordan.",
@@ -853,6 +865,10 @@
    "d": "La silhouette Blazer Low revisitée par sacai en cuir blanc brillant, fusion de deux esthétiques iconiques. Édition limitée qui célèbre la collaboration entre les deux marques.",
    "t": "2026-12-06T14:08:13+00:00"
   },
+  "https://dimension-stores.com/products/dm7866-162-do5442-162-do5441-162": {
+   "d": "La silhouette emblématique de la Jordan 1 Low Reverse Mocha, dans son édition Travis Scott SP, présente un cuir premium avec un revers de couleurs inversées. Cette version exclusive perpétue l'héritaire de la collaboration entre Jordan et Travis Scott.",
+   "t": "2026-12-09T07:53:06+00:00"
+  },
   "https://dimension-stores.com/products/dm8150-100": {
    "d": "Sneakers Nike Air More Uptempo Peace Love Swoosh, silhouette emblématique revisitée avec un motif Peace Love Swoosh sur tige en cuir, marque de l'engagement pacifique de la marque.",
    "t": "2026-12-06T14:05:54+00:00"
@@ -1029,6 +1045,10 @@
    "d": "Jeans Prada en denim noir, coupe droite emblématique de la marque. Détails minimalistes typiques de l'esthétique milanais, sans logo apparent.",
    "t": "2026-12-06T14:09:55+00:00"
   },
+  "https://dimension-stores.com/products/gw1229-gw1231-gw1230": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 Beluga Reflective, silhouette emblématique avec revêtement réfléchissant. Matière prime et amorti Boost caractéristique de la collaboration Kanye West.",
+   "t": "2026-12-09T07:52:35+00:00"
+  },
   "https://dimension-stores.com/products/gw2869": {
    "d": "Sneakers Adidas Yeezy Boost 350 V2 Mono Ice en toile monochrome avec sem Boost. Silhouette emblématique de la collaboration Kanye West x Adidas, reconnue pour son confort et son design minimaliste.",
    "t": "2026-12-06T14:17:01+00:00"
@@ -1145,6 +1165,10 @@
    "d": "Sac à main Josephine Monogram Lin de Louis Vuitton, maroquinerie iconique en toile enduite signature avec motif monogramme, silhouette élégante et intérieur fonctionnel, pièce emblématique de l'histoire de la maison.",
    "t": "2026-12-08T07:23:50+00:00"
   },
+  "https://dimension-stores.com/products/m93507": {
+   "d": "Sac à main Vernis Rosewood Avenue pomme d'amour de Louis Vuitton, en vernis monogramme avec pomme d'amour, emblématique de la maroquinerierie luxueuse de la maison.",
+   "t": "2026-12-09T07:52:00+00:00"
+  },
   "https://dimension-stores.com/products/mm6-japanese-leather-black-big": {
    "d": "Sac cabas en cuir japonais noir, silhouette épurée typique de MM6. Détails minimalistes hérités de l'ADN déconstructé de la Maison Margiela.",
    "t": "2026-12-06T14:17:51+00:00"
@@ -1185,6 +1209,10 @@
    "d": "Sneaker haute silhouette Off-Court 3.0 en cuir blanc avec accents orange et gris. Édition FW21 de Virgil Abloh, fusionnant esthétique streetwear et design minimaliste.",
    "t": "2026-12-06T14:10:24+00:00"
   },
+  "https://dimension-stores.com/products/pmaa001r21jer001": {
+   "d": "Ce t-shirt rouge de Palm Angels met en scène le motif d'ours emblématique de la maison italienne sur un coton dense à la coupe ample. Cette pièce graphique confirme l'approche ludique et subversive du label de Francesco Ragazzi dans le vestiaire streetwear contemporain.",
+   "t": "2026-12-09T07:52:17+00:00"
+  },
   "https://dimension-stores.com/products/pmbd001c99fab001-noir": {
    "d": "Veste track en nylon mat avec logo brodé sur la poitrine. Silhouette ample emblématique de la marque californienne revisitant le sportswear des années 80.",
    "t": "2026-12-06T14:08:02+00:00"
@@ -1200,6 +1228,10 @@
   "https://dimension-stores.com/products/ss16t29": {
    "d": "Tee gris à manches courtes avec impression Morrissey. Silhouette classique en coton, pièce iconique de la streetwear culturelle depuis les années 90.",
    "t": "2026-12-06T14:09:58+00:00"
+  },
+  "https://dimension-stores.com/products/ss19sw9-navy": {
+   "d": "T-shirt coton Navy avec logo Swarovski, pièce commémorative du 25e anniversaire de la collection SS19, signature du streetwear new-yorkais.",
+   "t": "2026-12-09T07:52:15+00:00"
   },
   "https://dimension-stores.com/products/suedeblcktrainer": {
    "d": "Sneakers en suède noir, silhouette classique Louis Vuitton avec détails signature de la maison. Pièce emblématique de l'histoire du luxe revisitée dans un style urbain intemporel.",
@@ -1273,6 +1305,10 @@
    "d": "Pantalon loose-fit en denim avec coupe évasée, signature du style décontracté d'Entire Studios. Pièce emblématique de la marque, revisitée pour une silhouette moderne et confortable.",
    "t": "2026-12-06T14:13:18+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/entire-studios-full-sweatpants-esss26pa01012-6236": {
+   "d": "Pantalon jogging en molleton épais, coupe ample avec cordon de serrage ajustable. Pièce signature de Entire Studios, incarnant l'esthétique minimaliste et confortable de la marque.",
+   "t": "2026-12-09T07:51:28+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/fear-of-god-essentials-active-trace-relaxed-drawstring-pants-130sp268671f": {
    "d": "Pantalon de jogging en coton avec cordon de serrage ajustable. Silhouette décontractée typique de la ligne ESSENTIALS de Fear of God.",
    "t": "2026-12-06T14:13:20+00:00"
@@ -1340,6 +1376,18 @@
   "https://www.footshop.fr/fr/chaussettes/52164-champion-premium-socks-grey.html": {
    "d": "Chaussettes Champion en coton premium, modèle classique gris. Silhouette basique avec logo brodé, emblématique de l'héritage sportif de la marque.",
    "t": "2026-12-06T14:12:41+00:00"
+  },
+  "https://www.footshop.fr/fr/chaussures-et-baskets-femme/370018-nike-w-air-max-sndr-hyper-violet-black-white-hydrangeas.html": {
+   "d": "Modèle Nike W Air Max Sndr avec silhouette basse, matière synthétique mixte. Détails Hyper Violet et Hydrangeas, évolution de la ligne Air Max chez Nike.",
+   "t": "2026-12-09T07:51:37+00:00"
+  },
+  "https://www.footshop.fr/fr/shorts-femme/411766-the-north-face-fabric-mix-pants-ap-white-dune.html": {
+   "d": "Pantalons en mélange de tissus avec coupe droite et élastique à la taille. Style minimaliste inspiré de l'équipement de montagne, dans les tons blanc et sable.",
+   "t": "2026-12-09T07:51:48+00:00"
+  },
+  "https://www.footshop.fr/fr/t-shirts/354793-ftshp-x-spiritual-gangster-t-shirt-unisex-dark-prism.html": {
+   "d": "Tissu coton épais pour ce tee UNISEX à coupe ample. Logo Spiritual Gangster imprimé en contraste, collaboration typique de l'esthétique FTSHP.",
+   "t": "2026-12-09T07:51:31+00:00"
   }
  }
 }
