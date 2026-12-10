@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-09T07:51:25+00:00",
+  "derniere_reussite": "2026-12-10T07:57:56+00:00",
   "fournisseur": "Z.ai",
-  "notes": 345,
+  "notes": 357,
   "repli": true
  },
- "_maj": "2026-12-09T07:51:25+00:00",
+ "_maj": "2026-12-10T07:57:56+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -137,9 +137,17 @@
    "d": "La silhouette iconique des Air Jordan 4 revisitée dans le coloris Bred emblématique. Cuir premium avec détails mesh et semelle amortie, héritage du design de 1989.",
    "t": "2026-12-06T14:18:36+00:00"
   },
+  "https://dimension-stores.com/products/308497-100-408452-100": {
+   "d": "La silhouette iconique Air Jordan 4 revisitée en cuir blanc avec accents argentés, rappelant le modèle \"Pure Money\" de 1999. Cette réédition incarne l'héritage du basket-ball et l'influence culturelle de la Jordan Brand.",
+   "t": "2026-12-10T07:58:19+00:00"
+  },
   "https://dimension-stores.com/products/308497-117": {
    "d": "La silhouette emblématique Air Jordan 4 revisitée en version Motorsports, avec son design distinctif et son amorti réactif, rappelant l'héritage de la marque dans le sport automobile.",
    "t": "2026-12-06T14:17:22+00:00"
+  },
+  "https://dimension-stores.com/products/3084976-116": {
+   "d": "La silhouette iconique de l'Air Jordan 4 revisitée avec un design inspiré du basketball des années 90, mêlant cuir et mesh pour un rendu à la fois rétro et moderne. Une version qui célèbre l'héritage de la Jordan Brand tout en apportant une touche contemporaine à ce modèle culte.",
+   "t": "2026-12-10T07:58:10+00:00"
   },
   "https://dimension-stores.com/products/3sn231yao-h061": {
    "d": "Sneakers Dior B22 Yellow Red, silhouette sportive revisitant le style de la marque. Matériaux premium et coloris contrastés typiques de l'esthétique contemporaine de la maison.",
@@ -285,6 +293,14 @@
    "d": "Sneakers Dior B30 Silver Dark Grey, silhouette réinterprétée de la basket emblématique avec un upper en cuir gris anthracite et semelle épaisse signature.",
    "t": "2026-12-06T14:13:10+00:00"
   },
+  "https://dimension-stores.com/products/401-070-30-grey": {
+   "d": "Pantalon de jogging en coton gris avec motif en forme de couronne, signature de Denim Tears. Silhouette décontractée revisitant le streetwear avec une esthétique culturelle affirmée.",
+   "t": "2026-12-10T07:58:42+00:00"
+  },
+  "https://dimension-stores.com/products/408452-140": {
+   "d": "La silhouette iconique de l'Air Jordan 4 revisitée en Midnight Navy, avec son empièrement en mesh et son système d'attache lacets distinctif, rappelant l'héritage du basket-ball des années 90.",
+   "t": "2026-12-10T07:58:16+00:00"
+  },
   "https://dimension-stores.com/products/433c529b1581-c503": {
    "d": "Chemise Dior Bleu Ciel en coton, coupe standard avec logo brodé sur la poitrine. Pièce signature de la ligne streetwear de la maison.",
    "t": "2026-12-06T14:11:22+00:00"
@@ -405,9 +421,17 @@
    "d": "Tissu coton noir avec pochoir de campagne politique. Silhouette ample, signature du style déconstructiviste de Balenciaga depuis les années 2000.",
    "t": "2026-12-06T14:08:34+00:00"
   },
+  "https://dimension-stores.com/products/819139-205": {
+   "d": "La silhouette emblématique des Air Jordan 4 revisitée en cuir ginger wheat, conservant son système d'amortissement emblématique et ses oeillets caractéristiques pour une touche rétro moderne.",
+   "t": "2026-12-10T07:58:13+00:00"
+  },
   "https://dimension-stores.com/products/857692tpq384140": {
    "d": "Veste Balenciaga en bleu marine, coupe oversized caractéristique de la marque. Détails minimalistes typiques de l'esthétique contemporaine de la maison.",
    "t": "2026-12-06T14:06:14+00:00"
+  },
+  "https://dimension-stores.com/products/8c0515": {
+   "d": "Ceinture en cuir avec motif Zucca caractéristique de Fendi. Pièce emblématique de l'histoire de la maison, alliant savoir-faire artisanal et design reconnaissable.",
+   "t": "2026-12-10T07:58:35+00:00"
   },
   "https://dimension-stores.com/products/924462-800": {
    "d": "La Nike Air Max 98 Cone revisite le design emblématique avec une silhouette épurée et un amorti visible caractéristique, incarnant l'héritage technologique de la marque dans un style contemporain.",
@@ -464,6 +488,10 @@
   "https://dimension-stores.com/products/aq9129-001": {
    "d": "La Air Jordan 4 Retro Frozen Moments arbore une silhouette emblématique en cuir premium avec détails réfléchis, rappelant un moment marquant de l'histoire de Jordan.",
    "t": "2026-12-06T14:12:28+00:00"
+  },
+  "https://dimension-stores.com/products/aq9129-101": {
+   "d": "Sneakers Jordan Air Jordan 4 Retro avec empeigne en cuir et détails mesh. Silhouette emblématique revisitée dans une teinte vive sulfur, fidèle à l'héritage du basket.",
+   "t": "2026-12-10T07:58:30+00:00"
   },
   "https://dimension-stores.com/products/aq9129-103": {
    "d": "Sneaker de la collection Air Jordan 4 Retro Seafoam, cette version rétro adopte une teinte pastel évoquant l'eau et rappelle le style néon des années 90. La silhouette en cuir renforcé se distingue par son mesh bleu pâle et son cache-œil jaune.",
@@ -672,6 +700,10 @@
   "https://dimension-stores.com/products/cv9388-100": {
    "d": "Silhouette Air Jordan 4 en cuir blanc Sail, l'hybridation Off-White réinterprète la silhouette emblématique avec son signature V-Reflex et son talon en cuir noir. La collaboration avec Virgil Abloh célèbre le crossover high-street et streetwear.",
    "t": "2026-11-25T13:59:51+00:00"
+  },
+  "https://dimension-stores.com/products/cw0898-400": {
+   "d": "La silhouette iconique Air Jordan 4 revisitée avec un motif sashiko inspiré des traditions japonaises, mêlant cuir et maille pour une esthétique contemporaine. Cette édition spéciale perpétue l'héritage design de Jordan tout en explorant de nouveaux territoires stylistiques.",
+   "t": "2026-12-10T07:58:27+00:00"
   },
   "https://dimension-stores.com/products/cz5725-700": {
    "d": "La silhouette iconique Air Jordan 5 revisitée dans une version What The, assemblant plusieurs colorways emblématiques de la lignée. Un hommage à l'histoire de la Jordan Brand à travers son modèle le plus reconnaissable.",
@@ -1013,13 +1045,25 @@
    "d": "La Air Jordan 4 Fear présente une silhouette emblématique en cuir avec des détails contrastants noirs et gris, rappelant les coloris originaux de la Jordan 4 de 1989.",
    "t": "2026-12-06T14:11:16+00:00"
   },
+  "https://dimension-stores.com/products/fq8138-103": {
+   "d": "La Air Jordan 4 Oxidized Green présente une silhouette emblématique revisité avec un vert oxydé unique, rappelant l'héritage vintage de la Jordan Brand. Ce coloris rare s'ajoute à l'histoire iconique de la ligne 4.",
+   "t": "2026-12-10T07:58:06+00:00"
+  },
   "https://dimension-stores.com/products/fq8155-010": {
    "d": "La silhouette emblématique de la Jordan 1 revisitée en version CMFT avec Zoom Air pour un confort optimal. Décorée de motifs inspirés du Día De Muertos, cette édition rend hommage à la culture mexicaine tout en restant fidèle à l'héritage de la marque.",
    "t": "2026-12-06T14:12:20+00:00"
   },
+  "https://dimension-stores.com/products/fq8213-103-fq8138-103": {
+   "d": "La silhouette iconique des Air Jordan 4 revisité dans une teinte oxydée distinctive. Ce coloris rare s'inscrit dans l'exploration chromatique de la Jordan Brand pour ses modèles emblématiques.",
+   "t": "2026-12-10T07:58:03+00:00"
+  },
   "https://dimension-stores.com/products/fv0393-001": {
    "d": "Sneakers Nike Air Max Plus 25th Anniversary, silhouette emblématique avec technologie visible et design caractéristique, célébrant un quart de siècle d'innovation iconique.",
    "t": "2026-12-06T14:13:59+00:00"
+  },
+  "https://dimension-stores.com/products/fv5029-003": {
+   "d": "La silhouette emblématique de la Jordan 4 Rare Air revisite le design classique avec son upper en cuir et son système d'amorti visible. Cette édition aux lettres blanches rappelle les coloris originaux tout en offrant une alternative distinctive à la collection rétro.",
+   "t": "2026-12-10T07:58:23+00:00"
   },
   "https://dimension-stores.com/products/fv5029-006-fq8213-006": {
    "d": "La silhouette emblématique de l'Air Jordan 4 revisitée dans la coloration Bred classique. Cuir premium avec détails rétro pour une interprétation moderne du légendaire modèle Jordan.",
@@ -1032,6 +1076,10 @@
   "https://dimension-stores.com/products/fw17j50-blk": {
    "d": "Veste en cuir noir avec broderie Scarface, silhouette classique de la marque. Pièce iconique dans l'histoire de Supreme, réinterprétation d'un motif culte.",
    "t": "2026-12-06T14:07:31+00:00"
+  },
+  "https://dimension-stores.com/products/fz4811-001": {
+   "d": "La silhouette iconique Air Jordan 3 revisitée par A Ma Maniére dans une édition limitée White Cement, conservant son design emblématique avec un twist premium. Cette collaboration exclusive allie héritage Jordan et raffinement streetwear pour une pièce collector.",
+   "t": "2026-12-10T07:58:00+00:00"
   },
   "https://dimension-stores.com/products/fz8117-204": {
    "d": "Sneakers Jordan Jumpman Jack TR Travis Scott Dark Mocha, silhouette montante en cuir avec détails rétro. Collaboration emblématique entre Jordan et Travis Scott, marquant l'histoire streetwear.",
