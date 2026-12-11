@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-10T07:57:56+00:00",
+  "derniere_reussite": "2026-12-11T07:51:55+00:00",
   "fournisseur": "Z.ai",
-  "notes": 357,
+  "notes": 369,
   "repli": true
  },
- "_maj": "2026-12-10T07:57:56+00:00",
+ "_maj": "2026-12-11T07:51:55+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -308,6 +308,10 @@
   "https://dimension-stores.com/products/45204760": {
    "d": "Sneakers Dior B30 aux coloris blanc, jaune et vert. Silhouette emblématique revisitée avec des détails contrastants typiques de l'esthétique contemporaine de la maison.",
    "t": "2026-12-07T07:40:27+00:00"
+  },
+  "https://dimension-stores.com/products/500878-drw00-9522": {
+   "d": "Sneakers Gucci Rhyton en cuir blanc avec logo contrastant, silhouette rétro emblématique de la marque, pièce iconique réinterprétée dans un coloris sobre.",
+   "t": "2026-12-11T07:52:06+00:00"
   },
   "https://dimension-stores.com/products/517319w07u01000": {
    "d": "Sneakers Balenciaga Speed Trainer avec lacets, silhouette distinctive en cuir noir et blanc. Pièce iconique de la marque, reconnaissable à son design épuré et technologique.",
@@ -717,6 +721,10 @@
    "d": "Sneakers Nike Zoom Vomero 5 Bright Crimson, silhouette emblématique avec amorti Zoom Air et revêtement en mesh. Édition colorée réinterprétant le modèle culte des années 2000.",
    "t": "2026-12-07T07:40:42+00:00"
   },
+  "https://dimension-stores.com/products/cz9084-200": {
+   "d": "Sneaker basse Nike en cuir fossile, silhouette iconique Air Force 1 revisitée par Stüssy. Détail signature S sur le talon, collaboration emblématique entre deux icônes streetwear.",
+   "t": "2026-12-11T07:53:36+00:00"
+  },
   "https://dimension-stores.com/products/db0732-200-dj6249-200": {
    "d": "La silhouette iconique des Air Jordan 4 revisitée en coloris Taupe Haze, avec son emblématique système de lacets croisés et son amorti Air visible. Un modèle emblématique de l'héritage Jordan, revisité dans une palette terre discrète.",
    "t": "2026-12-06T14:07:40+00:00"
@@ -925,6 +933,10 @@
    "d": "La silhouette iconique de l'Air Jordan 4 revisitée dans une version minimaliste avec un upper en cuir blanc uni, conservant les détails caractéristiques de la saga Jordan.",
    "t": "2026-12-06T14:11:13+00:00"
   },
+  "https://dimension-stores.com/products/dr0420-200": {
+   "d": "Sneakers Nike Air Humara LX en cuir Ale Brown Gold, silhouette rétro revisitée avec détails premium. Édition limitée pour la collaboration avec Jacquemus, marquant un retour de ce modèle iconique.",
+   "t": "2026-12-11T07:53:41+00:00"
+  },
   "https://dimension-stores.com/products/dr5415-100": {
    "d": "La Jordan Air Jordan 4 Retro SB Navy arbore une silhouette emblématique avec son design emblématique et son cuir premium. Cette réinterprétation conserve l'essence historique de la ligne Air Jordan 4 tout en adoptant une teinte marine distinctive.",
    "t": "2026-12-06T14:10:34+00:00"
@@ -972,6 +984,10 @@
   "https://dimension-stores.com/products/dz7293-100": {
    "d": "Sneakers Nike Hot Step 2 silhouette running réinterprétée avec mesh et détails réfléchissants. Collaboration Drake NOCTA, marque de streetwear premium.",
    "t": "2026-12-06T14:15:15+00:00"
+  },
+  "https://dimension-stores.com/products/dz7293-100-ch-1729": {
+   "d": "Sneakers Nike Hot Step 2 Drake NOCTA White, silhouette sportive avec détails minimalistes. Collaboration emblématique entre Nike et Drake, réinterprétation moderne des classiques.",
+   "t": "2026-12-11T07:52:12+00:00"
   },
   "https://dimension-stores.com/products/dz7293-700": {
    "d": "Sneakers Nike Hot Step 2 silhouette basse en cuir synthétique jaune vif, détails réfléchis NOCTA. Collaboration Drake pour la ligne NOCTA, évolution du modèle Hot Step.",
@@ -1181,6 +1197,10 @@
    "d": "Sneakers New Balance 2002R Protection Pack Mirage Grey, silhouette réinterprétée avec mesh et nubuck, détails réfléchis pour la collection Protection Pack.",
    "t": "2026-12-06T14:17:59+00:00"
   },
+  "https://dimension-stores.com/products/m2002rdj": {
+   "d": "Cette sneaker adopte une esthétique déconstruite aux empiècements texturés de suède noir et gris. Ce modèle iconique confirme l'approche technique et patinée propre à la marque.",
+   "t": "2026-12-11T07:53:32+00:00"
+  },
   "https://dimension-stores.com/products/m23233-61350": {
    "d": "Valise Stratos 50 Monogram Marron de Louis Vuitton, silhouette cubiste en toile enduite avec détails métalliques. Pièce iconique de la maroquinerie signature, revisitant le voyage avec modernité.",
    "t": "2026-12-06T14:06:51+00:00"
@@ -1197,9 +1217,29 @@
    "d": "Pochette Taiga Marron de Louis Vuitton, en cuir Taicon, fermeture éclair et poignée plate. Pièce iconique de la collection maroquinerie masculine, emblématique du savoir-faire de la maison.",
    "t": "2026-12-06T14:15:17+00:00"
   },
+  "https://dimension-stores.com/products/m46196": {
+   "d": "Cette pièce de maroquinerie adopte une silhouette rigide en forme de coquille, façonnée dans la toile enduite Monogram emblématique de la maison. Son design architectural à double zip structure un volume pensé pour le quotidien, perpétuant l'héritage voyageur de Louis Vuitton.",
+   "t": "2026-12-11T07:53:00+00:00"
+  },
   "https://dimension-stores.com/products/m51185-77674": {
    "d": "Sac à main Monceau 28 en cuir Monogram marron, silhouette compacte avec poignée plate et bandoule ajustable. Pièce emblématique de la maroquinerie LV, incarnant l'artisanat français depuis 1999.",
    "t": "2026-12-06T14:16:27+00:00"
+  },
+  "https://dimension-stores.com/products/m52122-60397": {
+   "d": "Sac à main Monceau 28 en cuir Epi noir, silhouette compacte avec poignées plates et fermature à cliquet emblématique. Pièce iconique de la maroquinerie Louis Vuitton, réinterprétation moderne du modèle historique des années 2000.",
+   "t": "2026-12-11T07:52:28+00:00"
+  },
+  "https://dimension-stores.com/products/m52522-68516": {
+   "d": "Pochette en cuir Epi noir de Louis Vuitton, silhouette compacte et texturée emblématique de la maroquinerie contemporaine de la maison.",
+   "t": "2026-12-11T07:52:15+00:00"
+  },
+  "https://dimension-stores.com/products/m52612": {
+   "d": "Sac Sellier Pochette en cuir Epi noir avec dragonne. Silhouette rigide et structurée, emblématique de l'artisanat Louis Vuitton.",
+   "t": "2026-12-11T07:52:25+00:00"
+  },
+  "https://dimension-stores.com/products/m52612-61325": {
+   "d": "Pochette en cuir Epi noir avec dragonne, silhouette compacte et rigide. Pièce iconique de la maroquinerie LV, alliant élégance intemporelle et fonctionnalité quotidienne.",
+   "t": "2026-12-11T07:52:20+00:00"
   },
   "https://dimension-stores.com/products/m91336": {
    "d": "Sac à main Vernis Reade Creme PM de Louis Vuitton. Silhouette rectangulaire en vernis creme, détails métalliques caractéristiques de la ligne marqueraillerie.",
@@ -1341,9 +1381,17 @@
    "d": "Pantalon jogging Cole Buxton avec effet glitter sur les coutures, en coton élastique. Silhouette ample typique de la marque, entre sportswear et streetwear décontracté.",
    "t": "2026-12-06T14:12:48+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/dime-classic-dimecraft-hoodie-dimeho2549ash": {
+   "d": "Hoodie en coton épais, coupe ajustée emblématique de Dime, avec logo brodé discret. Pièce signature de la marque, réinterprétation moderne d'un classique streetwear.",
+   "t": "2026-12-11T07:52:00+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/dime-classic-steampunk-hoodie-dimesp2541ash": {
    "d": "Hoodie en coton de la marque Dime, silhouette classique avec capuche. Détails steampunk caractéristiques, emblématique de l'estétique urbaine de la marque.",
    "t": "2026-12-06T14:12:51+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/end-x-andwander-key-float-5745187529-010": {
+   "d": "Porte-clés en nylon recyclé de la collaboration END. x and wander. Design minimaliste avec logo brodé, fidèle à l'esthétique technique et durable de la marque japonaise.",
+   "t": "2026-12-11T07:51:57+00:00"
   },
   "https://www.endclothing.com/en-eu/products/end-x-the-great-frog-t-shirt-end-tgfts-blk": {
    "d": "T-shirt en coton blanc signature de la collaboration END. x The Great Frog, avec logo brodé sur la poitrine. Pièce emblématique de la capsule streetwear londonienne.",
