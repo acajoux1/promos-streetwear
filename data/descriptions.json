@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-11T07:51:55+00:00",
+  "derniere_reussite": "2026-12-12T07:36:28+00:00",
   "fournisseur": "Z.ai",
-  "notes": 369,
+  "notes": 381,
   "repli": true
  },
- "_maj": "2026-12-11T07:51:55+00:00",
+ "_maj": "2026-12-12T07:36:28+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -517,6 +517,10 @@
    "d": "Sneakers Adidas Yeezy Boost 700 Wave Runner, silhouette rétro-futuriste en mesh et cuir, emblème de la collaboration entre Adidas et Kanye West.",
    "t": "2026-12-09T07:52:46+00:00"
   },
+  "https://dimension-stores.com/products/bq4629-001-bv7426-001": {
+   "d": "Sneakers Nike Air Max Plus OG Piment avec silhouette emblématique et technologie Air visible. Design caractéristique inspiré de la vague et couleurs vibrantes typiques de la fin des années 90.",
+   "t": "2026-12-12T07:37:22+00:00"
+  },
   "https://dimension-stores.com/products/bq6472-031": {
    "d": "La Air Jordan 1 Mid Altitude Green adopte la silhouette classique avec un upper en cuir et détail de Swoosh. Cette version mid s'inscrit dans l'héritage de la marque avec une couleur distinctive.",
    "t": "2026-12-06T14:12:09+00:00"
@@ -585,6 +589,10 @@
    "d": "Sneakers Nike Shox TL en collaboration Comme des Garçons, silhouette emblématique avec amorti Shox visible, édition blanche exclusive pour Dimension Stores.",
    "t": "2026-12-06T14:07:28+00:00"
   },
+  "https://dimension-stores.com/products/cj0609-600": {
+   "d": "Sneaker Nike Air Max 1 revisité avec une coloris Strawberry Lemonade. Silhouette iconique avec unité Air visible, mêlant cuir et mesh dans une estivale acidulée.",
+   "t": "2026-12-12T07:37:12+00:00"
+  },
   "https://dimension-stores.com/products/ck5692-600": {
    "d": "La silhouette emblématique des Air Jordan 3 revisitée en édition limitée avec un détail distinctif, rappelant l'héritage iconique de la Jordan Brand.",
    "t": "2026-12-06T14:15:01+00:00"
@@ -648,6 +656,10 @@
   "https://dimension-stores.com/products/ct8527-700-408452-700-bq7669-700-bq7670-700": {
    "d": "Sneakers Jordan Air Jordan 4 Retro Lightning, silhouette emblématique revisitée en cuir premium avec détails inspirés de l'éclair. Édition moderne qui célèbre l'héritage iconique de la Jordan Brand.",
    "t": "2026-12-06T14:10:31+00:00"
+  },
+  "https://dimension-stores.com/products/ct8527-700-408452-700-bq7669-700-bq7670-700-56487": {
+   "d": "Cette silhouette montante en nubuck jaune vif revisite un coloris d'archive rare inspiré par la passion de Michael Jordan pour le sport automobile. Les empiècements en résine noire et les accents gris ciment contrastent avec la tige monochrome.",
+   "t": "2026-12-12T07:36:59+00:00"
   },
   "https://dimension-stores.com/products/ct8532-106": {
    "d": "Silhouette iconique du basket revisité en gris ciment, cuir et daim. Détails perforés et logo Jumpman sur la cheville, héritage de la légende Jordan de 1988.",
@@ -757,6 +769,10 @@
    "d": "Dunk Low rehaussée de satin bleu universitaire, hommage à Michigan State. Silhouette classique revisitée avec un matériau inédit pour la ligne, conservant l'ADN Nike.",
    "t": "2026-12-06T14:05:57+00:00"
   },
+  "https://dimension-stores.com/products/dd1399-400": {
+   "d": "Dunk High Retro Laser Blue de Nike, silhouette iconique en cuir avec motif laser bleu, pièce emblématique rééditée de l'héritage Nike Dunk.",
+   "t": "2026-12-12T07:37:24+00:00"
+  },
   "https://dimension-stores.com/products/dd1875-001": {
    "d": "Collaboration sacai x Nike Vaporwaffle, silhouette dédoublée avec semelle Waffle et amorti Air. Fusion de design entre les deux marques, emblème de la mode streetwear contemporain.",
    "t": "2026-12-06T14:14:25+00:00"
@@ -829,6 +845,10 @@
    "d": "Sneakers Jordan 4 silhouette haute en cuir avec détails mesh et système Air. Réédition d'un modèle emblématique inspiré de la palette militaire des années 90.",
    "t": "2026-12-08T07:23:43+00:00"
   },
+  "https://dimension-stores.com/products/dh6927-140-408452-140": {
+   "d": "Silhouette iconique du basket réinterprétée en cuir blanc avec des détails bleu marine. Quatrième modèle emblématique de la Jordan Brand, revisité dans une coloration sobre et intemporelle.",
+   "t": "2026-12-12T07:37:10+00:00"
+  },
   "https://dimension-stores.com/products/dh6927-140-408452-141": {
    "d": "Silhouette emblématique du basket réinterprétée en cuir blanc avec inserts marine. Quatrième signature de Jordan, reconnaissable à ses boucles de lacets distinctives.",
    "t": "2026-12-06T14:18:41+00:00"
@@ -860,6 +880,10 @@
   "https://dimension-stores.com/products/dj5718-300": {
    "d": "La Air Jordan 4 Retro SP 30th Anniversary Union Desert Moss arbore une silhouette emblématique revisité en daim vert sauvage, avec un traitement spécial célébrant le 30e anniversaire de la collaboration Jordan x Union.",
    "t": "2026-12-06T14:11:42+00:00"
+  },
+  "https://dimension-stores.com/products/dj9649-400": {
+   "d": "Dunk Low revisitée par Union en édition limitée, cuir et toile, détail passport sur le talon. Collaboration iconique entre Nike et Union, silhouette emblématique revisitée.",
+   "t": "2026-12-12T07:37:29+00:00"
   },
   "https://dimension-stores.com/products/dm0012-600": {
    "d": "Sneakers Nike Air Max 95 revisitées avec design luminescent. Silhouette iconique combinant mesh et cuir, emblème de l'innovation technique de la marque.",
@@ -933,6 +957,14 @@
    "d": "La silhouette iconique de l'Air Jordan 4 revisitée dans une version minimaliste avec un upper en cuir blanc uni, conservant les détails caractéristiques de la saga Jordan.",
    "t": "2026-12-06T14:11:13+00:00"
   },
+  "https://dimension-stores.com/products/dq5130-400": {
+   "d": "Nike Dunk SB Low Pro Fly en silhouette basse, cuir et textile floral. Édition limitée pour Dimension Stores, fusion streetwear et botanique.",
+   "t": "2026-12-12T07:37:34+00:00"
+  },
+  "https://dimension-stores.com/products/dq7576-400": {
+   "d": "Nike Dunk Low Game Royal, silhouette emblématique revisité en cuir lisse avec signature Swoosh contrastant. Pièce iconique de la collection lifestyle, accessible en taille 38.",
+   "t": "2026-12-12T07:37:27+00:00"
+  },
   "https://dimension-stores.com/products/dr0420-200": {
    "d": "Sneakers Nike Air Humara LX en cuir Ale Brown Gold, silhouette rétro revisitée avec détails premium. Édition limitée pour la collaboration avec Jacquemus, marquant un retour de ce modèle iconique.",
    "t": "2026-12-11T07:53:41+00:00"
@@ -972,6 +1004,10 @@
   "https://dimension-stores.com/products/dz4507-600": {
    "d": "Sneakers Nike Air Max Plus Bred Reflective, silhouette emblématique avec unité Air visible et détails réfléchis, emblème du design streetwear des années 90.",
    "t": "2026-12-06T14:09:28+00:00"
+  },
+  "https://dimension-stores.com/products/dz4710-200": {
+   "d": "Sneakers Nike Air Max 95 pour femme, silhouette emblématique inspirée de l'anatomie humaine, en cuir et mesh bordeaux. Édition spéciale réinterprétant la technologie Air Max iconique de la marque.",
+   "t": "2026-12-12T07:37:16+00:00"
   },
   "https://dimension-stores.com/products/dz5485-106": {
    "d": "La silhouette iconique de la Jordan 1 Retro High OG revisitée en noir avec un contraste de couleurs sur l'empeigne. Un classique réinterprété qui perpétue l'héritage du basket dans une version contemporaine.",
@@ -1020,6 +1056,10 @@
   "https://dimension-stores.com/products/fd2631-600-fz3351-600": {
    "d": "Sneaker Nike Dunk SB Low inspirée de Blossom des Powerpuff Girls, avec coloris rose dominante et détails caractéristiques de la série. Silhouette basse emblématique de la ligne SB, revisitée avec l'univers pop de la série animée.",
    "t": "2026-12-06T14:14:14+00:00"
+  },
+  "https://dimension-stores.com/products/fd7855-001": {
+   "d": "Sneakers Nike Air Max Plus A Cold Wall Black, silhouette emblématique revisitée en collaboration, avec son design caractéristique et son amorti visible.",
+   "t": "2026-12-12T07:37:19+00:00"
   },
   "https://dimension-stores.com/products/fd7855-002": {
    "d": "Sneakers Nike Air Max Plus A-COLD-WALL Platinum Tint, silhouette emblématique revisité en collaboration avec A-COLD-WALL, featuring la technologie Air Max et un design épuré dans un ton platine.",
@@ -1132,6 +1172,10 @@
   "https://dimension-stores.com/products/h616y50x11-8727": {
    "d": "Veste anagramme en coton sage, silhouette ample, collaboration emblématique avec Paula's Ibiza, pièce iconique de l'univers créatif de Loewe.",
    "t": "2026-12-06T14:17:47+00:00"
+  },
+  "https://dimension-stores.com/products/hj0513-500": {
+   "d": "Dunk SB Low à silhouette classique en cuir perforé, détail signature de la marque pour le modèle Hayley Wilson, pièce emblématique de la collection skate Nike.",
+   "t": "2026-12-12T07:37:32+00:00"
   },
   "https://dimension-stores.com/products/hm6690-100": {
    "d": "La silhouette emblématique de la Nike Air Max 1 revisitée en collaboration avec Jacquemus, présentée dans une coloration Sail and Summit White. Un modèle fusionnant l'héritage technologique de Nike avec l'esthétique minimaliste de la marque française.",
@@ -1420,6 +1464,10 @@
   "https://www.endclothing.com/en-eu/products/mki-linen-wide-leg-shorts-mki-linshort-blk": {
    "d": "Shorts large en lin de la marque MKI, coupe ample avec cordon de serrage. Pièce emblématique du vestiaire streetwear minimaliste de la marque.",
    "t": "2026-12-06T14:13:35+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/mki-uniform-sweat-shorts-mki-unishrts-neutl": {
+   "d": "Shorts de sweat MKI avec coupe droite, en coton mélangé. Pièce emblématique de la marque, incarnant son approche minimaliste et fonctionnelle.",
+   "t": "2026-12-12T07:37:05+00:00"
   },
   "https://www.endclothing.com/en-eu/products/new-balance-abzorb-1890-sneaker-u18907ng": {
    "d": "Sneaker New Balance Abzorb 1890 avec amorti Abzorb, silhouette running rétro. Édition END. proposant un modèle mixte aux lignes épurées.",
