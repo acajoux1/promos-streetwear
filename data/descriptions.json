@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-12T07:36:28+00:00",
+  "derniere_reussite": "2026-12-13T07:59:36+00:00",
   "fournisseur": "Z.ai",
-  "notes": 381,
+  "notes": 393,
   "repli": true
  },
- "_maj": "2026-12-12T07:36:28+00:00",
+ "_maj": "2026-12-13T07:59:36+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -52,6 +52,10 @@
   "https://dimension-stores.com/products/1a9jer": {
    "d": "Sneaker Louis Vuitton Runner Tatic Green, silhouette sportive revisitée en cuir verni vert, signature de la maison dans l'univers lifestyle.",
    "t": "2026-12-06T14:09:13+00:00"
+  },
+  "https://dimension-stores.com/products/1a9jgz-1a9jgu": {
+   "d": "Sneakers en toile denim blanc et bleu avec imprimé monogramme. Silhouette sportive revisitée dans l'héritage de la maison.",
+   "t": "2026-12-13T07:59:38+00:00"
   },
   "https://dimension-stores.com/products/1a9jhb-1a9jhf": {
    "d": "Sneaker Louis Vuitton en cuir gris, silhouette basse avec design minimaliste. Pièce emblématique de la maison, alliant savoir-faire artisanal et esthétique contemporaine.",
@@ -281,6 +285,10 @@
    "d": "Sneakers Dior B30 White en toile blanche avec semelle épaisse, signature du style streetwear de la maison depuis sa réinterprétation des baskets classiques.",
    "t": "2026-12-06T14:09:06+00:00"
   },
+  "https://dimension-stores.com/products/3sn279zrb-h560": {
+   "d": "Sneakers Dior B30 Reflective CD30 en gris bleu clair, silhouette sportive reprise de l'héritage de la marque avec détails réfléchis. Édition limitée disponible chez Dimension Stores.",
+   "t": "2026-12-13T07:59:41+00:00"
+  },
   "https://dimension-stores.com/products/3sn279zrb-h568": {
    "d": "Sneakers Dior B30 Reflective CD30 Blue Grey, silhouette réinterprétée avec détails réfléchis, marquant l'évolution du design iconique de la maison.",
    "t": "2026-12-06T14:13:07+00:00"
@@ -352,6 +360,10 @@
   "https://dimension-stores.com/products/555088-028-575441-028": {
    "d": "La silhouette emblématique de Jordan revisitée avec un design inspiré du panneau cassé de 1985. Cuir premium et détails rétro pour un modèle collector qui rend hommage à l'histoire de la marque.",
    "t": "2026-12-06T14:11:09+00:00"
+  },
+  "https://dimension-stores.com/products/555088-061-575441-061": {
+   "d": "La silhouette iconique de la Jordan 1 Retro High revisitée en cuir noir avec des accents rouge vif, rappelant les origines du basket et l'héritage de la marque.",
+   "t": "2026-12-13T08:01:30+00:00"
   },
   "https://dimension-stores.com/products/555088-063-aq2664-063-575441-063-aq2665-063": {
    "d": "Jordan Air Jordan 1 Retro High OG Patent Bred, silhouette emblématique en cuir verni noir et rouge, détail signature de la Nike Air sur la semelle, réédition respectant l'héritage de la légende du basketball.",
@@ -545,6 +557,10 @@
    "d": "Sneaker hybride Nike x sacai avec double semelle Waffle et design dédoublé. Silhouette distinctive mêlant héritage running et esthétique avant-gardiste.",
    "t": "2026-12-06T14:11:57+00:00"
   },
+  "https://dimension-stores.com/products/bv0073-002": {
+   "d": "Cette sneaker associe une tige en nylon noir à l'esthétique hybride et dédoublée caractéristique des collaborations de la marque. La silhouette joue sur l'accumulation de superpositions pour affirmer une approche graphique de la chaussure basse.",
+   "t": "2026-12-13T08:00:27+00:00"
+  },
   "https://dimension-stores.com/products/bv0073-002-ch-1717": {
    "d": "Sneakers hybrides Nike x sacai avec silhouette dédoublée et semelle Waffle en nylon noir. Collaboration iconique repensant les codes classiques de Nike avec une approche avant-gardiste.",
    "t": "2026-12-06T14:14:19+00:00"
@@ -705,6 +721,10 @@
    "d": "Sneakers Vaporwaffle sacai en collaboration, silhouette déstructurée avec double Swoosh, mélange de couleurs vives. Pièce iconique de la collection sacai x Nike, revisitant les codes de la running.",
    "t": "2026-12-06T14:07:06+00:00"
   },
+  "https://dimension-stores.com/products/cv3044-100-cv3044-100": {
+   "d": "Silhouette montante en cuir texturé aux nuances pastel, cette édition intermédiaire reprend les codes architecturaux de la capitale lombarde. Elle s'inscrit dans la lignée des coloris urbains inspirés par les voyages européens de la marque.",
+   "t": "2026-12-13T08:01:06+00:00"
+  },
   "https://dimension-stores.com/products/cv3524-361": {
    "d": "T-shirt Jordan x Off-White en coton avec logo emblématique. Pièce iconique de la collaboration streetwear, silhouette ajustée pour une coupe moderne.",
    "t": "2026-12-06T14:17:38+00:00"
@@ -801,6 +821,10 @@
    "d": "Sneakers Jordan Air Jordan 6 Retro Travis Scott British Khaki, silhouette emblématique revisité en cuir velouté beige avec détails signature et lacets camo. Collaboration exclusive entre Jordan et Travis Scott, marquant une fusion entre heritage streetwear et design premium.",
    "t": "2026-12-06T14:10:37+00:00"
   },
+  "https://dimension-stores.com/products/dh1347-100": {
+   "d": "Collaboration sacai x CLOT sur base Nike LD Waffle, silhouette fusion double avec détail Kiss of Death en cuir orange vif. Réinterprétation audacieuse de l'héritage Nike par les créateurs japonais et chinois.",
+   "t": "2026-12-13T07:59:46+00:00"
+  },
   "https://dimension-stores.com/products/dh1348-001": {
    "d": "Sneaker Nike Air Max 1 revisitée par Patta avec motif waves et détails dorés. Silhouette iconique de la marque, associée à une collaboration exclusive.",
    "t": "2026-12-06T14:06:54+00:00"
@@ -825,6 +849,10 @@
    "d": "Dunk Low revisitée avec un upper en cuir grainé et un design déstructuré. La silhouette conserve l'essentiel du modèle original tout adoptant une esthétique contemporaine.",
    "t": "2026-12-06T14:18:48+00:00"
   },
+  "https://dimension-stores.com/products/dh4692-001": {
+   "d": "Sneaker Nike Hot Step Air Terra Drake NOCTA Triple Black, silhouette running revisitée avec amorti Air et détails réfléchissants. Collaboration entre Nike et Drake pour la ligne NOCTA, alliant performance et estétique urbaine.",
+   "t": "2026-12-13T07:59:55+00:00"
+  },
   "https://dimension-stores.com/products/dh4692-002": {
    "d": "Sneakers Nike Hot Step Air Terra Drake Nocta, silhouette running inspirée de la culture street, avec amorti Air et détails réfléchissants. Version coloris noir et jaune de la collaboration Nocta.",
    "t": "2026-12-06T14:09:46+00:00"
@@ -840,6 +868,10 @@
   "https://dimension-stores.com/products/dh6927-111-408452-111": {
    "d": "La silhouette emblématique des Air Jordan 4 revisitée en noir militaire, avec son système d' amortissement visible et son design iconique. Cette réédition maintient l'héritage de la Jordan Brand tout en adoptant une estétique sobre et moderne.",
    "t": "2026-12-06T14:06:00+00:00"
+  },
+  "https://dimension-stores.com/products/dh6927-111-408452-111-56482": {
+   "d": "La silhouette emblématique des Air Jordan 4 revisitées dans un noir militaire. Cuir premium et détails rétro fidèles à l'héritage de la Jordan Brand.",
+   "t": "2026-12-13T08:01:50+00:00"
   },
   "https://dimension-stores.com/products/dh6927-111-408452-112": {
    "d": "Sneakers Jordan 4 silhouette haute en cuir avec détails mesh et système Air. Réédition d'un modèle emblématique inspiré de la palette militaire des années 90.",
@@ -993,6 +1025,10 @@
    "d": "La silhouette emblématique de la Jordan 4 revisitée en cuir premium avec un traitement artisanal. Cette édition Craft met en avant un savoir-faire raffiné tout en conservant l'ADN historique de la légende du basket.",
    "t": "2026-12-06T14:17:29+00:00"
   },
+  "https://dimension-stores.com/products/dx5549-400": {
+   "d": "Nike Dunk SB Low Pro Why So Sad? : silhouette skate classique en cuir avec détail de sourire triste. Collaboration emblématique avec le mouvement mental Why So Sad?",
+   "t": "2026-12-13T07:59:48+00:00"
+  },
   "https://dimension-stores.com/products/dx9999-600": {
    "d": "Sneakers Nike Air Humara LX en collaboration Jacquemus, silhouette rétro avec détails en cuir rose vif. Réédition moderne d'un modèle emblématique des années 90.",
    "t": "2026-12-06T14:11:54+00:00"
@@ -1029,6 +1065,10 @@
    "d": "Sneakers Nike Hot Step 2 silhouette basse en cuir synthétique jaune vif, détails réfléchis NOCTA. Collaboration Drake pour la ligne NOCTA, évolution du modèle Hot Step.",
    "t": "2026-12-06T14:09:44+00:00"
   },
+  "https://dimension-stores.com/products/dz7293-800": {
+   "d": "Sneakers Nike Hot Step 2 en collaboration avec Drake sous la ligne NOCTA, silhouette sportive en cuir orange avec détails contrastants. Modèle emblématique de la collection NOCTA, alliant style urbain et héritage Nike.",
+   "t": "2026-12-13T07:59:52+00:00"
+  },
   "https://dimension-stores.com/products/eg6463": {
    "d": "Sneakers Adidas Yeezy Desert BootOil en toile huilée, silhouette montante avec lacets traditionnels. Collaboration emblématique entre Adidas et Kanye West, réinterprétation d'un modèle classique.",
    "t": "2026-12-06T14:08:16+00:00"
@@ -1052,6 +1092,10 @@
   "https://dimension-stores.com/products/fd1437-612-dz5485-612": {
    "d": "Jordan Air Jordan 1 Retro High OG Chicago Lost and Found, silhouette emblématique en cuir blanc et rouge, réédition d'une version découverte dans un entrepôt.",
    "t": "2026-12-06T14:16:01+00:00"
+  },
+  "https://dimension-stores.com/products/fd2562-400": {
+   "d": "Nike Dunk SB Low April Skateboards. Silhouette emblématique avec matière cuir et détail logo, collaboration historique entre Nike et April Skateboards.",
+   "t": "2026-12-13T07:59:43+00:00"
   },
   "https://dimension-stores.com/products/fd2631-600-fz3351-600": {
    "d": "Sneaker Nike Dunk SB Low inspirée de Blossom des Powerpuff Girls, avec coloris rose dominante et détails caractéristiques de la série. Silhouette basse emblématique de la ligne SB, revisitée avec l'univers pop de la série animée.",
@@ -1192,6 +1236,10 @@
   "https://dimension-stores.com/products/hq6979": {
    "d": "Sneakers Adidas Yeezy Boost 700 en cuir rouge vif, silhouette trapue avec amorti Boost et détails réfléchissants. Pièce emblématique de la collaboration Kanye West x Adidas, sortie en 2017.",
    "t": "2026-12-06T14:06:21+00:00"
+  },
+  "https://dimension-stores.com/products/hq7045": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 Carbon Beluga, silhouette emblématique avec boost technologique, upper en primeknit noir et bande latérale signature.",
+   "t": "2026-12-13T08:00:35+00:00"
   },
   "https://dimension-stores.com/products/id4133": {
    "d": "Sandale Yeezy Slide en EVA monochrome, silhouette minimaliste avec texture striée. Pièce emblématique de la collaboration Yeezy, alliant confort et design épuré.",
