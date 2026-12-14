@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-13T07:59:36+00:00",
+  "derniere_reussite": "2026-12-14T08:23:08+00:00",
   "fournisseur": "Z.ai",
-  "notes": 393,
+  "notes": 405,
   "repli": true
  },
- "_maj": "2026-12-13T07:59:36+00:00",
+ "_maj": "2026-12-14T08:23:08+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -133,6 +133,14 @@
    "d": "T-shirt blanc en coton avec logo Celine, coupe ample classique. Pièce emblématique de la griffe, minimaliste et reconnaissable.",
    "t": "2026-12-06T14:10:53+00:00"
   },
+  "https://dimension-stores.com/products/2y753670q-010w": {
+   "d": "Hoodie en coton beige avec dégradé du logo Celine. Silhouette ample, emblématique de l'esthétique minimaliste de la maison.",
+   "t": "2026-12-14T08:23:28+00:00"
+  },
+  "https://dimension-stores.com/products/2y753670q-08gc": {
+   "d": "Hoodie Celine en gris dégradé avec logo imprimé. Silhouette ample, matière coton mélangé, typique de l'esthétique minimaliste de la maison.",
+   "t": "2026-12-14T08:23:31+00:00"
+  },
   "https://dimension-stores.com/products/304292-402": {
    "d": "La Nike SB Dunk Low Diamond Supply Co. propose une silhouette emblématique en cuir premium avec détails contrastants. Cette collaboration historique entre Nike et le magasin new-yorkais incarne l'union du skate et de la mode street.",
    "t": "2026-12-06T14:15:45+00:00"
@@ -204,6 +212,10 @@
   "https://dimension-stores.com/products/3sn231ykd-h960": {
    "d": "Sneakers Dior B22 Black/White, silhouette sportive reprise par la maison, en cuir et nylon technique. Édition signature aux couleurs contrastées, héritière de l'ADN streetwear de la marque.",
    "t": "2026-12-06T14:08:45+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yoy-h065": {
+   "d": "Sneakers Dior B22 en tissu bleu blanc, silhouette sportive revisitée. Marque iconique associant luxe et streetwear avec ce modèle emblématique.",
+   "t": "2026-12-14T08:23:48+00:00"
   },
   "https://dimension-stores.com/products/3sn231yoyo-h065": {
    "d": "Sneakers Dior B22 en toile bleue avec détails tricolores. Silhouette sportive revisitée dans l'héritage de la maison.",
@@ -297,6 +309,10 @@
    "d": "Sneakers Dior B30 Kaki en cuir, silhouette sport réinterprétée avec signature contrastée. Pièce emblématique de la ligne streetwear de la maison.",
    "t": "2026-12-06T14:13:03+00:00"
   },
+  "https://dimension-stores.com/products/3sn279zrf-h900": {
+   "d": "Sneakers Dior B30 Triple Black, silhouette réinterprétée de la B30 classique en cuir noir mat avec détails signature de la marque. Édition exclusive pour Dimension Stores, disponible en tailles 37,5 à 38.",
+   "t": "2026-12-14T08:23:53+00:00"
+  },
   "https://dimension-stores.com/products/3sn279zyk-h882": {
    "d": "Sneakers Dior B30 Silver Dark Grey, silhouette réinterprétée de la basket emblématique avec un upper en cuir gris anthracite et semelle épaisse signature.",
    "t": "2026-12-06T14:13:10+00:00"
@@ -344,6 +360,10 @@
   "https://dimension-stores.com/products/553558-174": {
    "d": "La silhouette basse de la Air Jordan 1 Low Aquatone présente un cuir texturé dans des tons aquatiques, rappelant les premières coloris de la Jordan Brand. Ce modèle réinterprète l'icônaire avec une approche plus décontractée tout en conservant l'ADN de la série.",
    "t": "2026-12-06T14:10:06+00:00"
+  },
+  "https://dimension-stores.com/products/554105-w09o2-4365": {
+   "d": "Sneakers Balenciaga Triple S Bleu Grey en cuir et mesh, silhouette surdimensionnée caractéristique de la collection printemps-été 2017 de Demna Gvasalia.",
+   "t": "2026-12-14T08:23:24+00:00"
   },
   "https://dimension-stores.com/products/554724-078-554725-078-640734-078-640735-078": {
    "d": "La silhouette emblématique Air Jordan 1 revisité en version Mid avec un mélange de cuir et de mesh. La coloris Smoke Grey Anthracite offre une interprétation contemporaine du modèle iconique.",
@@ -396,6 +416,10 @@
   "https://dimension-stores.com/products/605942w05ge1015": {
    "d": "Sneakers Balenciaga Speed Graffiti en toile blanche avec détails noirs et logo emblématique. Silhouette emblématique de la marque revisitée avec une estétique urbale distinctive.",
    "t": "2026-12-06T14:05:51+00:00"
+  },
+  "https://dimension-stores.com/products/612965tlvm23967": {
+   "d": "Veste en cuir noir, silhouette ample caractéristique de la ligne Cities, emblématique de l'esthétique urbaine de Balenciaga.",
+   "t": "2026-12-14T08:23:16+00:00"
   },
   "https://dimension-stores.com/products/617214w2db11013": {
    "d": "Sneakers Balenciaga Speed 2.0 Lace Up Black, silhouette épurée en cuir noir avec lacets techniques. Évolution contemporaine du modèle emblématique de la maison.",
@@ -529,6 +553,18 @@
    "d": "Sneakers Adidas Yeezy Boost 700 Wave Runner, silhouette rétro-futuriste en mesh et cuir, emblème de la collaboration entre Adidas et Kanye West.",
    "t": "2026-12-09T07:52:46+00:00"
   },
+  "https://dimension-stores.com/products/bm513v3y78-001": {
+   "d": "Short en coton noir avec logo monogramme Givenchy. Silhouette droite, emblématique de l'esthétique streetwear de la maison depuis les années 2000.",
+   "t": "2026-12-14T08:24:01+00:00"
+  },
+  "https://dimension-stores.com/products/bm51863yac-326": {
+   "d": "Short en coton vert de Givenchy, coupe droite avec logo brodé sur la jambe. Pièce emblématique de la ligne Archetype, incarnant l'esthétique minimaliste de la marque.",
+   "t": "2026-12-14T08:23:59+00:00"
+  },
+  "https://dimension-stores.com/products/bm51863yac-640": {
+   "d": "Short en coton rouge, coupe droite avec logo brodé. Pièce signature de la ligne streetwear de Givenchy, reconnaissable à son esthétique minimaliste et graphique.",
+   "t": "2026-12-14T08:23:56+00:00"
+  },
   "https://dimension-stores.com/products/bq4629-001-bv7426-001": {
    "d": "Sneakers Nike Air Max Plus OG Piment avec silhouette emblématique et technologie Air visible. Design caractéristique inspiré de la vague et couleurs vibrantes typiques de la fin des années 90.",
    "t": "2026-12-12T07:37:22+00:00"
@@ -656,6 +692,10 @@
   "https://dimension-stores.com/products/ct8527-016-408452-016": {
    "d": "La silhouette iconique Air Jordan 4 revisitée dans une coloration Red Thunder. Cuir et mesh pour ce modèle emblématique de la Jordan Brand, célèbre pour son design innovant et son héritage dans le streetwear.",
    "t": "2026-12-06T14:07:12+00:00"
+  },
+  "https://dimension-stores.com/products/ct8527-100-bq7670-100-dj4699-100-bq7669-100": {
+   "d": "La silhouette iconique de l'Air Jordan 4 revisitée dans un coloris White Oero, avec son mesh respirant et son système d'amorti emblématique. Une réédition fidèle qui perpétue l'héritage du basket-ball dans la culture streetwear.",
+   "t": "2026-12-14T08:23:13+00:00"
   },
   "https://dimension-stores.com/products/ct8527-112-408452-112": {
    "d": "La silhouette iconique des Air Jordan 4 revisitée dans un éclatant Metallic Red. Ce modèle emblématique conserve sa structure distinctive avec un revêtement métallique audacieux, rappelant l'héritage de Jordan dans le streetwear.",
@@ -1077,6 +1117,10 @@
    "d": "Sneakers Adidas Yeezy Boost 700 Salt en nylon et mesh, avec amorti Boost et semaire translucide. Modèle emblématique de la collaboration Kanye West x Adidas, reconnaissable à son design futuriste et sa palette monochrome.",
    "t": "2026-12-06T14:15:54+00:00"
   },
+  "https://dimension-stores.com/products/eg7596": {
+   "d": "Sneakers Adidas Yeezy Boost 700 Analog. Silhouette épurée en mesh et cuir, détails rétro, emblématique de la collaboration avec Kanye West.",
+   "t": "2026-12-14T08:23:10+00:00"
+  },
   "https://dimension-stores.com/products/fb8482-100": {
    "d": "Dunk High en cuir Light Orewood Brown, silhouette iconique revisitée avec une teinte terre cuite. Édition limitée chez Dimension Stores, conservant l'ADN Nike tout en apportant une touche discrète.",
    "t": "2026-12-06T14:18:46+00:00"
@@ -1116,6 +1160,10 @@
   "https://dimension-stores.com/products/fd8777-100": {
    "d": "Sneaker Nike Dunk SB Low Sandy Bodecker, silhouette emblématique revisitée en cuir premium. Détail signature hommage au cofondateur de SB, pièce culte de la skatewear.",
    "t": "2026-12-06T14:07:00+00:00"
+  },
+  "https://dimension-stores.com/products/fm-skrk11-drap-p23": {
+   "d": "Sneakers Lanvin en cuir blanc avec accents fluo jaune. Silhouette distinctive avec semelle épaisse, signature du style contemporain de la maison.",
+   "t": "2026-12-14T08:24:04+00:00"
   },
   "https://dimension-stores.com/products/fm-skrk11-drlx-a2210": {
    "d": "Sneakers Lanvin en cuir noir avec semelle gum. Silhouette classique avec détails de la marque, héritage du savoir-faire français.",
