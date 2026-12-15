@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-14T08:23:08+00:00",
-  "fournisseur": "Z.ai",
-  "notes": 405,
+  "derniere_reussite": "2026-12-15T07:57:31+00:00",
+  "fournisseur": "Gemini",
+  "notes": 417,
   "repli": true
  },
- "_maj": "2026-12-14T08:23:08+00:00",
+ "_maj": "2026-12-15T07:57:31+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -333,6 +333,10 @@
    "d": "Sneakers Dior B30 aux coloris blanc, jaune et vert. Silhouette emblématique revisitée avec des détails contrastants typiques de l'esthétique contemporaine de la maison.",
    "t": "2026-12-07T07:40:27+00:00"
   },
+  "https://dimension-stores.com/products/4e3400-6gw-f0j36": {
+   "d": "Sneaker Prada America's Cap en blanc, silhouette sportive revisitée avec logo caractéristique. Édition récente dans l'héritage de la marque, mêlant héritage et contemporain.",
+   "t": "2026-12-15T07:59:34+00:00"
+  },
   "https://dimension-stores.com/products/500878-drw00-9522": {
    "d": "Sneakers Gucci Rhyton en cuir blanc avec logo contrastant, silhouette rétro emblématique de la marque, pièce iconique réinterprétée dans un coloris sobre.",
    "t": "2026-12-11T07:52:06+00:00"
@@ -541,6 +545,10 @@
    "d": "La Air Jordan 4 Retro Canyon Purple arbore une silhouette emblématique en cuir avec des détails rétro. Cette réinterprétation colorée perpétue l'héritage iconique de la Jordan Brand.",
    "t": "2026-12-06T14:08:26+00:00"
   },
+  "https://dimension-stores.com/products/ar0071-69783": {
+   "d": "Sac à main Alma revisité en toile Monogram Lin, silhouette iconique modernisée avec des lignes épurées. Pièce emblématique de la maison, alliant héritage et fonctionnalité urbaine.",
+   "t": "2026-12-15T07:57:42+00:00"
+  },
   "https://dimension-stores.com/products/at3854-001": {
    "d": "Sneakers Nike Air Max Tailwind 4 silhouette running avec unité Air visible, cuir et mesh noir. Réinterprétation premium de la légère Tailwind des années 90.",
    "t": "2026-12-06T14:18:08+00:00"
@@ -584,6 +592,10 @@
   "https://dimension-stores.com/products/bq6817-008": {
    "d": "Dunk SB Low ACG Terra de Nike, silhouette basse en cuir avec détails terreux. Appartient à la collection ACG (All Conditions Gear) pour un usage polyvalent.",
    "t": "2026-12-08T07:24:08+00:00"
+  },
+  "https://dimension-stores.com/products/bq6817-009": {
+   "d": "Silhouette basse iconique associant cuir texturé et empiècements en suede gris. Cette déclinaison reprend le motif éléphant signature de la collaboration historique entre la marque et le label japonais.",
+   "t": "2026-12-15T07:59:05+00:00"
   },
   "https://dimension-stores.com/products/bq6817-401": {
    "d": "Dunk SB Low à silhouette classique en cuir perforé, inspirée des couleurs du golf. Détail signature Swoosh sur le côté, modèle emblématique de la ligne skate de Nike.",
@@ -668,6 +680,10 @@
   "https://dimension-stores.com/products/cp9654": {
    "d": "Sneakers Adidas Yeezy Boost 350 V2 Zebra. Silhouette emblématique avec matière Primeknit distinctive, motif zebra iconique de la collaboration Kanye West.",
    "t": "2026-12-06T14:07:15+00:00"
+  },
+  "https://dimension-stores.com/products/ct0856-100": {
+   "d": "Dunk Low revisitée par Off-White en cuir vert pin, avec signature Swoosh et bandes rouges. Pièce iconique de la collaboration entre Nike et Virgil Abloh, marquant l'entrée du designer dans l'univers sneaker.",
+   "t": "2026-12-15T07:58:33+00:00"
   },
   "https://dimension-stores.com/products/ct0856-600": {
    "d": "Dunk Low en cuir verni rouge vif, détails de la signature Off-White, emblème de la collaboration entre Nike et Virgil Abloh. Silhouette classique revisitée avec la bride latérale iconique.",
@@ -973,6 +989,10 @@
    "d": "Sneakers Nike NOCTA Glide silhouette basse en maille respirante avec détails réfléchissants. Collaboration entre Nike et Drake, caractéristique de la ligne lifestyle NOCTA.",
    "t": "2026-12-06T14:16:52+00:00"
   },
+  "https://dimension-stores.com/products/dm1602-100-dm1602-129": {
+   "d": "La Dunk Low Off-White Lot 21 associe les codes du terrain et la déconstruction signature de la marque. Cette silhouette basse intègre le système de double laçage caractéristique de la collaboration et le marquage industriel textuel.",
+   "t": "2026-12-15T07:58:19+00:00"
+  },
   "https://dimension-stores.com/products/dm1602-105": {
    "d": "Dunk Low revisitée par Off-White, silhouette emblématique rehaussée de détails signatures comme la bride Swoosh et l'écriture \"AIR\". Pièce iconique de la collaboration entre Nike et Virgil Abloh, représentative de l'esthétique déconstructiviste de la marque.",
    "t": "2026-12-06T14:10:22+00:00"
@@ -1073,6 +1093,10 @@
    "d": "Sneakers Nike Air Humara LX en collaboration Jacquemus, silhouette rétro avec détails en cuir rose vif. Réédition moderne d'un modèle emblématique des années 90.",
    "t": "2026-12-06T14:11:54+00:00"
   },
+  "https://dimension-stores.com/products/dz2523-001": {
+   "d": "Cette silhouette haute revisite le coloris classique avec une empeigne en cuir gris et des empiècements en poney synthétique texturé. Un design emblématique de la marque qui renouvelle les codes de la ligne rétro.",
+   "t": "2026-12-15T08:00:44+00:00"
+  },
   "https://dimension-stores.com/products/dz4137-106": {
    "d": "La Air Jordan 1 Retro Low OG SP Travis Scott Olive propose une silhouette basse en cuir olive avec détails signature de la collaboration. Cette édition limitée incarne le style distinct de Travis Scott au sein de l'héritage Jordan.",
    "t": "2026-12-06T14:14:59+00:00"
@@ -1116,6 +1140,10 @@
   "https://dimension-stores.com/products/eg7487": {
    "d": "Sneakers Adidas Yeezy Boost 700 Salt en nylon et mesh, avec amorti Boost et semaire translucide. Modèle emblématique de la collaboration Kanye West x Adidas, reconnaissable à son design futuriste et sa palette monochrome.",
    "t": "2026-12-06T14:15:54+00:00"
+  },
+  "https://dimension-stores.com/products/eg7491": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 Hyperspace en primeknit avec boost et sem translucide. Modèle emblématique de la collaboration Kanye West, reconnaissable à son design minimaliste.",
+   "t": "2026-12-15T07:59:37+00:00"
   },
   "https://dimension-stores.com/products/eg7596": {
    "d": "Sneakers Adidas Yeezy Boost 700 Analog. Silhouette épurée en mesh et cuir, détails rétro, emblématique de la collaboration avec Kanye West.",
@@ -1201,6 +1229,10 @@
    "d": "La silhouette emblématique de la Jordan 1 revisitée en version CMFT avec Zoom Air pour un confort optimal. Décorée de motifs inspirés du Día De Muertos, cette édition rend hommage à la culture mexicaine tout en restant fidèle à l'héritage de la marque.",
    "t": "2026-12-06T14:12:20+00:00"
   },
+  "https://dimension-stores.com/products/fq8213-001": {
+   "d": "La silhouette iconique de la Jordan 4 revisitée en cuir blanc avec des accents Thunder. Un modèle emblématique du patrimoine Jordan, proposé en taille enfant.",
+   "t": "2026-12-15T07:57:34+00:00"
+  },
   "https://dimension-stores.com/products/fq8213-103-fq8138-103": {
    "d": "La silhouette iconique des Air Jordan 4 revisité dans une teinte oxydée distinctive. Ce coloris rare s'inscrit dans l'exploration chromatique de la Jordan Brand pour ses modèles emblématiques.",
    "t": "2026-12-10T07:58:03+00:00"
@@ -1224,6 +1256,14 @@
   "https://dimension-stores.com/products/fw17j50-blk": {
    "d": "Veste en cuir noir avec broderie Scarface, silhouette classique de la marque. Pièce iconique dans l'histoire de Supreme, réinterprétation d'un motif culte.",
    "t": "2026-12-06T14:07:31+00:00"
+  },
+  "https://dimension-stores.com/products/fz1233-002": {
+   "d": "Dunk SB Low à motif animalier Safari, coloris olympiques. Silhouette emblématique de la ligne skate, cuir et daim, détails rétro.",
+   "t": "2026-12-15T07:57:37+00:00"
+  },
+  "https://dimension-stores.com/products/fz1269": {
+   "d": "Cette sneaker basse adopte une tige en Primeknit texturé aux reflets subtils. La semelle intermédiaire Boost assure l'amorti caractéristique de cette collaboration emblématique.",
+   "t": "2026-12-15T08:00:09+00:00"
   },
   "https://dimension-stores.com/products/fz4811-001": {
    "d": "La silhouette iconique Air Jordan 3 revisitée par A Ma Maniére dans une édition limitée White Cement, conservant son design emblématique avec un twist premium. Cette collaboration exclusive allie héritage Jordan et raffinement streetwear pour une pièce collector.",
@@ -1276,6 +1316,10 @@
   "https://dimension-stores.com/products/hp5425": {
    "d": "Sneakers Adidas Yeezy 700 V3 Mono Safflower, silhouette volumineuse en mesh et Primeknit, détails réfléchis en Safflower, emblématique de la collaboration Kanye West.",
    "t": "2026-12-06T14:16:57+00:00"
+  },
+  "https://dimension-stores.com/products/hp6674": {
+   "d": "Cette silhouette massive associe une base en mesh à des superpositions en suède texturé. Les empiècements colorés soulignent l'esthétique chunky caractéristique de cette collaboration iconique.",
+   "t": "2026-12-15T08:00:41+00:00"
   },
   "https://dimension-stores.com/products/hp7870-hp7872-hp7871": {
    "d": "Sneakers Adidas Yeezy Boost 350 V2 Slate en primeknit avec sem Boost. Modèle iconique de la collaboration Kanye West, reconnaissable à son design minimaliste et son amortissement réactif.",
@@ -1384,6 +1428,10 @@
   "https://dimension-stores.com/products/m91336": {
    "d": "Sac à main Vernis Reade Creme PM de Louis Vuitton. Silhouette rectangulaire en vernis creme, détails métalliques caractéristiques de la ligne marqueraillerie.",
    "t": "2026-12-06T14:16:33+00:00"
+  },
+  "https://dimension-stores.com/products/m91493-75993": {
+   "d": "Sac à main Sherwood PM en vernis Bordeaux, silhouette classique avec poignées courtes et fermature à cliquet. Pièce iconique de la maroquinerie Louis Vuitton, reconnaissable à son vernis brillant et son monogramme discret.",
+   "t": "2026-12-15T07:57:47+00:00"
   },
   "https://dimension-stores.com/products/m91990-m91088": {
    "d": "Sac à main en vernis Monogram avec finition rouge, silhouette classique emblématique de la maison, détail de logo reconnaissable et artisanat de luxe caractéristique.",
