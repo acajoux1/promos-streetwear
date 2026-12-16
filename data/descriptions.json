@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-15T07:57:31+00:00",
+  "derniere_reussite": "2026-12-16T06:56:29+00:00",
   "fournisseur": "Gemini",
-  "notes": 417,
+  "notes": 429,
   "repli": true
  },
- "_maj": "2026-12-15T07:57:31+00:00",
+ "_maj": "2026-12-16T06:56:29+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -21,6 +21,42 @@
    "d": "La silhouette iconique des Gel-Kayano revisitée par JJJJound, avec un mélange de cuir et de mesh dans des tons blancs et bleus. Cette collaboration maintient l'ADN technique d'Asics tout en adoptant une esthétique minimaliste distinctive.",
    "t": "2026-12-06T14:12:05+00:00"
   },
+  "https://dimension-stores.com/products/130bt212030f": {
+   "d": "Jogging stretch en coton élastique, coupe ample et confortable. Pièce signature de la diffusion Fear Of God, incarnant l'esthétique minimaliste et fonctionnelle de la marque.",
+   "t": "2026-12-16T06:59:39+00:00"
+  },
+  "https://dimension-stores.com/products/130bt212030f-454": {
+   "d": "Ce jogging noir Essentials de Fear Of God adopte une coupe ample caractéristique de la marque, en maille confortable. Un essentiel du vestiaire urbain qui confirme l'approche minimaliste du label.",
+   "t": "2026-12-16T07:00:13+00:00"
+  },
+  "https://dimension-stores.com/products/130bt212032f": {
+   "d": "Pantalon de jogging Essentials en coton légrame, coupe ajustée avec élastique à la taille. Pièce iconique de la marque, incarnant l'esthétique minimaliste et fonctionnelle de Fear Of God.",
+   "t": "2026-12-16T06:57:26+00:00"
+  },
+  "https://dimension-stores.com/products/130bt212033f": {
+   "d": "Jogging Essentials en coton grisé, coupe ample caractéristique de la sous-marque Fear Of God. Pièce iconique du vestiaire minimaliste et confortable de la marque.",
+   "t": "2026-12-16T06:57:45+00:00"
+  },
+  "https://dimension-stores.com/products/130bt212173f": {
+   "d": "Pantalon jogging Essentials en coton grisé, coupe ample caractéristique de la ligne Fear Of God, élément basique de la marque aux lignes épurées.",
+   "t": "2026-12-16T06:58:16+00:00"
+  },
+  "https://dimension-stores.com/products/130bt212173f-1": {
+   "d": "Jogging en coton grissâble, coupe relâchée caractéristique de la sous-ligne Essentials de Fear Of God, incarnant l'esthétique minimaliste et confortable de la marque.",
+   "t": "2026-12-16T06:58:11+00:00"
+  },
+  "https://dimension-stores.com/products/130ho242020f": {
+   "d": "Jogging noir Essentials, silhouette ample en coton jersey, logo discret à la jambe. Pièce iconique de la diffusion Fear Of God, héritage du streetwear premium.",
+   "t": "2026-12-16T06:59:14+00:00"
+  },
+  "https://dimension-stores.com/products/130ho242027f": {
+   "d": "Pantalon jogging Essentials en coton grisé, coupe ample signature de la marque. Détails minimalistes typiques de la ligne Fear Of God, héritage du style contemporain.",
+   "t": "2026-12-16T06:58:29+00:00"
+  },
+  "https://dimension-stores.com/products/130ho242028f": {
+   "d": "Jogging en coton gris clair de la gamme Essentials, silhouette droite avec élastique à la taille. Pièce iconique de la marque, reconnaissable par son minimalisme et son confort quotidien.",
+   "t": "2026-12-16T06:58:56+00:00"
+  },
   "https://dimension-stores.com/products/136027-133": {
    "d": "La silhouette iconique Air Jordan 5 revisitée pour les Jeux Olympiques de 2016, en cuir et mesh avec la caractéristique semelle translucide et la lacière élastique. Un hommage au patrimote sportif avec les couleurs emblématiques du drapeau américain.",
    "t": "2026-12-06T14:11:45+00:00"
@@ -32,6 +68,10 @@
   "https://dimension-stores.com/products/14cmpa131a-005694g": {
    "d": "Pantalon cargo CP Company en noir avec coupe Ergonomic Fit. Matière technique typique de la marque, avec multiples poches fonctionnelles.",
    "t": "2026-12-06T14:16:54+00:00"
+  },
+  "https://dimension-stores.com/products/14cmsp017a005086w-439": {
+   "d": "Pantalon de jogging en fleece diagonal orange, silhouette ajustée avec détails techniques caractéristiques de CP Company. Pièce emblématique de la marque, alliant fonctionnalité et design urbain.",
+   "t": "2026-12-16T06:57:20+00:00"
   },
   "https://dimension-stores.com/products/183c432a4462": {
    "d": "Bomber reversible Dior en nylon technique, coupe Oblique. Pièce emblématique de la ligne streetwear, reconnaissable à son motif Oblique discret.",
@@ -1101,6 +1141,10 @@
    "d": "La Air Jordan 1 Retro Low OG SP Travis Scott Olive propose une silhouette basse en cuir olive avec détails signature de la collaboration. Cette édition limitée incarne le style distinct de Travis Scott au sein de l'héritage Jordan.",
    "t": "2026-12-06T14:14:59+00:00"
   },
+  "https://dimension-stores.com/products/dz4137-700": {
+   "d": "Jordan Air Jordan 1 Retro Low OG SP Travis Scott Canary, silhouette basse en cuir avec détails signatures et logo Wings, pièce collector issue de la collaboration avec Travis Scott.",
+   "t": "2026-12-16T06:57:10+00:00"
+  },
   "https://dimension-stores.com/products/dz4507-600": {
    "d": "Sneakers Nike Air Max Plus Bred Reflective, silhouette emblématique avec unité Air visible et détails réfléchis, emblème du design streetwear des années 90.",
    "t": "2026-12-06T14:09:28+00:00"
@@ -1636,6 +1680,10 @@
   "https://www.endclothing.com/en-eu/products/nike-astrograbber-txt-sneaker-ii1248-001": {
    "d": "Sneaker Nike Astrograbber Txt à silhouette rétro, en textile et synthétique, avec détails de renfort. Modèle emblématique de la ligne lifestyle de Nike.",
    "t": "2026-12-06T14:14:06+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/nike-astrograbber-txt-sneaker-ii1248-100": {
+   "d": "Sneaker Nike Astrograbber Txt silhouette running rétro avec mesh respirant et détails réfléchissants, emblème du design technique des années 2000 revisité par END.",
+   "t": "2026-12-16T06:56:53+00:00"
   },
   "https://www.endclothing.com/en-eu/products/puma-speedcat-cow-wns-406141-01": {
    "d": "Sneaker Puma Speedcat Cow Print W pour femme, silhouette sportive avec imprimé vacheté. Édition END. réinterprétation du Speedcat iconique.",
