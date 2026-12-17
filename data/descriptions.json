@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-16T06:56:29+00:00",
-  "fournisseur": "Gemini",
-  "notes": 429,
+  "derniere_reussite": "2026-12-17T06:58:06+00:00",
+  "fournisseur": "Z.ai",
+  "notes": 441,
   "repli": true
  },
- "_maj": "2026-12-16T06:56:29+00:00",
+ "_maj": "2026-12-17T06:58:06+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -20,6 +20,10 @@
   "https://dimension-stores.com/products/1203a961-101": {
    "d": "La silhouette iconique des Gel-Kayano revisitée par JJJJound, avec un mélange de cuir et de mesh dans des tons blancs et bleus. Cette collaboration maintient l'ADN technique d'Asics tout en adoptant une esthétique minimaliste distinctive.",
    "t": "2026-12-06T14:12:05+00:00"
+  },
+  "https://dimension-stores.com/products/130bt212028f": {
+   "d": "Ce jogging taupe signé Essentials conjugue une silhouette ample et une matière polaire confortable, fidèle au minimalisme technique de Fear Of God. Le cordon ton sur ton et la coupe structurée confirment le savoir-faire de la marque pour le vestiaire urbain quotidien.",
+   "t": "2026-12-17T06:59:26+00:00"
   },
   "https://dimension-stores.com/products/130bt212030f": {
    "d": "Jogging stretch en coton élastique, coupe ample et confortable. Pièce signature de la diffusion Fear Of God, incarnant l'esthétique minimaliste et fonctionnelle de la marque.",
@@ -36,6 +40,14 @@
   "https://dimension-stores.com/products/130bt212033f": {
    "d": "Jogging Essentials en coton grisé, coupe ample caractéristique de la sous-marque Fear Of God. Pièce iconique du vestiaire minimaliste et confortable de la marque.",
    "t": "2026-12-16T06:57:45+00:00"
+  },
+  "https://dimension-stores.com/products/130bt212048f-962": {
+   "d": "Jogging en coton stretch de la gamme Essentials, silhouette ample avec coupe décontractée. Pièce signature de la sous-marque Fear Of God, incarnant l'esthétique minimaliste et confortable de la collection.",
+   "t": "2026-12-17T06:59:36+00:00"
+  },
+  "https://dimension-stores.com/products/130bt212170f": {
+   "d": "Ce jogging Essentials signé Fear of God adopte une coupe relaxed en coloris noir stretch limo. La pièce déploie l'esthétique minimaliste et utilitaire emblématique du label californien.",
+   "t": "2026-12-17T06:58:54+00:00"
   },
   "https://dimension-stores.com/products/130bt212173f": {
    "d": "Pantalon jogging Essentials en coton grisé, coupe ample caractéristique de la ligne Fear Of God, élément basique de la marque aux lignes épurées.",
@@ -569,6 +581,10 @@
    "d": "Sneakers Nike Air Max Tailwind 4 avec silhouette emblématique, mesh et cuir blancs, touches Volt et noir. Technologie Air Max visible à l'arrière, héritage des running des années 90.",
    "t": "2026-12-06T14:11:27+00:00"
   },
+  "https://dimension-stores.com/products/aq4211-101": {
+   "d": "Sneaker Nike Air Force 1 Low Travis Scott Sail en cuir blanc, silhouette basse avec logo Swoosh contrasté. Pièce emblématique de la collaboration entre Nike et Travis Scott, réinterprétation moderne du modèle iconique.",
+   "t": "2026-12-17T07:01:00+00:00"
+  },
   "https://dimension-stores.com/products/aq9129-001": {
    "d": "La Air Jordan 4 Retro Frozen Moments arbore une silhouette emblématique en cuir premium avec détails réfléchis, rappelant un moment marquant de l'histoire de Jordan.",
    "t": "2026-12-06T14:12:28+00:00"
@@ -716,6 +732,10 @@
   "https://dimension-stores.com/products/cp9366": {
    "d": "Sneakers Adidas Yeezy Boost 350 V2 en cuir blanc, silhouette emblématique avec boost technologique. Modèle signature de la collaboration Kanye West, réputé pour son confort minimaliste et son design épuré.",
    "t": "2026-12-06T14:06:19+00:00"
+  },
+  "https://dimension-stores.com/products/cp9652-bb6372-gz8655": {
+   "d": "Sneakers Adidas Yeezy Boost 350 V2 en toile noire avec bande rouge contrastante. Silhouette emblématique de la collaboration Kanye West, reconnaissable à son amorti boost et son design minimaliste.",
+   "t": "2026-12-17T06:58:08+00:00"
   },
   "https://dimension-stores.com/products/cp9654": {
    "d": "Sneakers Adidas Yeezy Boost 350 V2 Zebra. Silhouette emblématique avec matière Primeknit distinctive, motif zebra iconique de la collaboration Kanye West.",
@@ -929,6 +949,10 @@
    "d": "Sneakers Nike Air Max 1 avec motif aquatique Patta. Silhouette emblématique revisitée par le collecteur néerlandais.",
    "t": "2026-12-07T07:40:39+00:00"
   },
+  "https://dimension-stores.com/products/dh2684-001": {
+   "d": "Collaboration Nike x sacai revisitant le LD Waffle avec une silhouette dédoublée et une palette monochrome. Mélange de mesh et de nylon, détails de couture asymétriques, emblématique de l'esthétique avant-gardiste des deux marques.",
+   "t": "2026-12-17T06:58:14+00:00"
+  },
   "https://dimension-stores.com/products/dh2684-400": {
    "d": "Sacai et Nike collaborent sur cette silhouette LD Waffle SF, fusionnant design rétro et innovation. Détails déstructurés et coloris bleu nuit caractérisent cette édition limitée.",
    "t": "2026-12-06T14:14:17+00:00"
@@ -1124,6 +1148,10 @@
   "https://dimension-stores.com/products/dv3742-021-dv2262-021": {
    "d": "La silhouette emblématique de la Jordan 4 revisitée en cuir premium avec un traitement artisanal. Cette édition Craft met en avant un savoir-faire raffiné tout en conservant l'ADN historique de la légende du basket.",
    "t": "2026-12-06T14:17:29+00:00"
+  },
+  "https://dimension-stores.com/products/dv5255-200": {
+   "d": "Sneaker Nike Air Force 1 Low collaboration Undefeated en cuir prime rose. Silhouette iconique revisitée avec détail signature de la marque.",
+   "t": "2026-12-17T06:58:22+00:00"
   },
   "https://dimension-stores.com/products/dx5549-400": {
    "d": "Nike Dunk SB Low Pro Why So Sad? : silhouette skate classique en cuir avec détail de sourire triste. Collaboration emblématique avec le mouvement mental Why So Sad?",
@@ -1449,6 +1477,18 @@
    "d": "Cette pièce de maroquinerie adopte une silhouette rigide en forme de coquille, façonnée dans la toile enduite Monogram emblématique de la maison. Son design architectural à double zip structure un volume pensé pour le quotidien, perpétuant l'héritage voyageur de Louis Vuitton.",
    "t": "2026-12-11T07:53:00+00:00"
   },
+  "https://dimension-stores.com/products/m51130": {
+   "d": "Sac à main Alma PM en cuir Monogram Marron. Silhouette iconique avec poignées plates et fermeture à crémaillère, pièce maîtresse de la maroquinerie Louis Vuitton.",
+   "t": "2026-12-17T07:00:26+00:00"
+  },
+  "https://dimension-stores.com/products/m51185-61326": {
+   "d": "Sac à main Monceau 28 en toile Monogram marron, silhouette compacte avec poignées courtes et bandoule amovible. Pièce emblématique de la maroquinerie Louis Vuitton, alliant tradition et fonctionnalité urbaine.",
+   "t": "2026-12-17T07:00:00+00:00"
+  },
+  "https://dimension-stores.com/products/m51185-61327": {
+   "d": "Sac à main Monceau 28 en toile Monogram marron, silhouette compacte avec poignées courtes et bandoule amovible. Pièce emblématique de la maroquinerie Louis Vuitton, alliant fonctionnalité et signature iconique.",
+   "t": "2026-12-17T06:59:40+00:00"
+  },
   "https://dimension-stores.com/products/m51185-77674": {
    "d": "Sac à main Monceau 28 en cuir Monogram marron, silhouette compacte avec poignée plate et bandoule ajustable. Pièce emblématique de la maroquinerie LV, incarnant l'artisanat français depuis 1999.",
    "t": "2026-12-06T14:16:27+00:00"
@@ -1468,6 +1508,10 @@
   "https://dimension-stores.com/products/m52612-61325": {
    "d": "Pochette en cuir Epi noir avec dragonne, silhouette compacte et rigide. Pièce iconique de la maroquinerie LV, alliant élégance intemporelle et fonctionnalité quotidienne.",
    "t": "2026-12-11T07:52:20+00:00"
+  },
+  "https://dimension-stores.com/products/m91334": {
+   "d": "Sac à main Vernis Reade PM en cuir vernis beige, silhouette compacte avec poignées courtes et bandoulière amovible. Pièce emblématique de la ligne maroquinerie, signature du savoir-faire Louis Vuitton.",
+   "t": "2026-12-17T07:00:49+00:00"
   },
   "https://dimension-stores.com/products/m91336": {
    "d": "Sac à main Vernis Reade Creme PM de Louis Vuitton. Silhouette rectangulaire en vernis creme, détails métalliques caractéristiques de la ligne marqueraillerie.",
@@ -1556,6 +1600,10 @@
   "https://dimension-stores.com/products/suedeblcktrainer": {
    "d": "Sneakers en suède noir, silhouette classique Louis Vuitton avec détails signature de la maison. Pièce emblématique de l'histoire du luxe revisitée dans un style urbain intemporel.",
    "t": "2026-12-06T14:07:54+00:00"
+  },
+  "https://dimension-stores.com/products/u9060pb": {
+   "d": "La silhouette New Balance 9060 Mushroom Timberwolf présente un design rétro avec un mélange de mesh et de suédine. Cette version arbore une palette de couleurs terreuses rappelant les forêts nord-américaines.",
+   "t": "2026-12-17T07:00:51+00:00"
   },
   "https://dimension-stores.com/products/visorbbred": {
    "d": "Casquette baseball visor rouge avec logo BB, caractéristique du style sportif minimaliste de Balenciaga. Design épuré typique de la vision créative de Demna Gvasalia.",
