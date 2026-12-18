@@ -2,24 +2,36 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-17T06:58:06+00:00",
-  "fournisseur": "Z.ai",
-  "notes": 441,
+  "derniere_reussite": "2026-12-18T12:31:44+00:00",
+  "fournisseur": "Gemini",
+  "notes": 453,
   "repli": true
  },
- "_maj": "2026-12-17T06:58:06+00:00",
+ "_maj": "2026-12-18T12:31:44+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
    "t": "2026-12-06T14:10:27+00:00"
   },
+  "https://dimension-stores.com/products/05cmkn060a005107a": {
+   "d": "Ce pull beige à col zippé en laine adopte une silhouette ajustée caractéristique des pièces utilitaires de la marque italienne. La manche gauche intègre la lentille optique signature, signature historique du vestiaire fonctionnel de C.P. Company.",
+   "t": "2026-12-18T12:32:20+00:00"
+  },
   "https://dimension-stores.com/products/10808971-69758": {
    "d": "Sac à main Travel Line MM en cuir beige, silhouette classique avec chaîne métallique. Pièce emblématique de la maroquinerie Chanel, alliant fonctionnalité et élégance intemporelle.",
    "t": "2026-12-06T14:12:46+00:00"
   },
+  "https://dimension-stores.com/products/11cmss291a006090s": {
+   "d": "Hoodie en polaire technique avec doublure en mesh diagonal. Pièce emblématique de la marque italienne, fusionnant fonctionnalité et design urbain.",
+   "t": "2026-12-18T12:32:49+00:00"
+  },
   "https://dimension-stores.com/products/1203a961-101": {
    "d": "La silhouette iconique des Gel-Kayano revisitée par JJJJound, avec un mélange de cuir et de mesh dans des tons blancs et bleus. Cette collaboration maintient l'ADN technique d'Asics tout en adoptant une esthétique minimaliste distinctive.",
    "t": "2026-12-06T14:12:05+00:00"
+  },
+  "https://dimension-stores.com/products/12cmss023a005086w": {
+   "d": "Hoodie en molleton diagonal avec capuche ajustable et écusson CP Company. Silhouette épurée typique de l'expertise technique de la marque italienne.",
+   "t": "2026-12-18T12:32:29+00:00"
   },
   "https://dimension-stores.com/products/130bt212028f": {
    "d": "Ce jogging taupe signé Essentials conjugue une silhouette ample et une matière polaire confortable, fidèle au minimalisme technique de Fear Of God. Le cordon ton sur ton et la coupe structurée confirment le savoir-faire de la marque pour le vestiaire urbain quotidien.",
@@ -84,6 +96,14 @@
   "https://dimension-stores.com/products/14cmsp017a005086w-439": {
    "d": "Pantalon de jogging en fleece diagonal orange, silhouette ajustée avec détails techniques caractéristiques de CP Company. Pièce emblématique de la marque, alliant fonctionnalité et design urbain.",
    "t": "2026-12-16T06:57:20+00:00"
+  },
+  "https://dimension-stores.com/products/15cmpa121a006134g": {
+   "d": "Pantalons de coupe régulière en toile technique beige, caractéristiques du style utilitaire de CP Company. Détails fonctionnels typiques de la marque, héritage de son expertise en vêtements techniques.",
+   "t": "2026-12-18T12:33:06+00:00"
+  },
+  "https://dimension-stores.com/products/17cmpa247a005904g674": {
+   "d": "Pantalon Chrome-R de CP Company en nylon technique, coupe ajustée avec ceinture élastique. Pièce emblématique de la marque italienne, reconnaissable à son traitement hydrofuge et son design fonctionnel.",
+   "t": "2026-12-18T12:32:33+00:00"
   },
   "https://dimension-stores.com/products/183c432a4462": {
    "d": "Bomber reversible Dior en nylon technique, coupe Oblique. Pièce emblématique de la ligne streetwear, reconnaissable à son motif Oblique discret.",
@@ -496,6 +516,10 @@
   "https://dimension-stores.com/products/651795-tkvb8-1070": {
    "d": "Ce t-shirt noir adopte une silhouette volontairement usée et une coupe élargie caractéristique des volumes amples de la maison. Les finitions déstructurées et les usures localisées prolongent la recherche de déconstruction qui définit les collections contemporaines de la marque.",
    "t": "2026-12-08T07:23:47+00:00"
+  },
+  "https://dimension-stores.com/products/694767-xkcdf-9145": {
+   "d": "Sweat en maille GG signature de Gucci, silhouette ample avec col montant et manches longues. Pièce iconique revisitée dans une couleur ivoire intemporelle.",
+   "t": "2026-12-18T12:33:18+00:00"
   },
   "https://dimension-stores.com/products/717598-400": {
    "d": "Sneaker Nike Air Max Lunar 1 Deluxe en édition limitée, silhouette sportive avec technologie Air Max et Lunarlon. Détails inspirés du kabutomushi, rare dans l'histoire Nike pour son motif spécifique.",
@@ -1569,6 +1593,10 @@
    "d": "Hoodie en coton noir avec motif Carav Painting, signature graphique d'Off-White. Silhouette ample avec capuche et logo caractéristique.",
    "t": "2026-12-06T14:07:51+00:00"
   },
+  "https://dimension-stores.com/products/ombe001e19e30018": {
+   "d": "Hoodie en coton avec motif camouflage et fermeture éclair. Signature esthétique Off-White entre streetwear et art contemporain.",
+   "t": "2026-12-18T12:32:14+00:00"
+  },
   "https://dimension-stores.com/products/omia065f21lea0010309": {
    "d": "Sneaker haute silhouette Off-Court 3.0 en cuir blanc avec accents orange et gris. Édition FW21 de Virgil Abloh, fusionnant esthétique streetwear et design minimaliste.",
    "t": "2026-12-06T14:10:24+00:00"
@@ -1588,6 +1616,14 @@
   "https://dimension-stores.com/products/s5652ctzq-m928-76017": {
    "d": "Portefeuille en cuir signature Dior avec design caractéristique Saddle Oblique, rappelant l'esthétique emblématique de la maison depuis sa réinterprétation contemporaine.",
    "t": "2026-12-06T14:07:21+00:00"
+  },
+  "https://dimension-stores.com/products/sjn265-r201-q86": {
+   "d": "Silhouette épurée en molleton sombre, ce sweat à capuche Prada prolonge l'esthétique minimaliste de la maison milanaise. Les finitions sobres et la coupe structurée affirment un vestiaire urbain intemporel.",
+   "t": "2026-12-18T12:31:56+00:00"
+  },
+  "https://dimension-stores.com/products/sjp294-r201-q86": {
+   "d": "Jogging en coton noir avec coupe ajustée, signature minimaliste Prada. Élément emblématique de l'esthétique sportswear luxueux de la maison.",
+   "t": "2026-12-18T12:31:51+00:00"
   },
   "https://dimension-stores.com/products/ss16t29": {
    "d": "Tee gris à manches courtes avec impression Morrissey. Silhouette classique en coton, pièce iconique de la streetwear culturelle depuis les années 90.",
@@ -1656,6 +1692,10 @@
   "https://www.endclothing.com/en-eu/products/club-1984-sl-athletics-t-shirt-sl-athletics-t-gry": {
    "d": "T-shirt en coton de la ligne Athletics de Club 1984, coupe Slim fit avec logo brodé sur la poitrine. Pièce signature de la marque, représentative de son héritage sportif rétro.",
    "t": "2026-12-06T14:15:13+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/cole-buxton-contrast-tape-track-jacket-ss25cttj300-050": {
+   "d": "Bomber Cole Buxton en nylon avec contraste de rubans, silhouette classique revisitée. Pièce signature de la marque, alliant héritage streetwear et détails contemporains.",
+   "t": "2026-12-18T12:32:43+00:00"
   },
   "https://www.endclothing.com/en-eu/products/cole-buxton-glitter-piped-track-pant-ss25gptp230-000": {
    "d": "Pantalon jogging Cole Buxton avec effet glitter sur les coutures, en coton élastique. Silhouette ample typique de la marque, entre sportswear et streetwear décontracté.",
@@ -1749,6 +1789,10 @@
    "d": "Pantalon cargo en fleece SKIMS, silhouette ample avec poches latérales. Évolution du style décontracté de la marque vers des pièces fonctionnelles et confortables.",
    "t": "2026-12-06T14:14:33+00:00"
   },
+  "https://www.footshop.fr/fr/autres-accessoires/430381-calvin-klein-coated-phone-lanyard-black.html": {
+   "d": "Ce cordon porte-téléphone Calvin Klein enduit affiche une silhouette technique en noir uni. Un accessoire fonctionnel qui prolonge l'esthétique minimaliste de la marque.",
+   "t": "2026-12-18T12:33:24+00:00"
+  },
   "https://www.footshop.fr/fr/autres-accessoires/87541-footshop-christmas-wrapping-paper.html": {
    "d": "Papier cadeau de Noël rouge, emballage universel typique des éditions festives de Footshop, rappelant les créations limitées de la marque.",
    "t": "2026-12-08T07:23:26+00:00"
@@ -1764,6 +1808,10 @@
   "https://www.footshop.fr/fr/chaussures-et-baskets-femme/370018-nike-w-air-max-sndr-hyper-violet-black-white-hydrangeas.html": {
    "d": "Modèle Nike W Air Max Sndr avec silhouette basse, matière synthétique mixte. Détails Hyper Violet et Hydrangeas, évolution de la ligne Air Max chez Nike.",
    "t": "2026-12-09T07:51:37+00:00"
+  },
+  "https://www.footshop.fr/fr/damske-sukne/410068-carhartt-wip-w-emery-skirt-black-chalk-wash.html": {
+   "d": "Cette jupe longue Carhartt WIP arbore une silhouette utilitaire adoucie par un délavage spécifique. Elle perpétue l'héritage workwear de la marque à travers une toile robuste et une construction fonctionnelle.",
+   "t": "2026-12-18T12:33:26+00:00"
   },
   "https://www.footshop.fr/fr/shorts-femme/411766-the-north-face-fabric-mix-pants-ap-white-dune.html": {
    "d": "Pantalons en mélange de tissus avec coupe droite et élastique à la taille. Style minimaliste inspiré de l'équipement de montagne, dans les tons blanc et sable.",
