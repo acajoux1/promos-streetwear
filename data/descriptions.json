@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-18T12:31:44+00:00",
-  "fournisseur": "Gemini",
-  "notes": 453,
+  "derniere_reussite": "2026-12-19T11:54:33+00:00",
+  "fournisseur": "Z.ai",
+  "notes": 465,
   "repli": true
  },
- "_maj": "2026-12-18T12:31:44+00:00",
+ "_maj": "2026-12-19T11:54:33+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -16,6 +16,10 @@
   "https://dimension-stores.com/products/05cmkn060a005107a": {
    "d": "Ce pull beige à col zippé en laine adopte une silhouette ajustée caractéristique des pièces utilitaires de la marque italienne. La manche gauche intègre la lentille optique signature, signature historique du vestiaire fonctionnel de C.P. Company.",
    "t": "2026-12-18T12:32:20+00:00"
+  },
+  "https://dimension-stores.com/products/07cmkn212a005504a": {
+   "d": "Sweater en laine mérinos col rond, signature technique de CP Company. Silhouette épurée héritée de l'héritage outdoor de la marque.",
+   "t": "2026-12-19T11:56:31+00:00"
   },
   "https://dimension-stores.com/products/10808971-69758": {
    "d": "Sac à main Travel Line MM en cuir beige, silhouette classique avec chaîne métallique. Pièce emblématique de la maroquinerie Chanel, alliant fonctionnalité et élégance intemporelle.",
@@ -69,6 +73,10 @@
    "d": "Jogging en coton grissâble, coupe relâchée caractéristique de la sous-ligne Essentials de Fear Of God, incarnant l'esthétique minimaliste et confortable de la marque.",
    "t": "2026-12-16T06:58:11+00:00"
   },
+  "https://dimension-stores.com/products/130bt212173f-2": {
+   "d": "Jogging Essentials en coton grisé, coupe relâchée caractéristique de la sous-marque Fear Of God, minimalisme signature de la marque américaine.",
+   "t": "2026-12-19T11:56:49+00:00"
+  },
   "https://dimension-stores.com/products/130ho242020f": {
    "d": "Jogging noir Essentials, silhouette ample en coton jersey, logo discret à la jambe. Pièce iconique de la diffusion Fear Of God, héritage du streetwear premium.",
    "t": "2026-12-16T06:59:14+00:00"
@@ -84,6 +92,10 @@
   "https://dimension-stores.com/products/136027-133": {
    "d": "La silhouette iconique Air Jordan 5 revisitée pour les Jeux Olympiques de 2016, en cuir et mesh avec la caractéristique semelle translucide et la lacière élastique. Un hommage au patrimote sportif avec les couleurs emblématiques du drapeau américain.",
    "t": "2026-12-06T14:11:45+00:00"
+  },
+  "https://dimension-stores.com/products/13cmss082a005086w": {
+   "d": "Hoodie en molleton diagonal CP Company avec capuche intégrale et écusson. Pièce emblématique de la marque italienne, reconnaissable à son traitement technique et son design fonctionnel.",
+   "t": "2026-12-19T11:56:17+00:00"
   },
   "https://dimension-stores.com/products/1431871-68066": {
    "d": "Pochette en cuir bordeaux de Cartier, silhouette compacte avec détails métalliques emblématiques. Pièce iconique de la maroquinerie française, alliant savoir-faire artisanal et élégance intemporelle.",
@@ -240,6 +252,10 @@
   "https://dimension-stores.com/products/3sn231yap-h963": {
    "d": "Sneakers Dior B22 Black Red, silhouette emblématique du luxe revisité, cuir noir et détails rouges signature de la maison.",
    "t": "2026-12-06T14:06:30+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231ydo-h065": {
+   "d": "Sneakers Dior B22 Blue Gold en cuir blanc avec détails dorés. Silhouette sportswear réinterprétée par la maison française.",
+   "t": "2026-12-19T11:54:50+00:00"
   },
   "https://dimension-stores.com/products/3sn231yee-h969": {
    "d": "Sneakers Dior B22 Black Grey, silhouette sportive en cuir et mesh, détails contrastés typiques de l'esthétique contemporaine de la maison.",
@@ -597,6 +613,10 @@
    "d": "Sneakers Nike Air Force 1 Low en collaboration Off-White, silhouette classique en cuir noir et blanc avec détails caractéristiques de la marque. Pièce iconique revisitée par Virgil Abloh, marquant l'histoire du streetwear contemporain.",
    "t": "2026-12-06T14:07:57+00:00"
   },
+  "https://dimension-stores.com/products/ao4606-700": {
+   "d": "Sneaker basse en cuir blanc avec détails gris, silhouette emblématique revisitée par Off-White, icône streetwear depuis 1982.",
+   "t": "2026-12-19T11:56:54+00:00"
+  },
   "https://dimension-stores.com/products/aq0818-148": {
    "d": "La silhouette iconique de la Jordan 1 Retro High revisitée par Off-White dans un bleu universitaire distinctif. Ce modèle fusionne l'héritage du basket avec l'esthétique avant-gardiste de la marque italienne.",
    "t": "2026-12-06T14:06:27+00:00"
@@ -604,6 +624,10 @@
   "https://dimension-stores.com/products/aq2567-100": {
    "d": "Sneakers Nike Air Max Tailwind 4 avec silhouette emblématique, mesh et cuir blancs, touches Volt et noir. Technologie Air Max visible à l'arrière, héritage des running des années 90.",
    "t": "2026-12-06T14:11:27+00:00"
+  },
+  "https://dimension-stores.com/products/aq4211-100": {
+   "d": "Sneaker emblématique revisitée par Travis Scott, silhouette haute en cuir souple avec détails signature et semaire Air. Pièce culte de la collaboration entre Nike et l'artiste texan.",
+   "t": "2026-12-19T11:57:02+00:00"
   },
   "https://dimension-stores.com/products/aq4211-101": {
    "d": "Sneaker Nike Air Force 1 Low Travis Scott Sail en cuir blanc, silhouette basse avec logo Swoosh contrasté. Pièce emblématique de la collaboration entre Nike et Travis Scott, réinterprétation moderne du modèle iconique.",
@@ -1429,6 +1453,10 @@
    "d": "Sneakers Adidas Yeezy Boost 350 V2 Carbon Beluga, silhouette emblématique avec boost technologique, upper en primeknit noir et bande latérale signature.",
    "t": "2026-12-13T08:00:35+00:00"
   },
+  "https://dimension-stores.com/products/hv0823-100": {
+   "d": "Sneakers Jordan 4 en cuir bleu nuit avec inserts mesh. Silhouette emblématique revisitée, détail lacets translucides et semelle amortie.",
+   "t": "2026-12-19T11:55:15+00:00"
+  },
   "https://dimension-stores.com/products/id4133": {
    "d": "Sandale Yeezy Slide en EVA monochrome, silhouette minimaliste avec texture striée. Pièce emblématique de la collaboration Yeezy, alliant confort et design épuré.",
    "t": "2026-12-06T14:17:03+00:00"
@@ -1797,6 +1825,14 @@
    "d": "Papier cadeau de Noël rouge, emballage universel typique des éditions festives de Footshop, rappelant les créations limitées de la marque.",
    "t": "2026-12-08T07:23:26+00:00"
   },
+  "https://www.footshop.fr/fr/casquettes/446287-puma-x-skepta-cap-puma-white.html": {
+   "d": "Casquette PUMA x SKEPTA en blanc, silhouette classique avec logo brodé sur la face avant. Collaboration entre PUMA et le rappeur SKEPTA, représentative de l'engagement de la marque dans le streetwear.",
+   "t": "2026-12-19T11:55:53+00:00"
+  },
+  "https://www.footshop.fr/fr/casquettes/492286-rhude-souvenir-logo-hat-black-white-multi.html": {
+   "d": "Casquette Rhude Souvenir Logo à logo contrasté, en coton structuré. Pièce emblématique de l'estétique streetwear de la marque, reconnaissable à son logo signature.",
+   "t": "2026-12-19T11:56:09+00:00"
+  },
   "https://www.footshop.fr/fr/chaussettes/52153-champion-stripe-sport-socks-black.html": {
    "d": "Chaussettes sport Champion à rayures noires, en coton stretch. Silhouette classique avec logo brodé, fidèle à l'héritage sportwear de la marque.",
    "t": "2026-12-06T14:12:43+00:00"
@@ -1804,6 +1840,10 @@
   "https://www.footshop.fr/fr/chaussettes/52164-champion-premium-socks-grey.html": {
    "d": "Chaussettes Champion en coton premium, modèle classique gris. Silhouette basique avec logo brodé, emblématique de l'héritage sportif de la marque.",
    "t": "2026-12-06T14:12:41+00:00"
+  },
+  "https://www.footshop.fr/fr/chaussures-et-baskets-femme/369931-nike-w-air-max-sndr-white-black.html": {
+   "d": "Sneaker Nike silhouette Air Max avec emblème visible. Cuir et mesh blancs avec détails noirs, design emblématique de la technologie amortie.",
+   "t": "2026-12-19T11:55:42+00:00"
   },
   "https://www.footshop.fr/fr/chaussures-et-baskets-femme/370018-nike-w-air-max-sndr-hyper-violet-black-white-hydrangeas.html": {
    "d": "Modèle Nike W Air Max Sndr avec silhouette basse, matière synthétique mixte. Détails Hyper Violet et Hydrangeas, évolution de la ligne Air Max chez Nike.",
@@ -1816,6 +1856,14 @@
   "https://www.footshop.fr/fr/shorts-femme/411766-the-north-face-fabric-mix-pants-ap-white-dune.html": {
    "d": "Pantalons en mélange de tissus avec coupe droite et élastique à la taille. Style minimaliste inspiré de l'équipement de montagne, dans les tons blanc et sable.",
    "t": "2026-12-09T07:51:48+00:00"
+  },
+  "https://www.footshop.fr/fr/shorts-homme/483685-heliot-emil-phalerae-swimshorts-light-grey.html": {
+   "d": "Short de bain en coton grisé avec ceinture élastique. Pièce iconique de la marque danoise, revisitée dans une version légère et minimaliste.",
+   "t": "2026-12-19T11:55:36+00:00"
+  },
+  "https://www.footshop.fr/fr/sweats-a-capuche-homme/365113-ftshp-rftw-hoodie-unisex-blue.html": {
+   "d": "Hoodie en coton de coupe ample avec capuche ajustable. Pièce signature de FTSHP, réinterprétation du style RFTW dans une teinte bleue unisexe.",
+   "t": "2026-12-19T11:55:29+00:00"
   },
   "https://www.footshop.fr/fr/t-shirts/354793-ftshp-x-spiritual-gangster-t-shirt-unisex-dark-prism.html": {
    "d": "Tissu coton épais pour ce tee UNISEX à coupe ample. Logo Spiritual Gangster imprimé en contraste, collaboration typique de l'esthétique FTSHP.",
