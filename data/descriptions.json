@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-19T11:54:33+00:00",
+  "derniere_reussite": "2026-12-20T12:00:01+00:00",
   "fournisseur": "Z.ai",
-  "notes": 465,
+  "notes": 477,
   "repli": true
  },
- "_maj": "2026-12-19T11:54:33+00:00",
+ "_maj": "2026-12-20T12:00:01+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -537,6 +537,10 @@
    "d": "Sweat en maille GG signature de Gucci, silhouette ample avec col montant et manches longues. Pièce iconique revisitée dans une couleur ivoire intemporelle.",
    "t": "2026-12-18T12:33:18+00:00"
   },
+  "https://dimension-stores.com/products/6ed4605": {
+   "d": "Ce sac à bandoulière Cartier Must en cuir bordeaux structure une silhouette classique rehaussée de ferrures dorées. Cette pièce de maroquinerie perpétue l'élégance intemporelle de la maison à travers ses codes épurés et sa noblesse de texture.",
+   "t": "2026-12-20T12:00:32+00:00"
+  },
   "https://dimension-stores.com/products/717598-400": {
    "d": "Sneaker Nike Air Max Lunar 1 Deluxe en édition limitée, silhouette sportive avec technologie Air Max et Lunarlon. Détails inspirés du kabutomushi, rare dans l'histoire Nike pour son motif spécifique.",
    "t": "2026-12-08T07:24:01+00:00"
@@ -557,6 +561,10 @@
    "d": "Tissu coton noir avec pochoir de campagne politique. Silhouette ample, signature du style déconstructiviste de Balenciaga depuis les années 2000.",
    "t": "2026-12-06T14:08:34+00:00"
   },
+  "https://dimension-stores.com/products/781565484v0080": {
+   "d": "Débardeur en coton avec broderie du logo rose, typique de l'esthétique technique de Stone Island. Silhouette épurée héritée de l'ADN streetwear de la marque.",
+   "t": "2026-12-20T12:01:41+00:00"
+  },
   "https://dimension-stores.com/products/819139-205": {
    "d": "La silhouette emblématique des Air Jordan 4 revisitée en cuir ginger wheat, conservant son système d'amortissement emblématique et ses oeillets caractéristiques pour une touche rétro moderne.",
    "t": "2026-12-10T07:58:13+00:00"
@@ -576,6 +584,10 @@
   "https://dimension-stores.com/products/aa3830-002": {
    "d": "Sneakers Nike Air Presto en collaboration Off-White, silhouette emblématique avec empiècements noirs et détails caractéristiques de la marque.",
    "t": "2026-12-06T14:14:04+00:00"
+  },
+  "https://dimension-stores.com/products/aa3830-100": {
+   "d": "Cette sneaker basse de Nike signe la rencontre iconique entre l'amorti technique et le design déconstruit de Virgil Abloh. La structure en mesh blanc s'habille de surpiqûres apparentes et de touches industrielles qui marquent l'histoire récente du label.",
+   "t": "2026-12-20T12:01:19+00:00"
   },
   "https://dimension-stores.com/products/aa3832-001": {
    "d": "Sneaker Blazer Mid en cuir blanc avec détails noirs et semireversibles, signature de la collaboration entre Nike et Off-White.",
@@ -753,6 +765,10 @@
    "d": "La Air Jordan 1 Retro High OG Defiant SB NYC to Paris présente une silhouette emblématique en cuir premium avec un détail contrasté rendant hommage à la culture skate new-yorkaise et parisienne, pièce iconique de l'histoire Jordan Brand.",
    "t": "2026-12-06T14:16:04+00:00"
   },
+  "https://dimension-stores.com/products/celine72323": {
+   "d": "Pochette Céline Macadam en cuir marron, silhouette compacte avec détails minimalistes. Pièce emblématique de la maroquinerie Céline, incarnant l'élégance discrète de la maison.",
+   "t": "2026-12-20T12:00:41+00:00"
+  },
   "https://dimension-stores.com/products/cj0546-100": {
    "d": "Sneakers Nike Shox TL en collaboration Comme des Garçons, silhouette emblématique avec amorti Shox visible, édition blanche exclusive pour Dimension Stores.",
    "t": "2026-12-06T14:07:28+00:00"
@@ -776,6 +792,10 @@
   "https://dimension-stores.com/products/cn1084-200-cn1085-200-cq3565-200-cq3567-200": {
    "d": "Silhouette emblématique revisitée par Travis Scott avec un coloris olive. Détails signature et construction premium dans l'héritage Jordan.",
    "t": "2026-12-06T14:18:43+00:00"
+  },
+  "https://dimension-stores.com/products/cn4504-100": {
+   "d": "Dunk SB Low Parra par Nike, silhouette emblématique revisitée avec son motif graphique caractéristique en cuir et suède, pièce maîtresse de la collaboration entre le skateur et artiste Parra.",
+   "t": "2026-12-20T12:01:26+00:00"
   },
   "https://dimension-stores.com/products/cp9366": {
    "d": "Sneakers Adidas Yeezy Boost 350 V2 en cuir blanc, silhouette emblématique avec boost technologique. Modèle signature de la collaboration Kanye West, réputé pour son confort minimaliste et son design épuré.",
@@ -948,6 +968,10 @@
   "https://dimension-stores.com/products/dc9533-800": {
    "d": "La silhouette emblématique de la Jordan 4 revisitée par Union en teinte guave glaciale, conservant sa structure distinctive et son amorti Air. Cette collaboration fusionne l'héritage du basket-ball avec une esthétique contemporaine minimaliste.",
    "t": "2026-12-06T14:18:38+00:00"
+  },
+  "https://dimension-stores.com/products/dd1391-103": {
+   "d": "Dunk Low silhouette classique en cuir grisé, détail minimaliste caractéristique de la ligne Nike SB. Réinterprétation sobre d'un emblème du streetwear depuis les années 80.",
+   "t": "2026-12-20T12:01:23+00:00"
   },
   "https://dimension-stores.com/products/dd1391-700-cw1590-700-cw1588-700-cw1589-700": {
    "d": "Dunk Low rehaussée de satin bleu universitaire, hommage à Michigan State. Silhouette classique revisitée avec un matériau inédit pour la ligne, conservant l'ADN Nike.",
@@ -1417,6 +1441,10 @@
    "d": "Sneakers Reebok Question Mid en collaboration avec Maison Margiela, silhouette haute en cuir avec détails signature. Édition limitée revisitant le modèle iconique de 1996.",
    "t": "2026-12-06T14:08:05+00:00"
   },
+  "https://dimension-stores.com/products/gz8668": {
+   "d": "Sneakers Adidas Yeezy Boost 380 Calglo en mesh et Primeknit, silhouette surélevée avec amorti Boost. Modèle récent de la collaboration Kanye West, disponible en taille 38 2/3.",
+   "t": "2026-12-20T12:01:49+00:00"
+  },
   "https://dimension-stores.com/products/h526y27x46-1100-030": {
    "d": "Pantalon de jogging en coton noir avec logo brodé sur la jambe. Silhouette ample, emblématique de l'esthétique contemporaine de Loewe.",
    "t": "2026-12-06T14:17:44+00:00"
@@ -1545,6 +1573,10 @@
    "d": "Sac à main Monceau 28 en cuir Monogram marron, silhouette compacte avec poignée plate et bandoule ajustable. Pièce emblématique de la maroquinerie LV, incarnant l'artisanat français depuis 1999.",
    "t": "2026-12-06T14:16:27+00:00"
   },
+  "https://dimension-stores.com/products/m51827": {
+   "d": "La pochette Compiègne 28 de Louis Vuitton arbore la toile enduite Monogram et une structure rigide caractéristique de la maroquinerie de voyage de la maison. Ses soufflets et sa poche plaquée extérieure affirment l'héritage utilitaire et intemporel du malletier parisien.",
+   "t": "2026-12-20T12:01:28+00:00"
+  },
   "https://dimension-stores.com/products/m52122-60397": {
    "d": "Sac à main Monceau 28 en cuir Epi noir, silhouette compacte avec poignées plates et fermature à cliquet emblématique. Pièce iconique de la maroquinerie Louis Vuitton, réinterprétation moderne du modèle historique des années 2000.",
    "t": "2026-12-11T07:52:28+00:00"
@@ -1560,6 +1592,10 @@
   "https://dimension-stores.com/products/m52612-61325": {
    "d": "Pochette en cuir Epi noir avec dragonne, silhouette compacte et rigide. Pièce iconique de la maroquinerie LV, alliant élégance intemporelle et fonctionnalité quotidienne.",
    "t": "2026-12-11T07:52:20+00:00"
+  },
+  "https://dimension-stores.com/products/m61725": {
+   "d": "Portefeuille Monogram en cuir marron avec motif iconique, format compact pratique pour le quotidien. Pièce emblématique de la maroquinerie LV, alliant fonctionnalité et signature esthétique reconnaissable.",
+   "t": "2026-12-20T12:01:17+00:00"
   },
   "https://dimension-stores.com/products/m91334": {
    "d": "Sac à main Vernis Reade PM en cuir vernis beige, silhouette compacte avec poignées courtes et bandoulière amovible. Pièce emblématique de la ligne maroquinerie, signature du savoir-faire Louis Vuitton.",
@@ -1729,6 +1765,10 @@
    "d": "Pantalon jogging Cole Buxton avec effet glitter sur les coutures, en coton élastique. Silhouette ample typique de la marque, entre sportswear et streetwear décontracté.",
    "t": "2026-12-06T14:12:48+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/converse-chuck-70-canvas-ltd-sneaker-a18970c": {
+   "d": "Silhouette montante en toile épaisse dotée de surpiqûres renforcées et d'une semelle vulcanisée vieillie. Cette réédition fidèle aux archives prolonge l'héritage intemporel de la marque sur les parquets et l'asphalte.",
+   "t": "2026-12-20T12:01:13+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/dime-classic-dimecraft-hoodie-dimeho2549ash": {
    "d": "Hoodie en coton épais, coupe ajustée emblématique de Dime, avec logo brodé discret. Pièce signature de la marque, réinterprétation moderne d'un classique streetwear.",
    "t": "2026-12-11T07:52:00+00:00"
@@ -1868,6 +1908,14 @@
   "https://www.footshop.fr/fr/t-shirts/354793-ftshp-x-spiritual-gangster-t-shirt-unisex-dark-prism.html": {
    "d": "Tissu coton épais pour ce tee UNISEX à coupe ample. Logo Spiritual Gangster imprimé en contraste, collaboration typique de l'esthétique FTSHP.",
    "t": "2026-12-09T07:51:31+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-247-regular-work-pant-desert-sand": {
+   "d": "Pantalon de travail Dickies en coton, coupe droite 247. Référence iconique de la marque, disponible en coloris sable désert.",
+   "t": "2026-12-20T12:01:56+00:00"
+  },
+  "https://www.starcowparis.com/products/levis-501-original-basil-barton": {
+   "d": "Jean 501 Original Levi's coupe droite en denim brut, emblème historique de la marque avec ses rivets en cuir et ourlet brut. Basil Barton édition limitée pour Starcow Paris, fidèle à l'héritage workwear américain.",
+   "t": "2026-12-20T12:02:05+00:00"
   }
  }
 }
