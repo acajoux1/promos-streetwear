@@ -3,10 +3,11 @@
  "connue": false,
  "contrat": {
   "Gemini": true,
-  "Groq": true
+  "Groq": true,
+  "Z.ai": true
  },
- "degrade": true,
- "detail": "Z.ai (The read operation timed out)",
+ "degrade": false,
+ "detail": "",
  "durees": {
   "Gemini": [
    4.11,
@@ -31,7 +32,8 @@
    0.65,
    0.8,
    0.57,
-   14.24
+   14.24,
+   1.96
   ],
   "Groq": [
    0.56,
@@ -52,7 +54,8 @@
    0.39,
    0.21,
    0.26,
-   0.2
+   0.2,
+   0.22
   ],
   "Z.ai": [
    0.58,
@@ -77,22 +80,22 @@
    16.24,
    10.86,
    14.25,
-   30.46
+   30.46,
+   5.73
   ]
  },
  "fournisseur": "",
- "muets": [
-  "Z.ai"
- ],
+ "muets": [],
  "panne": false,
  "panne_depuis": null,
- "quand": "2026-12-20T10:41:38+00:00",
+ "quand": "2026-12-21T12:47:58+00:00",
  "repli": true,
  "repondants": [
+  "Z.ai",
   "Gemini",
   "Groq"
  ],
- "suites_degrade": 1,
+ "suites_degrade": 0,
  "suites_panne": 0,
  "total": 3
 }
