@@ -1,13 +1,13 @@
 {
  "_etat": {
-  "couverture_top": 1.0,
+  "couverture_top": 0.943,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-20T12:00:01+00:00",
+  "derniere_reussite": "2026-12-21T14:57:35+00:00",
   "fournisseur": "Z.ai",
-  "notes": 477,
+  "notes": 489,
   "repli": true
  },
- "_maj": "2026-12-20T12:00:01+00:00",
+ "_maj": "2026-12-21T14:57:35+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -24,6 +24,10 @@
   "https://dimension-stores.com/products/10808971-69758": {
    "d": "Sac à main Travel Line MM en cuir beige, silhouette classique avec chaîne métallique. Pièce emblématique de la maroquinerie Chanel, alliant fonctionnalité et élégance intemporelle.",
    "t": "2026-12-06T14:12:46+00:00"
+  },
+  "https://dimension-stores.com/products/10b683bel-27ed": {
+   "d": "Ce porte-cartes zippé adopte une silhouette compacte en cuir grainé rouge profond. Il met en valeur le savoir-faire maroquinier de la maison à travers un format fonctionnel pensé pour le quotidien.",
+   "t": "2026-12-21T14:58:55+00:00"
   },
   "https://dimension-stores.com/products/11cmss291a006090s": {
    "d": "Hoodie en polaire technique avec doublure en mesh diagonal. Pièce emblématique de la marque italienne, fusionnant fonctionnalité et design urbain.",
@@ -112,6 +116,10 @@
   "https://dimension-stores.com/products/15cmpa121a006134g": {
    "d": "Pantalons de coupe régulière en toile technique beige, caractéristiques du style utilitaire de CP Company. Détails fonctionnels typiques de la marque, héritage de son expertise en vêtements techniques.",
    "t": "2026-12-18T12:33:06+00:00"
+  },
+  "https://dimension-stores.com/products/175840": {
+   "d": "Ce portefeuille Celine en cuir embossé du monogramme de la maison allie structure rigide et sobriété intemporelle. Une pièce de maroquinerie fonctionnelle qui prolonge l'héritage sellier de la marque.",
+   "t": "2026-12-21T14:57:50+00:00"
   },
   "https://dimension-stores.com/products/17cmpa247a005904g674": {
    "d": "Pantalon Chrome-R de CP Company en nylon technique, coupe ajustée avec ceinture élastique. Pièce emblématique de la marque italienne, reconnaissable à son traitement hydrofuge et son design fonctionnel.",
@@ -505,6 +513,14 @@
    "d": "Pantalons en denim blanc, coupe slim signature Dior. Collaboration avec Hylton Nel pour une édition limitée, reprenant l'ADN tailleur de la maison.",
    "t": "2026-12-06T14:11:47+00:00"
   },
+  "https://dimension-stores.com/products/5m0506-qi9-f0770": {
+   "d": "Ce portefeuille en cuir matelassé rosé déploie une silhouette souple et structurée caractéristique de la maroquinerie de la maison italienne. Les surpiqûres géométriques régulières soulignent la texture du cuir souple tandis que la fermeture zippée sécurise l'ensemble de ce classique intemporel.",
+   "t": "2026-12-21T14:58:50+00:00"
+  },
+  "https://dimension-stores.com/products/5ml506-n88-f0046": {
+   "d": "Portefeuille long zippé MIU MIU en cuir matelassé orange. Silhouette épurée typique de la marque, avec son matelassé signature pour une touche de structure et d'élégance discrète.",
+   "t": "2026-12-21T14:58:48+00:00"
+  },
   "https://dimension-stores.com/products/605942w05ge1015": {
    "d": "Sneakers Balenciaga Speed Graffiti en toile blanche avec détails noirs et logo emblématique. Silhouette emblématique de la marque revisitée avec une estétique urbale distinctive.",
    "t": "2026-12-06T14:05:51+00:00"
@@ -637,6 +653,10 @@
    "d": "Sneakers Nike Air Max Tailwind 4 avec silhouette emblématique, mesh et cuir blancs, touches Volt et noir. Technologie Air Max visible à l'arrière, héritage des running des années 90.",
    "t": "2026-12-06T14:11:27+00:00"
   },
+  "https://dimension-stores.com/products/aq4126-101": {
+   "d": "Sneakers Nike Air Max 97 en cuir blanc avec détails noirs et accents volt. Silhouette emblématique à unité Air visible, héritière de l'innovation technique de la marque.",
+   "t": "2026-12-21T14:58:58+00:00"
+  },
   "https://dimension-stores.com/products/aq4211-100": {
    "d": "Sneaker emblématique revisitée par Travis Scott, silhouette haute en cuir souple avec détails signature et semaire Air. Pièce culte de la collaboration entre Nike et l'artiste texan.",
    "t": "2026-12-19T11:57:02+00:00"
@@ -761,9 +781,17 @@
    "d": "La Air Jordan 1 Retro High Tie Dye arbore une silhouette haute avec un motif tie-dye caractéristique. Cette édition réinterprète le modèle iconique dans une version colorée et audacieuse, fidèle à l'ADN de Jordan.",
    "t": "2026-12-06T14:07:37+00:00"
   },
+  "https://dimension-stores.com/products/cd1529-001": {
+   "d": "Sneakers Nike Air Max 95 Aluminum en cuir perforé et mesh, avec unité Air visible à l'arrière. Modèle iconique réinterprété avec un aspect métallique distinctif.",
+   "t": "2026-12-21T14:58:53+00:00"
+  },
   "https://dimension-stores.com/products/cd6578-006": {
    "d": "La Air Jordan 1 Retro High OG Defiant SB NYC to Paris présente une silhouette emblématique en cuir premium avec un détail contrasté rendant hommage à la culture skate new-yorkaise et parisienne, pièce iconique de l'histoire Jordan Brand.",
    "t": "2026-12-06T14:16:04+00:00"
+  },
+  "https://dimension-stores.com/products/cd7495-101": {
+   "d": "Sneakers Nike Air Max 95 OG Fresh Mint avec silhouette emblématique et amorti visible. Matière synthétique et mesh, détail signature sur le quarter panel.",
+   "t": "2026-12-21T14:58:37+00:00"
   },
   "https://dimension-stores.com/products/celine72323": {
    "d": "Pochette Céline Macadam en cuir marron, silhouette compacte avec détails minimalistes. Pièce emblématique de la maroquinerie Céline, incarnant l'élégance discrète de la maison.",
@@ -788,6 +816,10 @@
   "https://dimension-stores.com/products/ck9246-108-441141-108-654964-108": {
    "d": "La silhouette iconique des Air Jordan 3 revisitée en cuir laser orange vif. Un modèle emblématique de la Jordan Brand, reconnaissable à son système d' amorti visible et son design audacieux.",
    "t": "2026-12-09T07:53:08+00:00"
+  },
+  "https://dimension-stores.com/products/clutchmadacam": {
+   "d": "Pochette clutch en cuir Macadam pour homme, silhouette épurée typique de Celine. Maroquinerie minimaliste avec une fermeture magnétique discrète, héritière du design épurée de la maison.",
+   "t": "2026-12-21T14:59:03+00:00"
   },
   "https://dimension-stores.com/products/cn1084-200-cn1085-200-cq3565-200-cq3567-200": {
    "d": "Silhouette emblématique revisitée par Travis Scott avec un coloris olive. Détails signature et construction premium dans l'héritage Jordan.",
@@ -1425,6 +1457,10 @@
    "d": "Jeans Prada en denim noir, coupe droite emblématique de la marque. Détails minimalistes typiques de l'esthétique milanais, sans logo apparent.",
    "t": "2026-12-06T14:09:55+00:00"
   },
+  "https://dimension-stores.com/products/gucctrousse": {
+   "d": "Pochette en nylon vintage de Gucci avec fermeture à boucle en bambou. Silhouette cylindrique iconique de la maison, alliant fonctionnalité et élégance intemporelle.",
+   "t": "2026-12-21T14:57:45+00:00"
+  },
   "https://dimension-stores.com/products/gw1229-gw1231-gw1230": {
    "d": "Sneakers Adidas Yeezy Boost 350 V2 Beluga Reflective, silhouette emblématique avec revêtement réfléchissant. Matière prime et amorti Boost caractéristique de la collaboration Kanye West.",
    "t": "2026-12-09T07:52:35+00:00"
@@ -1513,6 +1549,10 @@
    "d": "Jean slim en coton noir, signature YSL discrète sur la jambe. Silhouette épurée héritée de l'heritage minimaliste de la maison.",
    "t": "2026-12-06T14:18:54+00:00"
   },
+  "https://dimension-stores.com/products/jh9007": {
+   "d": "Sneakers Adidas Adistar Cushion avec silhouette running, en cuir noir et marron. Détail signature sur languette, modèle emblématique de la collection lifestyle.",
+   "t": "2026-12-21T14:58:12+00:00"
+  },
   "https://dimension-stores.com/products/jr1256": {
    "d": "Sneakers Samba OG revisitées avec un imprimé vachette caractéristique, conservant leur silhouette classique et leur emblématique tige en cuir souple.",
    "t": "2026-12-06T14:06:16+00:00"
@@ -1596,6 +1636,10 @@
   "https://dimension-stores.com/products/m61725": {
    "d": "Portefeuille Monogram en cuir marron avec motif iconique, format compact pratique pour le quotidien. Pièce emblématique de la maroquinerie LV, alliant fonctionnalité et signature esthétique reconnaissable.",
    "t": "2026-12-20T12:01:17+00:00"
+  },
+  "https://dimension-stores.com/products/m63827": {
+   "d": "Porte-clés en cuir Epi gris signature Louis Vuitton, pièce iconique de maroquinerie. Design minimaliste rappelant l'héritage de la maison dans les accessoires de voyage.",
+   "t": "2026-12-21T14:58:04+00:00"
   },
   "https://dimension-stores.com/products/m91334": {
    "d": "Sac à main Vernis Reade PM en cuir vernis beige, silhouette compacte avec poignées courtes et bandoulière amovible. Pièce emblématique de la ligne maroquinerie, signature du savoir-faire Louis Vuitton.",
@@ -1708,6 +1752,10 @@
   "https://dimension-stores.com/products/visorbbred": {
    "d": "Casquette baseball visor rouge avec logo BB, caractéristique du style sportif minimaliste de Balenciaga. Design épuré typique de la vision créative de Demna Gvasalia.",
    "t": "2026-12-06T14:06:04+00:00"
+  },
+  "https://dimension-stores.com/products/whatnot-bag692": {
+   "d": "Ce porte-clés Louis Vuitton en cuir Taiga vert illustre la maroquinerie discrète de la maison. La texture grainée caractéristique renforce la durabilité de cet accessoire fonctionnel issu de l'héritage voyageur de la marque.",
+   "t": "2026-12-21T14:57:48+00:00"
   },
   "https://dimension-stores.com/products/whatnot88": {
    "d": "Sneakers Balenciaga Track Rose, silhouette futuriste avec mesh et bandes élastiques. Pièce emblématique de l'esthétique techwear de la marque.",
