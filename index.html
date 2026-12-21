@@ -47,12 +47,12 @@
       <button type="button" class="fbtn" id="cFav" onclick="toggleFav2()" aria-label="Favoris">♥ 0</button>
       <button type="button" class="fbtn" id="cBell" onclick="openAlerts()" aria-label="Gérer les alertes">Alertes</button>
       <button type="button" class="fbtn nav-wide" id="bShops" onclick="openShops()">Boutiques</button>
-      <button type="button" class="sqbtn" id="fBtn" onclick="togglePanel()" aria-label="Filtres" aria-expanded="false" aria-controls="drawer">Filtres</button>
+      <button type="button" class="sqbtn" id="fBtn" onclick="togglePanel()" aria-label="Filtres" aria-expanded="false" aria-controls="drawer">Filtres <span class="sr">(ouvrir le panneau de filtres)</span></button>
     </nav>
   </div>
   <div class="searchrow">
     <input id="q" type="search" autocomplete="off" placeholder="Cherche un modèle, une marque, un coloris…" aria-label="Rechercher un article" oninput="onSearch()">
-    <button type="button" class="sqbtn" id="hBtn" onclick="smartHome()" aria-label="Réinitialiser la recherche">Réinitialiser</button>
+    <button type="button" class="sqbtn" id="hBtn" onclick="smartHome()" aria-label="Réinitialiser la recherche">Réinitialiser <span class="sr">(effacer la recherche)</span></button>
   </div>
   <div class="pills2" id="pills"></div>
 </header>
