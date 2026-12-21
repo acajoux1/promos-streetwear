@@ -1,5 +1,5 @@
 {
- "_maj": "2026-12-14T09:14:00",
+ "_maj": "2026-12-21T07:59:33",
  "problemes": [
   {
    "fichier": "index.html",
@@ -9,12 +9,12 @@
   {
    "fichier": "app.js",
    "gravite": "moyenne",
-   "message": "182 marque(s) sans histoire ; les plus fournies : adidas performance (28), bisous bisous bisous (20), end. label (17), axel arigato (16), keen (15), starcow (14), mizuno (14), mm6 maison margiela (13)"
+   "message": "180 marque(s) sans histoire ; les plus fournies : adidas performance (25), keen (24), bisous bisous bisous (20), end. label (16), mm6 maison margiela (13), maison mihara (13), columbia (12), starcow (12)"
   },
   {
    "fichier": "descriptions",
    "gravite": "basse",
-   "message": "4629/5005 article(s) sans note du radar"
+   "message": "4368/4797 article(s) sans note du radar"
   }
  ]
 }
