@@ -1,13 +1,13 @@
 {
  "_etat": {
-  "couverture_top": 0.943,
-  "dernier_code": "ok",
-  "derniere_reussite": "2026-12-21T14:57:35+00:00",
-  "fournisseur": "Z.ai",
-  "notes": 489,
+  "couverture_top": 0.97,
+  "dernier_code": "partiel",
+  "derniere_reussite": "2026-12-22T13:52:06+00:00",
+  "fournisseur": "Gemini",
+  "notes": 500,
   "repli": true
  },
- "_maj": "2026-12-21T14:57:35+00:00",
+ "_maj": "2026-12-22T13:52:06+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -24,6 +24,10 @@
   "https://dimension-stores.com/products/10808971-69758": {
    "d": "Sac à main Travel Line MM en cuir beige, silhouette classique avec chaîne métallique. Pièce emblématique de la maroquinerie Chanel, alliant fonctionnalité et élégance intemporelle.",
    "t": "2026-12-06T14:12:46+00:00"
+  },
+  "https://dimension-stores.com/products/108987ccn": {
+   "d": "Ce portefeuille Celine en toile enduite arbore l'imprimé Sulky rouge, motif emblématique de la maison. Une pièce de maroquinerie compacte qui associe le savoir-faire sellier de la marque à l'éclat de ses archives.",
+   "t": "2026-12-22T13:53:27+00:00"
   },
   "https://dimension-stores.com/products/10b683bel-27ed": {
    "d": "Ce porte-cartes zippé adopte une silhouette compacte en cuir grainé rouge profond. Il met en valeur le savoir-faire maroquinier de la maison à travers un format fonctionnel pensé pour le quotidien.",
@@ -161,6 +165,10 @@
    "d": "Sneakers Louis Vuitton en cuir et mesh, silhouette athlétique avec détails signature de la maison. Pièce emblématique de la ligne streetwear de la marque.",
    "t": "2026-12-06T14:06:46+00:00"
   },
+  "https://dimension-stores.com/products/1aa6wj-1aa6wh-1aa6wp": {
+   "d": "Cette sneaker basse se distingue par son empiècement en cuir fuchsia contrasté et ses lignes inspirées des chaussures de basketball vintage. Ce modèle consolide l'ancrage de la maison dans la culture streetwear de luxe.",
+   "t": "2026-12-22T13:53:44+00:00"
+  },
   "https://dimension-stores.com/products/1aa6x4-1aa6x3-1aa6x1-1aa6yk": {
    "d": "Sneaker basse Louis Vuitton en cuir blanc avec détails bleus ciel, silhouette minimaliste emblématique de la marque.",
    "t": "2026-12-06T14:09:21+00:00"
@@ -288,6 +296,10 @@
   "https://dimension-stores.com/products/3sn231ykb-h069": {
    "d": "Sneakers Dior B22 en gris rose pâle, silhouette sportswear revisitant le style running. Cuir de qualité avec détails signature de la maison, héritage de l'expertise du luxe dans le domaine du sneaker.",
    "t": "2026-12-06T14:10:14+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231ykb-h300": {
+   "d": "Silhouette chunky et volume affirmé pour cette sneaker Dior B22, associant des empiècements en cuir et mesh aux contrastes noirs et blush. Elle s'inscrit dans la lignée des silhouettes techniques et avant-gardistes de la maison.",
+   "t": "2026-12-22T13:53:41+00:00"
   },
   "https://dimension-stores.com/products/3sn231ykb-h561": {
    "d": "Sneakers Dior B22 Yellow Blue, silhouette sportive revisitée avec coloris contrasté jaune et bleu. Matériaux premium et design signature de la maison, héritage de l'expertise footwear du luxe.",
@@ -473,6 +485,10 @@
    "d": "Nike Air Max 95 OG Neon (2015) : silhouette iconique avec unité Air visible et design inspiré des muscles humains. Réédition 2015 de la sneaker emblématique de 1995.",
    "t": "2026-12-08T07:23:57+00:00"
   },
+  "https://dimension-stores.com/products/555088-001": {
+   "d": "Silhouette haute iconique en cuir rouge et noir ancrée dans l'histoire de la NBA. Le design original banni des parquets conserve sa ligne rétro et ses empiècements contrastés.",
+   "t": "2026-12-22T13:52:37+00:00"
+  },
   "https://dimension-stores.com/products/555088-026-575441-026": {
    "d": "La silhouette iconique des Air Jordan 1 Retro High OG Top 3 revisite le modèle emblématique avec un mélange de cuirs premium et de détails distinctifs, fidèle à l'héritage de Jordan Brand.",
    "t": "2026-12-06T14:18:30+00:00"
@@ -552,6 +568,26 @@
   "https://dimension-stores.com/products/694767-xkcdf-9145": {
    "d": "Sweat en maille GG signature de Gucci, silhouette ample avec col montant et manches longues. Pièce iconique revisitée dans une couleur ivoire intemporelle.",
    "t": "2026-12-18T12:33:18+00:00"
+  },
+  "https://dimension-stores.com/products/6bvy770": {
+   "d": "Cette pochette compacte en cuir marron arbore le monogramme Triomphe emblématique de Celine. Une pièce de maroquinerie épurée qui prolonge l'héritage sellier de la maison.",
+   "t": "2026-12-22T13:53:31+00:00"
+  },
+  "https://dimension-stores.com/products/6bxm10537": {
+   "d": "Cette pochette noire en cuir lisse illustre l'héritage intemporel de la maison Celine à travers son fermoir Triomphe doré distinctif. Sa silhouette structurée et minimaliste s'inscrit dans la grande tradition de la maroquinerie de luxe parisienne.",
+   "t": "2026-12-22T13:53:08+00:00"
+  },
+  "https://dimension-stores.com/products/6dc3217-c": {
+   "d": "Cette pochette vintage Celine se distingue par sa toile enduite au motif Macadam beige, signature intemporelle de la maison. Son format compact et ses finitions en cuir structuraient déjà le vestiaire de maroquinerie classique de la marque.",
+   "t": "2026-12-22T13:53:13+00:00"
+  },
+  "https://dimension-stores.com/products/6ds4868": {
+   "d": "Cette pochette Celine en toile enduite arbore le motif Macadam emblématique de la maison dans des tons beige et blanc. Sa silhouette structurée illustre l'élégance intemporelle de la maroquinerie historique de la marque.",
+   "t": "2026-12-22T13:53:18+00:00"
+  },
+  "https://dimension-stores.com/products/6dv5471": {
+   "d": "Cette pochette en cuir lisse s'inscrit dans la lignée maroquinière de la maison, structurée par le fermoir Triomphe en métal doré. Elle condense l'élégance épurée propre à l'esthétique Celine dans un format compact.",
+   "t": "2026-12-22T13:53:33+00:00"
   },
   "https://dimension-stores.com/products/6ed4605": {
    "d": "Ce sac à bandoulière Cartier Must en cuir bordeaux structure une silhouette classique rehaussée de ferrures dorées. Cette pièce de maroquinerie perpétue l'élégance intemporelle de la maison à travers ses codes épurés et sa noblesse de texture.",
@@ -736,6 +772,10 @@
   "https://dimension-stores.com/products/bq6817-401": {
    "d": "Dunk SB Low à silhouette classique en cuir perforé, inspirée des couleurs du golf. Détail signature Swoosh sur le côté, modèle emblématique de la ligne skate de Nike.",
    "t": "2026-12-06T14:14:12+00:00"
+  },
+  "https://dimension-stores.com/products/br2310": {
+   "d": "Ce sac cabas en nylon camel illustre l'approche minimaliste et fonctionnelle de Prada en maroquinerie. La souplesse de sa matière technique redéfinit les codes du bagage utilitaire par des lignes sobres et durables.",
+   "t": "2026-12-22T13:53:29+00:00"
   },
   "https://dimension-stores.com/products/bv0073-001": {
    "d": "Sneaker hybride Nike x sacai avec double semelle Waffle et design dédoublé. Silhouette distinctive mêlant héritage running et esthétique avant-gardiste.",
@@ -1492,6 +1532,10 @@
   "https://dimension-stores.com/products/hj0513-500": {
    "d": "Dunk SB Low à silhouette classique en cuir perforé, détail signature de la marque pour le modèle Hayley Wilson, pièce emblématique de la collection skate Nike.",
    "t": "2026-12-12T07:37:32+00:00"
+  },
+  "https://dimension-stores.com/products/hj8080-700": {
+   "d": "Cette sneaker archive des années quatre-vingt-dix revient avec sa coque zippée caractéristique en nubuck synthétique. L amorti Air visible complète cette réédition fidèle de la silhouette originale.",
+   "t": "2026-12-22T13:53:11+00:00"
   },
   "https://dimension-stores.com/products/hm6690-100": {
    "d": "La silhouette emblématique de la Nike Air Max 1 revisitée en collaboration avec Jacquemus, présentée dans une coloration Sail and Summit White. Un modèle fusionnant l'héritage technologique de Nike avec l'esthétique minimaliste de la marque française.",
