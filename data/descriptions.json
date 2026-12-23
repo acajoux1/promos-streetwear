@@ -1,13 +1,13 @@
 {
  "_etat": {
-  "couverture_top": 0.97,
-  "dernier_code": "partiel",
-  "derniere_reussite": "2026-12-22T13:52:06+00:00",
+  "couverture_top": 1.0,
+  "dernier_code": "ok",
+  "derniere_reussite": "2026-12-23T13:36:20+00:00",
   "fournisseur": "Gemini",
-  "notes": 500,
+  "notes": 512,
   "repli": true
  },
- "_maj": "2026-12-22T13:52:06+00:00",
+ "_maj": "2026-12-23T13:36:20+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -529,6 +529,10 @@
    "d": "Pantalons en denim blanc, coupe slim signature Dior. Collaboration avec Hylton Nel pour une édition limitée, reprenant l'ADN tailleur de la maison.",
    "t": "2026-12-06T14:11:47+00:00"
   },
+  "https://dimension-stores.com/products/5fqd5816": {
+   "d": "Pochette Celine en cuir embossé avec bandoulière, silhouette compacte et design épuré typique de l'esthétique minimaliste de la maison. Détails de finition raffinés caractéristiques de la maroquinerie française contemporaine.",
+   "t": "2026-12-23T13:37:56+00:00"
+  },
   "https://dimension-stores.com/products/5m0506-qi9-f0770": {
    "d": "Ce portefeuille en cuir matelassé rosé déploie une silhouette souple et structurée caractéristique de la maroquinerie de la maison italienne. Les surpiqûres géométriques régulières soulignent la texture du cuir souple tandis que la fermeture zippée sécurise l'ensemble de ce classique intemporel.",
    "t": "2026-12-21T14:58:50+00:00"
@@ -565,6 +569,10 @@
    "d": "Ce t-shirt noir adopte une silhouette volontairement usée et une coupe élargie caractéristique des volumes amples de la maison. Les finitions déstructurées et les usures localisées prolongent la recherche de déconstruction qui définit les collections contemporaines de la marque.",
    "t": "2026-12-08T07:23:47+00:00"
   },
+  "https://dimension-stores.com/products/677403w3rb29010": {
+   "d": "Sneakers Balenciaga Runner Black White, silhouette technique en mesh et cuir, emblématique de l'esthétique déconstructiviste de la maison depuis 2017.",
+   "t": "2026-12-23T13:37:05+00:00"
+  },
   "https://dimension-stores.com/products/694767-xkcdf-9145": {
    "d": "Sweat en maille GG signature de Gucci, silhouette ample avec col montant et manches longues. Pièce iconique revisitée dans une couleur ivoire intemporelle.",
    "t": "2026-12-18T12:33:18+00:00"
@@ -576,6 +584,10 @@
   "https://dimension-stores.com/products/6bxm10537": {
    "d": "Cette pochette noire en cuir lisse illustre l'héritage intemporel de la maison Celine à travers son fermoir Triomphe doré distinctif. Sa silhouette structurée et minimaliste s'inscrit dans la grande tradition de la maroquinerie de luxe parisienne.",
    "t": "2026-12-22T13:53:08+00:00"
+  },
+  "https://dimension-stores.com/products/6cs4172": {
+   "d": "Pochette en cuir triomphe vintage Celine Marron en Cuir. Silhouette iconique en cuir Marron, détail Triomphe caractéristique de la marque.",
+   "t": "2026-12-23T13:37:16+00:00"
   },
   "https://dimension-stores.com/products/6dc3217-c": {
    "d": "Cette pochette vintage Celine se distingue par sa toile enduite au motif Macadam beige, signature intemporelle de la maison. Son format compact et ses finitions en cuir structuraient déjà le vestiaire de maroquinerie classique de la marque.",
@@ -592,6 +604,14 @@
   "https://dimension-stores.com/products/6ed4605": {
    "d": "Ce sac à bandoulière Cartier Must en cuir bordeaux structure une silhouette classique rehaussée de ferrures dorées. Cette pièce de maroquinerie perpétue l'élégance intemporelle de la maison à travers ses codes épurés et sa noblesse de texture.",
    "t": "2026-12-20T12:00:32+00:00"
+  },
+  "https://dimension-stores.com/products/6id57733": {
+   "d": "Sac bandoulière en PVC beige avec garnitures dorées, silhouette minimaliste typique de Celine. Matière synthétique réinterprétée avec élégance, rappelant l'esthétique contemporaine de la maison.",
+   "t": "2026-12-23T13:36:55+00:00"
+  },
+  "https://dimension-stores.com/products/6vc5277": {
+   "d": "Ce porte-monnaie vert s'inscrit dans la lignée de la maroquinerie épurée de la maison. Sa silhouette compacte est structurée par un zip doré distinctif qui souligne la profondeur de la teinte.",
+   "t": "2026-12-23T13:37:23+00:00"
   },
   "https://dimension-stores.com/products/717598-400": {
    "d": "Sneaker Nike Air Max Lunar 1 Deluxe en édition limitée, silhouette sportive avec technologie Air Max et Lunarlon. Détails inspirés du kabutomushi, rare dans l'histoire Nike pour son motif spécifique.",
@@ -837,6 +857,10 @@
    "d": "Pochette Céline Macadam en cuir marron, silhouette compacte avec détails minimalistes. Pièce emblématique de la maroquinerie Céline, incarnant l'élégance discrète de la maison.",
    "t": "2026-12-20T12:00:41+00:00"
   },
+  "https://dimension-stores.com/products/ci5646-001": {
+   "d": "Sneakers Nike Air Max 90 Camowabb avec silhouette iconique et revêtement textile camo. Détails Air Max caractéristiques et design emblématique de la marque.",
+   "t": "2026-12-23T13:36:42+00:00"
+  },
   "https://dimension-stores.com/products/cj0546-100": {
    "d": "Sneakers Nike Shox TL en collaboration Comme des Garçons, silhouette emblématique avec amorti Shox visible, édition blanche exclusive pour Dimension Stores.",
    "t": "2026-12-06T14:07:28+00:00"
@@ -1044,6 +1068,10 @@
   "https://dimension-stores.com/products/dd1391-103": {
    "d": "Dunk Low silhouette classique en cuir grisé, détail minimaliste caractéristique de la ligne Nike SB. Réinterprétation sobre d'un emblème du streetwear depuis les années 80.",
    "t": "2026-12-20T12:01:23+00:00"
+  },
+  "https://dimension-stores.com/products/dd1391-600-cw1590-600": {
+   "d": "Dunk Low Championship Red de Nike, silhouette iconique en cuir verni rouge vif. Détail emblématique de la série Championship, représentant l'héritage sportif de la marque.",
+   "t": "2026-12-23T13:36:50+00:00"
   },
   "https://dimension-stores.com/products/dd1391-700-cw1590-700-cw1588-700-cw1589-700": {
    "d": "Dunk Low rehaussée de satin bleu universitaire, hommage à Michigan State. Silhouette classique revisitée avec un matériau inédit pour la ligne, conservant l'ADN Nike.",
@@ -1268,6 +1296,10 @@
   "https://dimension-stores.com/products/dr0420-200": {
    "d": "Sneakers Nike Air Humara LX en cuir Ale Brown Gold, silhouette rétro revisitée avec détails premium. Édition limitée pour la collaboration avec Jacquemus, marquant un retour de ce modèle iconique.",
    "t": "2026-12-11T07:53:41+00:00"
+  },
+  "https://dimension-stores.com/products/dr0448-100": {
+   "d": "Sneaker Nike Air Max 1 Premium Blueprint, silhouette emblématique revisité avec un design inspiré des plans techniques, en cuir premium avec semelle Air visible.",
+   "t": "2026-12-23T13:38:08+00:00"
   },
   "https://dimension-stores.com/products/dr5415-100": {
    "d": "La Jordan Air Jordan 4 Retro SB Navy arbore une silhouette emblématique avec son design emblématique et son cuir premium. Cette réinterprétation conserve l'essence historique de la ligne Air Jordan 4 tout en adoptant une teinte marine distinctive.",
@@ -1613,6 +1645,10 @@
    "d": "Sneakers New Balance 1906R en toile grise, silhouette rétro avec détails techniques emblématiques de la ligne 1906. Version Castlerock Rain Cloud, collaboration avec Dimension Stores revisitant un modèle iconique.",
    "t": "2026-12-06T14:13:38+00:00"
   },
+  "https://dimension-stores.com/products/m1927": {
+   "d": "Portefeuille Epi Noir en cuir texturé, fermeture éclair discrète. Pièce emblématique de la maroquinerie LV, alliant fonctionnalité et élégance intemporelle.",
+   "t": "2026-12-23T13:37:44+00:00"
+  },
   "https://dimension-stores.com/products/m2002rdd": {
    "d": "Sneakers New Balance 2002R Protection Pack Mirage Grey, silhouette réinterprétée avec mesh et nubuck, détails réfléchis pour la collection Protection Pack.",
    "t": "2026-12-06T14:17:59+00:00"
@@ -1628,6 +1664,10 @@
   "https://dimension-stores.com/products/m23234": {
    "d": "Valise Stratos 70 Monogram Marron de Louis Vuitton, silhouette carrée en toile enduite avec détails métalliques emblématiques, pièce iconique de la maroquinerie de la maison.",
    "t": "2026-12-06T14:11:51+00:00"
+  },
+  "https://dimension-stores.com/products/m26900": {
+   "d": "Porte-cartes Louis Vuitton en cuir avec monogramme marron caractéristique de la maison. Pièce compacte incarnant l'artisanat et l'élégance discrète de la maroquinerie parisienne.",
+   "t": "2026-12-23T13:36:30+00:00"
   },
   "https://dimension-stores.com/products/m30052-m54472-61289": {
    "d": "Porte-documents Taiga Epi en cuir noir, signature de la ligne masculine Louis Vuitton. Silhouette rectangulaire discrète, emblématique de l'héritage maroquinerier de la maison.",
@@ -1708,6 +1748,10 @@
   "https://dimension-stores.com/products/m93507": {
    "d": "Sac à main Vernis Rosewood Avenue pomme d'amour de Louis Vuitton, en vernis monogramme avec pomme d'amour, emblématique de la maroquinerierie luxueuse de la maison.",
    "t": "2026-12-09T07:52:00+00:00"
+  },
+  "https://dimension-stores.com/products/mi1915": {
+   "d": "Ce portefeuille carré en cuir Epi Bleu Tolède s'inscrit dans la tradition malletière de la maison par son grain distinctif. Sa silhouette rigide et sa teinte profonde structurent durablement l'essentiel de la petite maroquinerie.",
+   "t": "2026-12-23T13:36:27+00:00"
   },
   "https://dimension-stores.com/products/mm6-japanese-leather-black-big": {
    "d": "Sac cabas en cuir japonais noir, silhouette épurée typique de MM6. Détails minimalistes hérités de l'ADN déconstructé de la Maison Margiela.",
@@ -2008,6 +2052,10 @@
   "https://www.starcowparis.com/products/levis-501-original-basil-barton": {
    "d": "Jean 501 Original Levi's coupe droite en denim brut, emblème historique de la marque avec ses rivets en cuir et ourlet brut. Basil Barton édition limitée pour Starcow Paris, fidèle à l'héritage workwear américain.",
    "t": "2026-12-20T12:02:05+00:00"
+  },
+  "https://www.starcowparis.com/products/levis-501-original-honeybee": {
+   "d": "Ce jean droit associe une toile de coton robuste à un délavage miel nuancé. Cette réinterprétation du modèle fondateur prolonge l'héritage workwear de la marque par une patine authentique.",
+   "t": "2026-12-23T13:38:40+00:00"
   }
  }
 }
