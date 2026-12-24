@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-23T13:36:20+00:00",
-  "fournisseur": "Gemini",
-  "notes": 512,
+  "derniere_reussite": "2026-12-24T13:41:55+00:00",
+  "fournisseur": "Z.ai",
+  "notes": 524,
   "repli": true
  },
- "_maj": "2026-12-23T13:36:20+00:00",
+ "_maj": "2026-12-24T13:41:55+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -1881,6 +1881,10 @@
    "d": "Sneaker basse silhouette Jabbar en cuir premium, collaboration emblématique entre adidas et Willy Chavarria revisitant un modèle iconique avec un design épuré et audacieux.",
    "t": "2026-12-06T14:14:44+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/annie-hood-checked-kntted-jacket-knijktbw-bkw": {
+   "d": "Veste tricotée à carreaux d'ANNIE HOOD, silhouette ample avec capuche. Pièce signature de la marque, alliant confort et esthétique streetwear minimaliste.",
+   "t": "2026-12-24T13:42:32+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/apc-ethan-logo-sweatshirt-cohgt-m27975-aae": {
    "d": "Sweatshirt en coton bio avec logo brodé, silhouette épurée typique de l'esthétique minimaliste d'A.P.C., pièce emblématique de la marque depuis sa fondation.",
    "t": "2026-12-06T14:12:02+00:00"
@@ -1997,6 +2001,14 @@
    "d": "Ce cordon porte-téléphone Calvin Klein enduit affiche une silhouette technique en noir uni. Un accessoire fonctionnel qui prolonge l'esthétique minimaliste de la marque.",
    "t": "2026-12-18T12:33:24+00:00"
   },
+  "https://www.footshop.fr/fr/autres-accessoires/447799-millefiori-laundry-fragrance-card-3-pack-patchouli-smeraldo.html": {
+   "d": "Carte parfumée Patchouli Smeraldo en pack de 3, en coton, signature olfactive de Millefiori. Pièce iconique de la collection Laundry, emblème du style délicat et sophistiqué de la marque.",
+   "t": "2026-12-24T13:41:58+00:00"
+  },
+  "https://www.footshop.fr/fr/autres-accessoires/447805-millefiori-laundry-fragrance-card-3-pack-viola-ametista.html": {
+   "d": "Carte parfumée en papier pour le linge, collection Viola Ametista. Édition limitée à motif floral caractéristique de la marque.",
+   "t": "2026-12-24T13:42:01+00:00"
+  },
   "https://www.footshop.fr/fr/autres-accessoires/87541-footshop-christmas-wrapping-paper.html": {
    "d": "Papier cadeau de Noël rouge, emballage universel typique des éditions festives de Footshop, rappelant les créations limitées de la marque.",
    "t": "2026-12-08T07:23:26+00:00"
@@ -2004,6 +2016,10 @@
   "https://www.footshop.fr/fr/casquettes/446287-puma-x-skepta-cap-puma-white.html": {
    "d": "Casquette PUMA x SKEPTA en blanc, silhouette classique avec logo brodé sur la face avant. Collaboration entre PUMA et le rappeur SKEPTA, représentative de l'engagement de la marque dans le streetwear.",
    "t": "2026-12-19T11:55:53+00:00"
+  },
+  "https://www.footshop.fr/fr/casquettes/472522-rhude-grand-cru-crest-curved-brim-hat-black-white.html": {
+   "d": "Chapeau à large bord incurvé de Rhude, en noir et blanc avec logo brodé. Pièce iconique de la marque, allant streetwear et élégance.",
+   "t": "2026-12-24T13:42:04+00:00"
   },
   "https://www.footshop.fr/fr/casquettes/492286-rhude-souvenir-logo-hat-black-white-multi.html": {
    "d": "Casquette Rhude Souvenir Logo à logo contrasté, en coton structuré. Pièce emblématique de l'estétique streetwear de la marque, reconnaissable à son logo signature.",
@@ -2025,6 +2041,10 @@
    "d": "Modèle Nike W Air Max Sndr avec silhouette basse, matière synthétique mixte. Détails Hyper Violet et Hydrangeas, évolution de la ligne Air Max chez Nike.",
    "t": "2026-12-09T07:51:37+00:00"
   },
+  "https://www.footshop.fr/fr/chaussures-et-baskets-homme/475699-new-balance-1906-blue-bird-deep-end-team-navy.html": {
+   "d": "La silhouette 1906 de New Balance présente un design rétro avec un amorti CUSH+ et une tige en mesh respirant. Cette version aux coloris Blue Bird/Deep End/Team Navy s'inscrit dans la réinterprétation moderne des modèles emblématiques de la marque.",
+   "t": "2026-12-24T13:42:07+00:00"
+  },
   "https://www.footshop.fr/fr/damske-sukne/410068-carhartt-wip-w-emery-skirt-black-chalk-wash.html": {
    "d": "Cette jupe longue Carhartt WIP arbore une silhouette utilitaire adoucie par un délavage spécifique. Elle perpétue l'héritage workwear de la marque à travers une toile robuste et une construction fonctionnelle.",
    "t": "2026-12-18T12:33:26+00:00"
@@ -2045,9 +2065,37 @@
    "d": "Tissu coton épais pour ce tee UNISEX à coupe ample. Logo Spiritual Gangster imprimé en contraste, collaboration typique de l'esthétique FTSHP.",
    "t": "2026-12-09T07:51:31+00:00"
   },
+  "https://www.starcowparis.com/products/copie-de-874-fifty-years-brown": {
+   "d": "Pantalon 874 Light Green de Dickies, coupe droite en coton léger. Emblématique de la marque, revisité dans une teinte verte acidulée.",
+   "t": "2026-12-24T13:42:10+00:00"
+  },
+  "https://www.starcowparis.com/products/copie-de-874-light-green": {
+   "d": "Pantalon de travail Dickies 874 en coton, coupe slim droite. Emblématique de la marque, ce modèle intemporel allie durabilité et style depuis 1989.",
+   "t": "2026-12-24T13:42:13+00:00"
+  },
+  "https://www.starcowparis.com/products/copie-de-874-work-pant-rec-khaki": {
+   "d": "Pantalon de travail Dickies 874 en coton heritage, coupe droite emblématique de la marque. Version rééditée dans la couleur tan iconique pour une esthétique vintage intemporable.",
+   "t": "2026-12-24T13:42:23+00:00"
+  },
   "https://www.starcowparis.com/products/dickies-247-regular-work-pant-desert-sand": {
    "d": "Pantalon de travail Dickies en coton, coupe droite 247. Référence iconique de la marque, disponible en coloris sable désert.",
    "t": "2026-12-20T12:01:56+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-874-work-pant-rec-black": {
+   "d": "Pantalon de travail classique de Dickies, coupe droite en toile résistante. Pièce iconique de la marque, revisitée en noir pour un style intemporable.",
+   "t": "2026-12-24T13:42:15+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-874-work-pant-rec-charcoal-grey": {
+   "d": "Pantalon de travail Dickies 874 en coton grisé, coupe droite emblématique de la marque depuis 1989. Détails réfléchis sur les genoux et renforts pour durabilité.",
+   "t": "2026-12-24T13:42:19+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-874-work-pant-rec-khaki": {
+   "d": "Pantalon de travail classique Dickies en coton twill, coupe droite ajustée. Pièce iconique de la marque depuis 1989, alliant durabilité et style utilitaire.",
+   "t": "2026-12-24T13:42:26+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-874-work-pant-rec-olive-green": {
+   "d": "Pantalon de travail classique en coton olive, coupe droite ajustée. Pièce emblématique de la marque américaine, réinterprétée dans une teinte discrète.",
+   "t": "2026-12-24T13:42:29+00:00"
   },
   "https://www.starcowparis.com/products/levis-501-original-basil-barton": {
    "d": "Jean 501 Original Levi's coupe droite en denim brut, emblème historique de la marque avec ses rivets en cuir et ourlet brut. Basil Barton édition limitée pour Starcow Paris, fidèle à l'héritage workwear américain.",
