@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-24T13:41:55+00:00",
-  "fournisseur": "Z.ai",
-  "notes": 524,
+  "derniere_reussite": "2026-12-25T13:34:12+00:00",
+  "fournisseur": "Gemini",
+  "notes": 536,
   "repli": true
  },
- "_maj": "2026-12-24T13:41:55+00:00",
+ "_maj": "2026-12-25T13:34:12+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -497,6 +497,10 @@
    "d": "La silhouette emblématique de Jordan revisitée avec un design inspiré du panneau cassé de 1985. Cuir premium et détails rétro pour un modèle collector qui rend hommage à l'histoire de la marque.",
    "t": "2026-12-06T14:11:09+00:00"
   },
+  "https://dimension-stores.com/products/555088-032-575441-032": {
+   "d": "La silhouette iconique des Air Jordan 1 revisitée en cuir noir avec accents dorés, conservant l'essence historique de la Jordan Brand.",
+   "t": "2026-12-25T13:34:38+00:00"
+  },
   "https://dimension-stores.com/products/555088-061-575441-061": {
    "d": "La silhouette iconique de la Jordan 1 Retro High revisitée en cuir noir avec des accents rouge vif, rappelant les origines du basket et l'héritage de la marque.",
    "t": "2026-12-13T08:01:30+00:00"
@@ -520,6 +524,10 @@
   "https://dimension-stores.com/products/555088-404-575441-404-aq2664-404-aq2665-404": {
    "d": "La silhouette iconique de la Jordan 1 Retro High OG revisitéée dans un coloris Dark Marina Blue. Un classique revisité qui conserve l'ADN fondateur de la Jordan Brand avec son cuir premium et son design emblématique.",
    "t": "2026-12-06T14:11:34+00:00"
+  },
+  "https://dimension-stores.com/products/555088-702": {
+   "d": "La silhouette iconique de la Jordan 1 revisitée en cuir premium avec un coloris audacieux. Un modèle emblématique de la Jordan Brand, revisité pour une édition limitée distinctive.",
+   "t": "2026-12-25T13:34:43+00:00"
   },
   "https://dimension-stores.com/products/580603-004": {
    "d": "La silhouette basse des Air Jordan Son of Mars Low Grey Cement reprend l'esthétique rétro de la lignée Jordan avec son mélange de cuir et de nubuck. Ce modèle incarne l'héritage de la marque tout en adoptant une approche contemporaine du design iconique.",
@@ -780,6 +788,10 @@
   "https://dimension-stores.com/products/bq6472-115": {
    "d": "La silhouette Jordan Air Jordan 1 Mid Stealth présente un design emblématique en cuir avec des détails rétro, incarnant l'héritage de la marque dans un format mid.",
    "t": "2026-12-08T07:23:38+00:00"
+  },
+  "https://dimension-stores.com/products/bq6472-700": {
+   "d": "Sneakers Jordan 1 Mid en cuir avec coloris chutney et taxi. Profil emblématique de la Jordan Brand revisité en version mid.",
+   "t": "2026-12-25T13:34:31+00:00"
   },
   "https://dimension-stores.com/products/bq6817-008": {
    "d": "Dunk SB Low ACG Terra de Nike, silhouette basse en cuir avec détails terreux. Appartient à la collection ACG (All Conditions Gear) pour un usage polyvalent.",
@@ -1293,6 +1305,10 @@
    "d": "Nike Dunk Low Game Royal, silhouette emblématique revisité en cuir lisse avec signature Swoosh contrastant. Pièce iconique de la collection lifestyle, accessible en taille 38.",
    "t": "2026-12-12T07:37:27+00:00"
   },
+  "https://dimension-stores.com/products/dq8426-615": {
+   "d": "Sneaker Nike Air Jordan 1 Mid Cherrywood Red, silhouette emblématique en cuir verni avec détails rétro, marque l'héritage du basket dans l'histoire de Jordan Brand.",
+   "t": "2026-12-25T13:34:29+00:00"
+  },
   "https://dimension-stores.com/products/dr0420-200": {
    "d": "Sneakers Nike Air Humara LX en cuir Ale Brown Gold, silhouette rétro revisitée avec détails premium. Édition limitée pour la collaboration avec Jacquemus, marquant un retour de ce modèle iconique.",
    "t": "2026-12-11T07:53:41+00:00"
@@ -1597,6 +1613,18 @@
    "d": "Sneakers Jordan 4 en cuir bleu nuit avec inserts mesh. Silhouette emblématique revisitée, détail lacets translucides et semelle amortie.",
    "t": "2026-12-19T11:55:15+00:00"
   },
+  "https://dimension-stores.com/products/hv8563-600": {
+   "d": "La silhouette iconique de la Air Jordan 1 Retro High OG SP Union LA Chicago Shadow revisite le design classique avec des matériaux premium et une palette de couleurs sobres, témoignant de la collaboration exclusive entre Jordan et Union LA.",
+   "t": "2026-12-25T13:34:40+00:00"
+  },
+  "https://dimension-stores.com/products/id2349": {
+   "d": "Sandale Yeezy Slide en EVA moulée, couleur marine. Silhouette minimaliste caractéristique de la collaboration Adidas-Yeezy, avec ergonomie adaptée au confort quotidien.",
+   "t": "2026-12-25T13:34:26+00:00"
+  },
+  "https://dimension-stores.com/products/id2350": {
+   "d": "Sandale en EVA monochrome, silhouette minimaliste inspirée des années 2000. Pièce emblématique de la collaboration Yeezy, alliant confort et design épuré.",
+   "t": "2026-12-25T13:34:23+00:00"
+  },
   "https://dimension-stores.com/products/id4133": {
    "d": "Sandale Yeezy Slide en EVA monochrome, silhouette minimaliste avec texture striée. Pièce emblématique de la collaboration Yeezy, alliant confort et design épuré.",
    "t": "2026-12-06T14:17:03+00:00"
@@ -1881,9 +1909,21 @@
    "d": "Sneaker basse silhouette Jabbar en cuir premium, collaboration emblématique entre adidas et Willy Chavarria revisitant un modèle iconique avec un design épuré et audacieux.",
    "t": "2026-12-06T14:14:44+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/air-jordan-1-retro-low-no-swoosh-sneaker-848775-805": {
+   "d": "Cette sneaker épurée retire son panneau latéral emblématique pour se concentrer sur une tige en cuir minimaliste. Une réinterprétation subtile qui marque un tournant stylistique dans l'histoire de la silhouette classique.",
+   "t": "2026-12-25T13:35:15+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/air-jordan-hair-jordan-sneaker-fd2596-102": {
+   "d": "La Air Jordan 1 Retro Hi de END. reprend le silhouette iconique avec son empeigne haute et son système Air-Sole. Détails signature : logo Swoosh et ailes Jordan sur cheville, dans l'héritage des basket-ball des années 80.",
+   "t": "2026-12-25T13:34:34+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/annie-hood-checked-kntted-jacket-knijktbw-bkw": {
    "d": "Veste tricotée à carreaux d'ANNIE HOOD, silhouette ample avec capuche. Pièce signature de la marque, alliant confort et esthétique streetwear minimaliste.",
    "t": "2026-12-24T13:42:32+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/annie-hood-knit-hoodie-knihdy-gry": {
+   "d": "Hoodie en maille classique de la marque ANNIE HOOD, silhouette ample avec capuche. Pièce emblématique du vestiaire streetwear, disponible uniquement en taille Small.",
+   "t": "2026-12-25T13:34:21+00:00"
   },
   "https://www.endclothing.com/en-eu/products/apc-ethan-logo-sweatshirt-cohgt-m27975-aae": {
    "d": "Sweatshirt en coton bio avec logo brodé, silhouette épurée typique de l'esthétique minimaliste d'A.P.C., pièce emblématique de la marque depuis sa fondation.",
@@ -2009,6 +2049,10 @@
    "d": "Carte parfumée en papier pour le linge, collection Viola Ametista. Édition limitée à motif floral caractéristique de la marque.",
    "t": "2026-12-24T13:42:01+00:00"
   },
+  "https://www.footshop.fr/fr/autres-accessoires/450262-calvin-klein-emblem-aop-denim-bea-blue.html": {
+   "d": "Jean droit en denim bleu clair avec logo imprimé. Signature minimaliste de la marque américaine, allure classique revisitée.",
+   "t": "2026-12-25T13:34:15+00:00"
+  },
   "https://www.footshop.fr/fr/autres-accessoires/87541-footshop-christmas-wrapping-paper.html": {
    "d": "Papier cadeau de Noël rouge, emballage universel typique des éditions festives de Footshop, rappelant les créations limitées de la marque.",
    "t": "2026-12-08T07:23:26+00:00"
@@ -2040,6 +2084,10 @@
   "https://www.footshop.fr/fr/chaussures-et-baskets-femme/370018-nike-w-air-max-sndr-hyper-violet-black-white-hydrangeas.html": {
    "d": "Modèle Nike W Air Max Sndr avec silhouette basse, matière synthétique mixte. Détails Hyper Violet et Hydrangeas, évolution de la ligne Air Max chez Nike.",
    "t": "2026-12-09T07:51:37+00:00"
+  },
+  "https://www.footshop.fr/fr/chaussures-et-baskets-femme/387097-nike-w-air-max-sndr-silver-black-white-anthracite.html": {
+   "d": "Chaussure Nike Air Max silhouette Sndr en cuir et mesh, coloris argenté noir anthracite. Édition récente reprenant l'ADT Air Max avec une coupe basse moderne.",
+   "t": "2026-12-25T13:34:18+00:00"
   },
   "https://www.footshop.fr/fr/chaussures-et-baskets-homme/475699-new-balance-1906-blue-bird-deep-end-team-navy.html": {
    "d": "La silhouette 1906 de New Balance présente un design rétro avec un amorti CUSH+ et une tige en mesh respirant. Cette version aux coloris Blue Bird/Deep End/Team Navy s'inscrit dans la réinterprétation moderne des modèles emblématiques de la marque.",
