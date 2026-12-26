@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-25T13:34:12+00:00",
+  "derniere_reussite": "2026-12-26T12:51:41+00:00",
   "fournisseur": "Gemini",
-  "notes": 536,
+  "notes": 548,
   "repli": true
  },
- "_maj": "2026-12-25T13:34:12+00:00",
+ "_maj": "2026-12-26T12:51:41+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -244,6 +244,10 @@
   "https://dimension-stores.com/products/304292-402": {
    "d": "La Nike SB Dunk Low Diamond Supply Co. propose une silhouette emblématique en cuir premium avec détails contrastants. Cette collaboration historique entre Nike et le magasin new-yorkais incarne l'union du skate et de la mode street.",
    "t": "2026-12-06T14:15:45+00:00"
+  },
+  "https://dimension-stores.com/products/308497-032": {
+   "d": "La Air Jordan 4 Retro Royalty arbore une silhouette emblématique en cuir avec des détails rétro, fidèle à l'héritage Jordan. Cette version revisitée conserve l'essence iconique de la lignée Air Jordan 4.",
+   "t": "2026-12-26T12:52:58+00:00"
   },
   "https://dimension-stores.com/products/308497-060-408452-060-bq7669-060-bq7670-060": {
    "d": "La silhouette iconique des Air Jordan 4 revisitée dans le coloris Bred emblématique. Cuir premium avec détails mesh et semelle amortie, héritage du design de 1989.",
@@ -869,6 +873,10 @@
    "d": "Pochette Céline Macadam en cuir marron, silhouette compacte avec détails minimalistes. Pièce emblématique de la maroquinerie Céline, incarnant l'élégance discrète de la maison.",
    "t": "2026-12-20T12:00:41+00:00"
   },
+  "https://dimension-stores.com/products/ci1184-146-408452-146-bq7669-146-bq7670-146": {
+   "d": "Cette sneaker assemble les coloris historiques de la franchise sur une tige en cuir blanc. Elle célèbre l'héritage de la silhouette par un collage asymétrique des teintes iconiques.",
+   "t": "2026-12-26T12:53:48+00:00"
+  },
   "https://dimension-stores.com/products/ci5646-001": {
    "d": "Sneakers Nike Air Max 90 Camowabb avec silhouette iconique et revêtement textile camo. Détails Air Max caractéristiques et design emblématique de la marque.",
    "t": "2026-12-23T13:36:42+00:00"
@@ -880,6 +888,10 @@
   "https://dimension-stores.com/products/cj0609-600": {
    "d": "Sneaker Nike Air Max 1 revisité avec une coloris Strawberry Lemonade. Silhouette iconique avec unité Air visible, mêlant cuir et mesh dans une estivale acidulée.",
    "t": "2026-12-12T07:37:12+00:00"
+  },
+  "https://dimension-stores.com/products/ck2925-001": {
+   "d": "La Air Jordan 4 Retro Olivia Kim No Cover arbore une silhouette emblématique rehaussée d'un cuir premium blanc contrasté avec des détails noirs, édition exclusive pour Dimension Stores.",
+   "t": "2026-12-26T12:52:55+00:00"
   },
   "https://dimension-stores.com/products/ck5692-600": {
    "d": "La silhouette emblématique des Air Jordan 3 revisitée en édition limitée avec un détail distinctif, rappelant l'héritage iconique de la Jordan Brand.",
@@ -941,6 +953,10 @@
    "d": "Sneakers Nike Air Max 270 React ENG Travis Scott Cactus Trails, silhouette fusionnant technologie et style signature. Détails cactus et branding exclusif pour une pièce emblématique de la collaboration.",
    "t": "2026-12-06T14:10:18+00:00"
   },
+  "https://dimension-stores.com/products/ct5342-007-ct5343-007-ct5344-007-ct5345-007": {
+   "d": "La silhouette iconique Air Jordan 4 revisitée avec des accents néon, mêlant cuir et mesh pour un rendu moderne tout en conservant l'ADN historique de la Jordan Brand.",
+   "t": "2026-12-26T12:53:09+00:00"
+  },
   "https://dimension-stores.com/products/ct8527-016-408452-016": {
    "d": "La silhouette iconique Air Jordan 4 revisitée dans une coloration Red Thunder. Cuir et mesh pour ce modèle emblématique de la Jordan Brand, célèbre pour son design innovant et son héritage dans le streetwear.",
    "t": "2026-12-06T14:07:12+00:00"
@@ -952,6 +968,10 @@
   "https://dimension-stores.com/products/ct8527-112-408452-112": {
    "d": "La silhouette iconique des Air Jordan 4 revisitée dans un éclatant Metallic Red. Ce modèle emblématique conserve sa structure distinctive avec un revêtement métallique audacieux, rappelant l'héritage de Jordan dans le streetwear.",
    "t": "2026-12-06T14:16:07+00:00"
+  },
+  "https://dimension-stores.com/products/ct8527-113": {
+   "d": "Cette sneaker reprend la silhouette iconique de quatre avec une empeigne en cuir blanc épuré rehaussée d'œillets métalliques verts. Ce coloris épuré s'inscrit dans la lignée des éditions minimalistes de la marque.",
+   "t": "2026-12-26T12:52:52+00:00"
   },
   "https://dimension-stores.com/products/ct8527-118": {
    "d": "La Air Jordan 4 Retro Metallic Orange adopte la silhouette emblématique de la ligne avec son revêtement en cuir et son système d'amorti visible. Cette version revisitée présente une finition métallique orange vif, rappelant les coloris audacieux de l'héritage Jordan.",
@@ -1193,6 +1213,14 @@
    "d": "La silhouette iconique des Air Jordan 4 revisitée dans son coloris Red Cement emblématique, avec son mesh respirant et son amorti Air visible. Un modèle phare de l'héritage Jordan, mêlant héritage et innovation.",
    "t": "2026-12-06T14:08:32+00:00"
   },
+  "https://dimension-stores.com/products/dh7138-006": {
+   "d": "Silhouette basse en toile noire texturée pour cette réinterprétation de la ligne signature de la marque. La structure conserve le renfort latéral et l'unité amortissante caractéristiques de ce modèle patrimonial.",
+   "t": "2026-12-26T12:53:42+00:00"
+  },
+  "https://dimension-stores.com/products/dh7138-006-dv0553-006": {
+   "d": "Cette silhouette emblématique de la ligne Jordan remplace son cuir traditionnel par une empeigne en toile noire. Les touches de gris neutre et de rouge complètent la structure rigide de cette déclinaison rétro.",
+   "t": "2026-12-26T12:53:46+00:00"
+  },
   "https://dimension-stores.com/products/dh7687-400": {
    "d": "Dunk SB Low Pro à silhouette classique en cuir avec détail FTC. Collaboration emblématique pour le skate, aux couleurs vives de la collection Lagoon Pulse.",
    "t": "2026-12-06T14:11:02+00:00"
@@ -1344,6 +1372,10 @@
   "https://dimension-stores.com/products/dv5255-200": {
    "d": "Sneaker Nike Air Force 1 Low collaboration Undefeated en cuir prime rose. Silhouette iconique revisitée avec détail signature de la marque.",
    "t": "2026-12-17T06:58:22+00:00"
+  },
+  "https://dimension-stores.com/products/dv6773-220": {
+   "d": "Cette Air Jordan 4 Retro associe le cuir velouté violet de l'upper à des finitions ton sur ton et des détails matelassés. Une silhouette emblématique qui prolonge l'esthétique épurée et mature signée par la maison A Ma Maniére.",
+   "t": "2026-12-26T12:52:18+00:00"
   },
   "https://dimension-stores.com/products/dx5549-400": {
    "d": "Nike Dunk SB Low Pro Why So Sad? : silhouette skate classique en cuir avec détail de sourire triste. Collaboration emblématique avec le mouvement mental Why So Sad?",
@@ -1917,6 +1949,10 @@
    "d": "La Air Jordan 1 Retro Hi de END. reprend le silhouette iconique avec son empeigne haute et son système Air-Sole. Détails signature : logo Swoosh et ailes Jordan sur cheville, dans l'héritage des basket-ball des années 80.",
    "t": "2026-12-25T13:34:34+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/alohas-tb-490-rife-leather-sneakers-s100707-06": {
+   "d": "Sneakers en cuir de la marque ALOHAS, modèle TB 490 Rife. Silhouette minimaliste avec détails épurés, représentant l'approche contemporaine de la marque.",
+   "t": "2026-12-26T12:51:43+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/annie-hood-checked-kntted-jacket-knijktbw-bkw": {
    "d": "Veste tricotée à carreaux d'ANNIE HOOD, silhouette ample avec capuche. Pièce signature de la marque, alliant confort et esthétique streetwear minimaliste.",
    "t": "2026-12-24T13:42:32+00:00"
@@ -1932,6 +1968,18 @@
   "https://www.endclothing.com/en-eu/products/aries-end-x-aries-moto-dodgem-airtex-short-en30108-01": {
    "d": "Shorts en airtex de la collection END. x Aries, silhouette moto avec cordon de serrage. Pièce emblématique de la marque, alliant estétique streetwear et fonctionnalité.",
    "t": "2026-12-06T14:13:16+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/asics-gel-nimbus-101-gore-tex-sneaker-1203a760-001": {
+   "d": "Asics GEL‑Nimbus 10.1 Gore‑Tex, sneaker unisexe, conserve la silhouette amortie emblématique de la gamme Nimbus tout en intégrant une membrane imperméable Gore‑Tex, première fois sur ce modèle, pour allier protection et légèreté.",
+   "t": "2026-12-26T12:53:52+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/asics-gel-quantum-360-i-sneaker-1203a750-600": {
+   "d": "Cette sneaker Asics GEL-Quantum 360 I adopte une silhouette technique axée sur la performance. Sa construction intègre un amorti intégral et un empeigne texturée, affirmant l'expertise de la marque dans le design fonctionnel.",
+   "t": "2026-12-26T12:53:55+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/asics-gt-2160-sneaker-1203a952-100": {
+   "d": "La GT-2160 d Asics revisite les codes de la course technique des années 2000 avec une empeigne en mesh aéré et des renforts synthétiques structurés. Cette sneaker intègre l amorti GEL signature au talon, confirmant la transition de la performance vers le vestiaire urbain.",
+   "t": "2026-12-26T12:53:56+00:00"
   },
   "https://www.endclothing.com/en-eu/products/club-1984-sl-athletics-t-shirt-sl-athletics-t-gry": {
    "d": "T-shirt en coton de la ligne Athletics de Club 1984, coupe Slim fit avec logo brodé sur la poitrine. Pièce signature de la marque, représentative de son héritage sportif rétro.",
