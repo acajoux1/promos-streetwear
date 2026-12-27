@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-26T12:51:41+00:00",
-  "fournisseur": "Gemini",
-  "notes": 548,
+  "derniere_reussite": "2026-12-27T13:01:41+00:00",
+  "fournisseur": "Z.ai",
+  "notes": 560,
   "repli": true
  },
- "_maj": "2026-12-26T12:51:41+00:00",
+ "_maj": "2026-12-27T13:01:41+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -332,6 +332,10 @@
   "https://dimension-stores.com/products/3sn231yoyo-h065": {
    "d": "Sneakers Dior B22 en toile bleue avec détails tricolores. Silhouette sportive revisitée dans l'héritage de la maison.",
    "t": "2026-12-06T14:06:38+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yrk-h065": {
+   "d": "Sneakers Dior B22 Purple Yellow en silhouette sport rétro. Couleurs contrastées et signature de la maison, dans la continuité des collaborations streetwear de la marque.",
+   "t": "2026-12-27T13:02:00+00:00"
   },
   "https://dimension-stores.com/products/3sn231yrk-h267": {
    "d": "Sneakers Dior B22 Yellow White Ebony Camel, silhouette sportive rehaussée de cuir et d'élégance, signature de l'expertise marquière dans le streetwear de luxe.",
@@ -1697,6 +1701,10 @@
    "d": "Sneakers New Balance 1906D Protection Pack en coloris Turtledove, silhouette emblématique revisité avec renforts techniques. Matériaux premium et design signature de la ligne Protection Pack.",
    "t": "2026-12-06T14:17:56+00:00"
   },
+  "https://dimension-stores.com/products/m1906de": {
+   "d": "Sneakers New Balance 1906D Protection Pack White. Silhouette réinterprétée de la ligne 1906 avec renforts en mesh respirant et semelle amortie, signature du design technique de la marque.",
+   "t": "2026-12-27T13:01:46+00:00"
+  },
   "https://dimension-stores.com/products/m1906nln": {
    "d": "Sneakers New Balance 1906 LUNAR YEAR, silhouette réinterprétée avec des détails inspirés du Nouvel An lunaire, alliant héritage de la marque et esthétique contemporaine.",
    "t": "2026-12-07T07:40:37+00:00"
@@ -1913,6 +1921,10 @@
    "d": "Hoodie oversize en coton avec logo BB brodé blanc. Pièce emblématique de l'esthétique contemporaine de la maison.",
    "t": "2026-12-08T07:23:46+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/aape-logo-mohair-knit-sweater-aapknmb373xxnbkx": {
+   "d": "Sweater en mohair avec logo AAPE, silhouette ample. Pièce emblématique de la diffusion streetwear de la marque japonaise.",
+   "t": "2026-12-27T13:02:07+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/adanola-ultimate-asymmetric-double-strap-bralette-adbra-cbrown": {
    "d": "Bralette asymétrique à double bretelle Adanola, silhouette moderne en matière stretch. Pièce signature de la marque, alliant confort et esthétique streetwear minimaliste.",
    "t": "2026-12-06T14:14:47+00:00"
@@ -1969,6 +1981,18 @@
    "d": "Shorts en airtex de la collection END. x Aries, silhouette moto avec cordon de serrage. Pièce emblématique de la marque, alliant estétique streetwear et fonctionnalité.",
    "t": "2026-12-06T14:13:16+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/asics-gel-cumulus-16-sneakers-1203a888-750": {
+   "d": "Sneakers Asics Gel-Cumulus 16 avec technologie de gel amorti pour un confort optimal. Silhouette emblématique de la marque, alliant performance et style intemporel.",
+   "t": "2026-12-27T13:02:33+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/asics-gel-kayano-20-sneakers-1203a884-400": {
+   "d": "Sneakers Asics Gel-Kayano 20, silhouette emblématique avec technologie Gel amortie et renforts structurés, pièce signature de la running heritage revisitée pour le streetwear.",
+   "t": "2026-12-27T13:02:47+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/asics-gel-kinetic-fluent-sneakers-1203a591-103": {
+   "d": "Sneakers femmes Asics Gel-Kinetic Fluent avec technologie Gel amortie et empeigne en mesh. Silhouette dynamique héritière de l'expertise running de la marque.",
+   "t": "2026-12-27T13:02:51+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/asics-gel-nimbus-101-gore-tex-sneaker-1203a760-001": {
    "d": "Asics GEL‑Nimbus 10.1 Gore‑Tex, sneaker unisexe, conserve la silhouette amortie emblématique de la gamme Nimbus tout en intégrant une membrane imperméable Gore‑Tex, première fois sur ce modèle, pour allier protection et légèreté.",
    "t": "2026-12-26T12:53:52+00:00"
@@ -1976,6 +2000,10 @@
   "https://www.endclothing.com/en-eu/products/asics-gel-quantum-360-i-sneaker-1203a750-600": {
    "d": "Cette sneaker Asics GEL-Quantum 360 I adopte une silhouette technique axée sur la performance. Sa construction intègre un amorti intégral et un empeigne texturée, affirmant l'expertise de la marque dans le design fonctionnel.",
    "t": "2026-12-26T12:53:55+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/asics-gel-sd-lyte-sneakers-1203a886-100": {
+   "d": "Sneakers Asics Gel-Sd-Lyte avec silhouette classique et empeigne en maille respirante. Détails rétro typiques de la ligne Gel-Sd-Lyte, emblématique de l'histoire running de la marque.",
+   "t": "2026-12-27T13:02:55+00:00"
   },
   "https://www.endclothing.com/en-eu/products/asics-gt-2160-sneaker-1203a952-100": {
    "d": "La GT-2160 d Asics revisite les codes de la course technique des années 2000 avec une empeigne en mesh aéré et des renforts synthétiques structurés. Cette sneaker intègre l amorti GEL signature au talon, confirmant la transition de la performance vers le vestiaire urbain.",
@@ -2137,6 +2165,10 @@
    "d": "Chaussure Nike Air Max silhouette Sndr en cuir et mesh, coloris argenté noir anthracite. Édition récente reprenant l'ADT Air Max avec une coupe basse moderne.",
    "t": "2026-12-25T13:34:18+00:00"
   },
+  "https://www.footshop.fr/fr/chaussures-et-baskets-homme/465001-asics-gel-cumulus-16-white-cream.html": {
+   "d": "La silhouette emblématique des Gel-Cumulus 16 combine amorti Gel et mesh respirant pour un confort optimal. Ce modèle iconique incarne l'expertise technologique d'Asics dans le running depuis 1994.",
+   "t": "2026-12-27T13:02:42+00:00"
+  },
   "https://www.footshop.fr/fr/chaussures-et-baskets-homme/475699-new-balance-1906-blue-bird-deep-end-team-navy.html": {
    "d": "La silhouette 1906 de New Balance présente un design rétro avec un amorti CUSH+ et une tige en mesh respirant. Cette version aux coloris Blue Bird/Deep End/Team Navy s'inscrit dans la réinterprétation moderne des modèles emblématiques de la marque.",
    "t": "2026-12-24T13:42:07+00:00"
@@ -2156,6 +2188,10 @@
   "https://www.footshop.fr/fr/sweats-a-capuche-homme/365113-ftshp-rftw-hoodie-unisex-blue.html": {
    "d": "Hoodie en coton de coupe ample avec capuche ajustable. Pièce signature de FTSHP, réinterprétation du style RFTW dans une teinte bleue unisexe.",
    "t": "2026-12-19T11:55:29+00:00"
+  },
+  "https://www.footshop.fr/fr/sweats-a-capuche-homme\\/365113-ftshp-rftw-hoodie-unisex-blue.html": {
+   "d": "Hoodie en coton épais de coupe unisexe, signature FTSHP. Logo discret et coupe ample, héritage de la scène streetwear underground.",
+   "t": "2026-12-27T13:01:52+00:00"
   },
   "https://www.footshop.fr/fr/t-shirts/354793-ftshp-x-spiritual-gangster-t-shirt-unisex-dark-prism.html": {
    "d": "Tissu coton épais pour ce tee UNISEX à coupe ample. Logo Spiritual Gangster imprimé en contraste, collaboration typique de l'esthétique FTSHP.",
@@ -2200,6 +2236,18 @@
   "https://www.starcowparis.com/products/levis-501-original-honeybee": {
    "d": "Ce jean droit associe une toile de coton robuste à un délavage miel nuancé. Cette réinterprétation du modèle fondateur prolonge l'héritage workwear de la marque par une patine authentique.",
    "t": "2026-12-23T13:38:40+00:00"
+  },
+  "https://www.starcowparis.com/products/propper-bdu-btn-fly-cot-pant-olive": {
+   "d": "Pantalon BDU coupe classique en toile olive, fermeture boutons et élastique à la taille. Pièce iconique réinterprétée par Propper dans sa collection militaire revisitée.",
+   "t": "2026-12-27T13:03:01+00:00"
+  },
+  "https://www.starcowparis.com/products/starcow-bdu-shorts-coyote": {
+   "d": "Short BDU en toile coyote, coupe ample avec poches latérales et cargo. Starcow revisite le militaire avec son estétique street caractéristique.",
+   "t": "2026-12-27T13:03:05+00:00"
+  },
+  "https://www.starcowparis.com/products/starcow-rothco-bdu-shorts-kakhi": {
+   "d": "Short BDU en coton kaki, coupe droite avec poches latérales et cargo. Pièce emblématique du vestiaire Starcow, revisitée dans une version estivale.",
+   "t": "2026-12-27T13:03:08+00:00"
   }
  }
 }
