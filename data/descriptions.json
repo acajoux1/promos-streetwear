@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-27T13:01:41+00:00",
-  "fournisseur": "Z.ai",
-  "notes": 560,
+  "derniere_reussite": "2026-12-28T16:22:55+00:00",
+  "fournisseur": "Gemini",
+  "notes": 572,
   "repli": true
  },
- "_maj": "2026-12-27T13:01:41+00:00",
+ "_maj": "2026-12-28T16:22:55+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -469,9 +469,17 @@
    "d": "Sneakers Speed Trainer de Balenciaga en cuir noir avec inserts rouges. Silhouette distinctive emblématique de l'esthétique contemporaine de la marque.",
    "t": "2026-12-06T14:16:16+00:00"
   },
+  "https://dimension-stores.com/products/530353w05g01000": {
+   "d": "Cette sneaker Balancega Speed Trainer noire épouse le pied dans une silhouette chaussette en maille technique. Elle incarne l'esthétique minimaliste radicale de la maison et son virage vers le sportswear technique.",
+   "t": "2026-12-28T16:23:15+00:00"
+  },
   "https://dimension-stores.com/products/538416-700": {
    "d": "Sneakers Nike Air Max 95 en coloris wheat, silhouette emblématique avec son design inspiré de l'anatomie. Technologie Air Max visible à l'arrière, marque d'une innovation récurrente chez Nike.",
    "t": "2026-12-06T14:15:29+00:00"
+  },
+  "https://dimension-stores.com/products/542023w1gb1000": {
+   "d": "Sneakers Balenciaga TRACK BLACK 1.0, silhouette de course réinterprétée avec mesh technique et semelle épaisse. Marque emblématique de l'oversize et du déconstructivisme.",
+   "t": "2026-12-28T16:23:05+00:00"
   },
   "https://dimension-stores.com/products/553558-034-553560-034": {
    "d": "La Air Jordan 1 Low Crimson Tint adopte la silhouette classique rétro avec un upper en cuir souple et détail perforé. Cette version low incarne l'héritage Jordan avec une teinte distinctive qui renforce son statut de pièce iconique.",
@@ -768,6 +776,10 @@
   "https://dimension-stores.com/products/b75571-fu8961-fu9005": {
    "d": "Sneakers Adidas Yeezy Boost 700 Wave Runner, silhouette rétro-futuriste en mesh et cuir, emblème de la collaboration entre Adidas et Kanye West.",
    "t": "2026-12-09T07:52:46+00:00"
+  },
+  "https://dimension-stores.com/products/balenciagacityblack": {
+   "d": "Sac à main en cuir noir avec finitions dorées, silhouette compacte caractéristique de la ligne City. Pièce emblématique de l'esthétique contemporaine de Balenciaga, alliant minimalisme et détails luxueux.",
+   "t": "2026-12-28T16:23:10+00:00"
   },
   "https://dimension-stores.com/products/bm513v3y78-001": {
    "d": "Short en coton noir avec logo monogramme Givenchy. Silhouette droite, emblématique de l'esthétique streetwear de la maison depuis les années 2000.",
@@ -1821,6 +1833,10 @@
    "d": "Ce portefeuille carré en cuir Epi Bleu Tolède s'inscrit dans la tradition malletière de la maison par son grain distinctif. Sa silhouette rigide et sa teinte profonde structurent durablement l'essentiel de la petite maroquinerie.",
    "t": "2026-12-23T13:36:27+00:00"
   },
+  "https://dimension-stores.com/products/minicityred": {
+   "d": "Sac à main en cuir rouge, silhouette compacte Mini City caractéristique du style architectural de Balenciaga. Pièce iconique de la maroquinerie de la maison, revisitant un modèle emblématique avec une te vive.",
+   "t": "2026-12-28T16:23:13+00:00"
+  },
   "https://dimension-stores.com/products/mm6-japanese-leather-black-big": {
    "d": "Sac cabas en cuir japonais noir, silhouette épurée typique de MM6. Détails minimalistes hérités de l'ADN déconstructé de la Maison Margiela.",
    "t": "2026-12-06T14:17:51+00:00"
@@ -2009,6 +2025,14 @@
    "d": "La GT-2160 d Asics revisite les codes de la course technique des années 2000 avec une empeigne en mesh aéré et des renforts synthétiques structurés. Cette sneaker intègre l amorti GEL signature au talon, confirmant la transition de la performance vers le vestiaire urbain.",
    "t": "2026-12-26T12:53:56+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/billionaire-boys-club-arch-logo-wide-leg-sweatpants-b25409-blk": {
+   "d": "Pantalon jogging large en molleton avec logo arch en tissu. Édition signature de la marque aux couleurs pop.",
+   "t": "2026-12-28T16:23:19+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/butter-goods-jive-cord-jacket-bg253602-mus": {
+   "d": "Veste en coton corduroy de Butter Goods, silhouette ample avec détails caractéristiques de la marque. Pièce emblématique de la collection streetwear contemporaine.",
+   "t": "2026-12-28T16:23:42+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/club-1984-sl-athletics-t-shirt-sl-athletics-t-gry": {
    "d": "T-shirt en coton de la ligne Athletics de Club 1984, coupe Slim fit avec logo brodé sur la poitrine. Pièce signature de la marque, représentative de son héritage sportif rétro.",
    "t": "2026-12-06T14:15:13+00:00"
@@ -2133,6 +2157,10 @@
    "d": "Papier cadeau de Noël rouge, emballage universel typique des éditions festives de Footshop, rappelant les créations limitées de la marque.",
    "t": "2026-12-08T07:23:26+00:00"
   },
+  "https://www.footshop.fr/fr/casquettes/446233-puma-x-represent-bb-cap-puma-black.html": {
+   "d": "Casquette en coton noir avec logo Puma, silhouette classique BB Cap issue de la collaboration avec REPRESENT, marque londonienne spécialisée dans le streetwear.",
+   "t": "2026-12-28T16:22:57+00:00"
+  },
   "https://www.footshop.fr/fr/casquettes/446287-puma-x-skepta-cap-puma-white.html": {
    "d": "Casquette PUMA x SKEPTA en blanc, silhouette classique avec logo brodé sur la face avant. Collaboration entre PUMA et le rappeur SKEPTA, représentative de l'engagement de la marque dans le streetwear.",
    "t": "2026-12-19T11:55:53+00:00"
@@ -2197,6 +2225,10 @@
    "d": "Tissu coton épais pour ce tee UNISEX à coupe ample. Logo Spiritual Gangster imprimé en contraste, collaboration typique de l'esthétique FTSHP.",
    "t": "2026-12-09T07:51:31+00:00"
   },
+  "https://www.starcowparis.com/products/carhartt-brandon-short-blue-sand-bleached-femme": {
+   "d": "Short en coton denim bleu délavé, coupe droite avec ourlet frangé. Pièce emblématique de la collection Carhartt WIP pour femme, revisitée dans un esprit vintage.",
+   "t": "2026-12-28T16:23:25+00:00"
+  },
   "https://www.starcowparis.com/products/copie-de-874-fifty-years-brown": {
    "d": "Pantalon 874 Light Green de Dickies, coupe droite en coton léger. Emblématique de la marque, revisité dans une teinte verte acidulée.",
    "t": "2026-12-24T13:42:10+00:00"
@@ -2229,6 +2261,18 @@
    "d": "Pantalon de travail classique en coton olive, coupe droite ajustée. Pièce emblématique de la marque américaine, réinterprétée dans une teinte discrète.",
    "t": "2026-12-24T13:42:29+00:00"
   },
+  "https://www.starcowparis.com/products/dickies-canvas-chap-sw-short-black": {
+   "d": "Short Dickies en toile noire, coupe classique avec ceinture intégrée. Pièce iconique de la marque américaine, emblème du travail et du streetwear depuis 1922.",
+   "t": "2026-12-28T16:23:57+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-duck-canvas-chap-short-cloud": {
+   "d": "Ce short Dickies en toile canvas adopte une coupe ample inspirée des pantalons de travail traditionnels de la marque. Les empiècements façon chaps renforcent sa structure utilitaire tout en affirmant son ancrage dans l heritage workwear.",
+   "t": "2026-12-28T16:23:59+00:00"
+  },
+  "https://www.starcowparis.com/products/disckies-canvas-carpenter-pant-lighweigh-black": {
+   "d": "Pantalon de travail en canvas léger, silhouette droite caractéristique des Carpenter Pants Dickies. Version allégée de leur modèle emblématique, conservant la durabilité et le style utilitaire de la marque.",
+   "t": "2026-12-28T16:23:49+00:00"
+  },
   "https://www.starcowparis.com/products/levis-501-original-basil-barton": {
    "d": "Jean 501 Original Levi's coupe droite en denim brut, emblème historique de la marque avec ses rivets en cuir et ourlet brut. Basil Barton édition limitée pour Starcow Paris, fidèle à l'héritage workwear américain.",
    "t": "2026-12-20T12:02:05+00:00"
@@ -2244,6 +2288,10 @@
   "https://www.starcowparis.com/products/starcow-bdu-shorts-coyote": {
    "d": "Short BDU en toile coyote, coupe ample avec poches latérales et cargo. Starcow revisite le militaire avec son estétique street caractéristique.",
    "t": "2026-12-27T13:03:05+00:00"
+  },
+  "https://www.starcowparis.com/products/starcow-bdu-shorts-khaki-camo": {
+   "d": "Shorts BDI Starcow en toile kaki, coupe droite avec poches latérales. Pièce iconique revisitée par la marque parisienne dans son estétique utilitaire.",
+   "t": "2026-12-28T16:23:02+00:00"
   },
   "https://www.starcowparis.com/products/starcow-rothco-bdu-shorts-kakhi": {
    "d": "Short BDU en coton kaki, coupe droite avec poches latérales et cargo. Pièce emblématique du vestiaire Starcow, revisitée dans une version estivale.",
