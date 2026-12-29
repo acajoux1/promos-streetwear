@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-28T16:22:55+00:00",
-  "fournisseur": "Gemini",
-  "notes": 572,
+  "derniere_reussite": "2026-12-29T14:54:18+00:00",
+  "fournisseur": "Z.ai",
+  "notes": 584,
   "repli": true
  },
- "_maj": "2026-12-28T16:22:55+00:00",
+ "_maj": "2026-12-29T14:54:18+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -176,6 +176,10 @@
   "https://dimension-stores.com/products/1aarqh": {
    "d": "Sneakers Louis Vuitton en toile beige et blanc, silhouette skate classique avec logo contrasté. Pièce emblématique de l'entrée de la maison dans le streetwear.",
    "t": "2026-12-06T14:06:43+00:00"
+  },
+  "https://dimension-stores.com/products/1aarrs": {
+   "d": "Sneakers Louis Vuitton Skate Marine, silhouette skate classique en cuir avec détails signature LV. Pièce emblématique de la collection streetwear de la maison.",
+   "t": "2026-12-29T14:54:35+00:00"
   },
   "https://dimension-stores.com/products/1abnis": {
    "d": "Sneaker Louis Vuitton en cuir blanc avec signature vert pomme, silhouette sportive emblématique de la maison. Pièce signature réinterprétant le style urbain avec le savoir-faire artisanal de la marque.",
@@ -944,6 +948,10 @@
   "https://dimension-stores.com/products/cp9654": {
    "d": "Sneakers Adidas Yeezy Boost 350 V2 Zebra. Silhouette emblématique avec matière Primeknit distinctive, motif zebra iconique de la collaboration Kanye West.",
    "t": "2026-12-06T14:07:15+00:00"
+  },
+  "https://dimension-stores.com/products/crtz0327-011": {
+   "d": "Tee-shirt Western en maille ouverte blanc, coupe ample typique de la streetwear. Détails signature de la marque britannique, emblématique de l'esthétique urbale de Corteiz.",
+   "t": "2026-12-29T14:55:53+00:00"
   },
   "https://dimension-stores.com/products/ct0856-100": {
    "d": "Dunk Low revisitée par Off-White en cuir vert pin, avec signature Swoosh et bandes rouges. Pièce iconique de la collaboration entre Nike et Virgil Abloh, marquant l'entrée du designer dans l'univers sneaker.",
@@ -2033,6 +2041,18 @@
    "d": "Veste en coton corduroy de Butter Goods, silhouette ample avec détails caractéristiques de la marque. Pièce emblématique de la collection streetwear contemporaine.",
    "t": "2026-12-28T16:23:42+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/carhartt-wip-brandon-pant-i033746-895f": {
+   "d": "Pantalon large en denim pour femme, silhouette ample caractéristique de la ligne WIP. Détails minimalistes dans l'esprit utilitaire historique de la marque.",
+   "t": "2026-12-29T14:55:03+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/carhartt-wip-everson-pants-i036310-3hvg": {
+   "d": "Pantalons largeur éverson en denim de Carhartt WIP, coupe évasée emblématique de la marque. Détails signature renforcés pour durabilité et style workwear revisité.",
+   "t": "2026-12-29T14:55:06+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/champion-for-e-by-end-crew-sweatshirt-emerald-221755-kk001": {
+   "d": "Sweat à manches longues Champion pour END., en emerald. Silhouette classique avec logo brodé, pièce de la collaboration saisonnière.",
+   "t": "2026-12-29T14:55:08+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/club-1984-sl-athletics-t-shirt-sl-athletics-t-gry": {
    "d": "T-shirt en coton de la ligne Athletics de Club 1984, coupe Slim fit avec logo brodé sur la poitrine. Pièce signature de la marque, représentative de son héritage sportif rétro.",
    "t": "2026-12-06T14:15:13+00:00"
@@ -2048,6 +2068,22 @@
   "https://www.endclothing.com/en-eu/products/converse-chuck-70-canvas-ltd-sneaker-a18970c": {
    "d": "Silhouette montante en toile épaisse dotée de surpiqûres renforcées et d'une semelle vulcanisée vieillie. Cette réédition fidèle aux archives prolonge l'héritage intemporel de la marque sur les parquets et l'asphalte.",
    "t": "2026-12-20T12:01:13+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/converse-chuck-taylor-1970s-ox-sneaker-a15033c": {
+   "d": "Sneaker Chuck Taylor 1970s Ox avec silhouette rétro et semelle épaisse. Version revisitée du modèle iconique avec détails vintage et coupe basse.",
+   "t": "2026-12-29T14:55:40+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/damson-madder-alba-shirt-rs26-dm-3064": {
+   "d": "Chemise en denim Damson Madder Alba, coupe ajustée pour femmes. Pièce signature de la marque, revisitée avec une attention artisanale aux détails.",
+   "t": "2026-12-29T14:55:58+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/diadora-mythos-star-sneaker-501-181239-c0385": {
+   "d": "Sneaker Mythos Star de Diadora, silhouette rétro avec emblème caractéristique, cuir et caoutchouc, modèle iconique de l'héritage italien de la marque.",
+   "t": "2026-12-29T14:56:02+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/dickies-874-original-fit-work-pant-dk0a4xk6blk1": {
+   "d": "Pantalon droit Dickies 874 Original Fit en coton robuste, emblème du travailleur depuis 1922. Silhouette classique avec ceinture à boucle métallique et renforts aux genoux.",
+   "t": "2026-12-29T14:56:10+00:00"
   },
   "https://www.endclothing.com/en-eu/products/dime-classic-dimecraft-hoodie-dimeho2549ash": {
    "d": "Hoodie en coton épais, coupe ajustée emblématique de Dime, avec logo brodé discret. Pièce signature de la marque, réinterprétation moderne d'un classique streetwear.",
@@ -2264,6 +2300,18 @@
   "https://www.starcowparis.com/products/dickies-canvas-chap-sw-short-black": {
    "d": "Short Dickies en toile noire, coupe classique avec ceinture intégrée. Pièce iconique de la marque américaine, emblème du travail et du streetwear depuis 1922.",
    "t": "2026-12-28T16:23:57+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-chase-city-jacket-black": {
+   "d": "Parka Chase City de Dickies, coupe droite en nylon mat avec capuche amovible. Pièce emblématique de la marque, incarnant son héritage workwear revisité pour un usage urbain.",
+   "t": "2026-12-29T14:55:29+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-chase-city-whitecap-gray": {
+   "d": "Blouson Chase City de Dickies en gris anthracite avec coupe droite. Matière coton résistante, détails logo brodé sur la poitrine, héritage du travailwear américain.",
+   "t": "2026-12-29T14:55:35+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-clancy-heavyweight-hoodie-black": {
+   "d": "Hoodie oversize en coton épais, capuche ajustée avec cordon. Pièce iconique du vestiaire Dickies, héritée de leur héritage workwear.",
+   "t": "2026-12-29T14:55:37+00:00"
   },
   "https://www.starcowparis.com/products/dickies-duck-canvas-chap-short-cloud": {
    "d": "Ce short Dickies en toile canvas adopte une coupe ample inspirée des pantalons de travail traditionnels de la marque. Les empiècements façon chaps renforcent sa structure utilitaire tout en affirmant son ancrage dans l heritage workwear.",
