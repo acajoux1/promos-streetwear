@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-29T14:54:18+00:00",
-  "fournisseur": "Z.ai",
-  "notes": 584,
+  "derniere_reussite": "2026-12-30T14:06:26+00:00",
+  "fournisseur": "Gemini",
+  "notes": 596,
   "repli": true
  },
- "_maj": "2026-12-29T14:54:18+00:00",
+ "_maj": "2026-12-30T14:06:26+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -269,6 +269,10 @@
    "d": "La silhouette iconique de l'Air Jordan 4 revisitée avec un design inspiré du basketball des années 90, mêlant cuir et mesh pour un rendu à la fois rétro et moderne. Une version qui célèbre l'héritage de la Jordan Brand tout en apportant une touche contemporaine à ce modèle culte.",
    "t": "2026-12-10T07:58:10+00:00"
   },
+  "https://dimension-stores.com/products/3sh118ynt-h060": {
+   "d": "Silhouette basse en toile transparente à motif oblique signée Kim Jones. Cette sneaker associe une semelle en caoutchouc technique à un empiècement latéral emblématique.",
+   "t": "2026-12-30T14:07:10+00:00"
+  },
   "https://dimension-stores.com/products/3sn231yao-h061": {
    "d": "Sneakers Dior B22 Yellow Red, silhouette sportive revisitant le style de la marque. Matériaux premium et coloris contrastés typiques de l'esthétique contemporaine de la maison.",
    "t": "2026-12-06T14:09:01+00:00"
@@ -413,6 +417,10 @@
    "d": "Dior B30 Noir : silhouette réinterprétée de la B30 classique en cuir noir lisse, détail signature sur le talon, héritage de l'expertise marquière dans le luxe sportif.",
    "t": "2026-12-06T14:13:05+00:00"
   },
+  "https://dimension-stores.com/products/3sn279zmc-h866": {
+   "d": "Silhouette inspirée du running technique avec une empeigne en mesh technique beige et des empiècements réfléchissants contrastés. Cette sneaker intègre les codes contemporains de la maison à travers des signatures graphiques discrètes et une semelle sculptée.",
+   "t": "2026-12-30T14:07:34+00:00"
+  },
   "https://dimension-stores.com/products/3sn279znd-h000": {
    "d": "Sneakers Dior B30 White en toile blanche avec semelle épaisse, signature du style streetwear de la maison depuis sa réinterprétation des baskets classiques.",
    "t": "2026-12-06T14:09:06+00:00"
@@ -425,6 +433,10 @@
    "d": "Sneakers Dior B30 Reflective CD30 Blue Grey, silhouette réinterprétée avec détails réfléchis, marquant l'évolution du design iconique de la maison.",
    "t": "2026-12-06T14:13:07+00:00"
   },
+  "https://dimension-stores.com/products/3sn279zrd-h664": {
+   "d": "Silhouette running rétro aux lignes techniques, associant mesh respirant et empiècements en cuir suédé. Cette sneaker incarne l'esthétique contemporaine de la maison par ses contrastes de teintes profondes et sa signature graphique latérale.",
+   "t": "2026-12-30T14:07:31+00:00"
+  },
   "https://dimension-stores.com/products/3sn279zrd-h680": {
    "d": "Sneakers Dior B30 Kaki en cuir, silhouette sport réinterprétée avec signature contrastée. Pièce emblématique de la ligne streetwear de la maison.",
    "t": "2026-12-06T14:13:03+00:00"
@@ -433,9 +445,17 @@
    "d": "Sneakers Dior B30 Triple Black, silhouette réinterprétée de la B30 classique en cuir noir mat avec détails signature de la marque. Édition exclusive pour Dimension Stores, disponible en tailles 37,5 à 38.",
    "t": "2026-12-14T08:23:53+00:00"
   },
+  "https://dimension-stores.com/products/3sn279zyg-h869": {
+   "d": "Silhouette massive en mesh blanc rehaussée de cuir de veau métallisé argenté. Cette sneaker incarne l'esthétique technique contemporaine de la maison Dior.",
+   "t": "2026-12-30T14:07:42+00:00"
+  },
   "https://dimension-stores.com/products/3sn279zyk-h882": {
    "d": "Sneakers Dior B30 Silver Dark Grey, silhouette réinterprétée de la basket emblématique avec un upper en cuir gris anthracite et semelle épaisse signature.",
    "t": "2026-12-06T14:13:10+00:00"
+  },
+  "https://dimension-stores.com/products/3sn27zij610610": {
+   "d": "Cette sneaker basse en cuir lisse affiche un empiècement Dior Oblique Galaxy sur les côtés. Sa semelle en gomme bicolore complète la ligne de la maison.",
+   "t": "2026-12-30T14:07:20+00:00"
   },
   "https://dimension-stores.com/products/401-070-30-grey": {
    "d": "Pantalon de jogging en coton gris avec motif en forme de couronne, signature de Denim Tears. Silhouette décontractée revisitant le streetwear avec une esthétique culturelle affirmée.",
@@ -976,6 +996,10 @@
   "https://dimension-stores.com/products/ct2864-200-cv2414-200-cv2413-200": {
    "d": "Sneakers Nike Air Max 270 React ENG Travis Scott Cactus Trails, silhouette fusionnant technologie et style signature. Détails cactus et branding exclusif pour une pièce emblématique de la collaboration.",
    "t": "2026-12-06T14:10:18+00:00"
+  },
+  "https://dimension-stores.com/products/ct5053-001": {
+   "d": "Cette sneaker basse associe des superpositions à motif bandana et un empiècement en tartan écossais sur les panneaux latéraux. Les lacets épais en corde rappellent les codes esthétiques de la collaboration avec le label Cactus Jack.",
+   "t": "2026-12-30T14:06:41+00:00"
   },
   "https://dimension-stores.com/products/ct5342-007-ct5343-007-ct5344-007-ct5345-007": {
    "d": "La silhouette iconique Air Jordan 4 revisitée avec des accents néon, mêlant cuir et mesh pour un rendu moderne tout en conservant l'ADN historique de la Jordan Brand.",
@@ -2077,6 +2101,10 @@
    "d": "Chemise en denim Damson Madder Alba, coupe ajustée pour femmes. Pièce signature de la marque, revisitée avec une attention artisanale aux détails.",
    "t": "2026-12-29T14:55:58+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/damson-madder-rene-crew-jumper-rs26-dm-3053": {
+   "d": "Ce pull damson madder rene conjugue une maille texturée à une silhouette ample fidèle aux standards contemporains de la marque. Ses finitions côtelées soulignent une coupe décontractée qui s'inscrit dans la lignée de leurs vestiaires casual.",
+   "t": "2026-12-30T14:06:57+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/diadora-mythos-star-sneaker-501-181239-c0385": {
    "d": "Sneaker Mythos Star de Diadora, silhouette rétro avec emblème caractéristique, cuir et caoutchouc, modèle iconique de l'héritage italien de la marque.",
    "t": "2026-12-29T14:56:02+00:00"
@@ -2092,6 +2120,10 @@
   "https://www.endclothing.com/en-eu/products/dime-classic-steampunk-hoodie-dimesp2541ash": {
    "d": "Hoodie en coton de la marque Dime, silhouette classique avec capuche. Détails steampunk caractéristiques, emblématique de l'estétique urbaine de la marque.",
    "t": "2026-12-06T14:12:51+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/end-x-adidas-x-neighborhood-away-football-h47939": {
+   "d": "Cette écharpe de supporter issue de la collaboration tripartite fusionne l'esthétique du football et l'identité graphique des labels. Le design intègre les codes visuels historiques des partenaires sur une maille dense aux finitions frangées.",
+   "t": "2026-12-30T14:06:28+00:00"
   },
   "https://www.endclothing.com/en-eu/products/end-x-andwander-key-float-5745187529-010": {
    "d": "Porte-clés en nylon recyclé de la collaboration END. x and wander. Design minimaliste avec logo brodé, fidèle à l'esthétique technique et durable de la marque japonaise.",
@@ -2229,6 +2261,10 @@
    "d": "Chaussure Nike Air Max silhouette Sndr en cuir et mesh, coloris argenté noir anthracite. Édition récente reprenant l'ADT Air Max avec une coupe basse moderne.",
    "t": "2026-12-25T13:34:18+00:00"
   },
+  "https://www.footshop.fr/fr/chaussures-et-baskets-homme/397111-nike-air-zoom-spiridon-off-noir-off-noir-black-cave-purple.html": {
+   "d": "Cette sneaker Nike Air Zoom Spiridon associe des tons sombres et violets sur une silhouette running technique. Elle réaffirme l'héritage performance de la marque par son amorti visible et ses empiècements texturés caractéristiques.",
+   "t": "2026-12-30T14:06:29+00:00"
+  },
   "https://www.footshop.fr/fr/chaussures-et-baskets-homme/465001-asics-gel-cumulus-16-white-cream.html": {
    "d": "La silhouette emblématique des Gel-Cumulus 16 combine amorti Gel et mesh respirant pour un confort optimal. Ce modèle iconique incarne l'expertise technologique d'Asics dans le running depuis 1994.",
    "t": "2026-12-27T13:02:42+00:00"
@@ -2312,6 +2348,18 @@
   "https://www.starcowparis.com/products/dickies-clancy-heavyweight-hoodie-black": {
    "d": "Hoodie oversize en coton épais, capuche ajustée avec cordon. Pièce iconique du vestiaire Dickies, héritée de leur héritage workwear.",
    "t": "2026-12-29T14:55:37+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-clancy-heavyweight-sweat-black": {
+   "d": "Sweat en coton épais de la gamme Heavyweight, silhouette classique avec col en côtes et poches kangourou. Pièce emblématique de Dickies, incarnant son héritage de vêtements de travail résistants.",
+   "t": "2026-12-30T14:06:43+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-clancy-heavyweight-sweat-heather-grey": {
+   "d": "Ce sweat gris chiné en coton épais adopte une coupe ample caractéristique du vestiaire utilitaire de Dickies. Ses finitions robustes et son grammage élevé soulignent la durabilité historique de la marque américaine.",
+   "t": "2026-12-30T14:06:53+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-dc-carpenter-pant-sw-black": {
+   "d": "Ce pantalon de travail Dickies adopte une coupe ample caractéristique des silhouettes utilitaires. Confectionné dans une toile robuste noire, il intègre les poches à outils et les renforts rivetés traditionnels de la marque.",
+   "t": "2026-12-30T14:07:08+00:00"
   },
   "https://www.starcowparis.com/products/dickies-duck-canvas-chap-short-cloud": {
    "d": "Ce short Dickies en toile canvas adopte une coupe ample inspirée des pantalons de travail traditionnels de la marque. Les empiècements façon chaps renforcent sa structure utilitaire tout en affirmant son ancrage dans l heritage workwear.",
