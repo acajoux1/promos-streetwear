@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-30T14:06:26+00:00",
-  "fournisseur": "Gemini",
-  "notes": 596,
+  "derniere_reussite": "2026-12-31T14:20:45+00:00",
+  "fournisseur": "Z.ai",
+  "notes": 608,
   "repli": true
  },
- "_maj": "2026-12-30T14:06:26+00:00",
+ "_maj": "2026-12-31T14:20:45+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -184,6 +184,10 @@
   "https://dimension-stores.com/products/1abnis": {
    "d": "Sneaker Louis Vuitton en cuir blanc avec signature vert pomme, silhouette sportive emblématique de la maison. Pièce signature réinterprétant le style urbain avec le savoir-faire artisanal de la marque.",
    "t": "2026-12-06T14:09:16+00:00"
+  },
+  "https://dimension-stores.com/products/1abz5x": {
+   "d": "Sneaker Louis Vuitton GREY SKATE, silhouette skate classique en cuir gris. Détail signature LV sur languette, pièce emblématique de l'engagement streetwear de la maison.",
+   "t": "2026-12-31T14:20:48+00:00"
   },
   "https://dimension-stores.com/products/1ac512": {
    "d": "Sneakers Louis Vuitton en cuir avec imprimé monogramme et détails floraux. Silhouette emblématique de la maison revisitée avec une touche contemporaine.",
@@ -2073,6 +2077,10 @@
    "d": "Pantalons largeur éverson en denim de Carhartt WIP, coupe évasée emblématique de la marque. Détails signature renforcés pour durabilité et style workwear revisité.",
    "t": "2026-12-29T14:55:06+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/carhartt-wip-snake-arin-pant-i036596-3r260": {
+   "d": "Pantalon large en denim avec serpents brodés sur les jambes. Héritage du travailwear réinterprété pour le style féminin par Carhartt WIP.",
+   "t": "2026-12-31T14:20:53+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/champion-for-e-by-end-crew-sweatshirt-emerald-221755-kk001": {
    "d": "Sweat à manches longues Champion pour END., en emerald. Silhouette classique avec logo brodé, pièce de la collaboration saisonnière.",
    "t": "2026-12-29T14:55:08+00:00"
@@ -2105,6 +2113,10 @@
    "d": "Ce pull damson madder rene conjugue une maille texturée à une silhouette ample fidèle aux standards contemporains de la marque. Ses finitions côtelées soulignent une coupe décontractée qui s'inscrit dans la lignée de leurs vestiaires casual.",
    "t": "2026-12-30T14:06:57+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/diadora-gold-indoor-sneaker-501-182819-80013": {
+   "d": "Sneaker de Diadora Gold Indoor, silhouette rétro avec emblème doré sur le côté. Conçue pour le sport indoor, elle incarne le héritage technique de la marque avec un design vintage.",
+   "t": "2026-12-31T14:20:56+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/diadora-mythos-star-sneaker-501-181239-c0385": {
    "d": "Sneaker Mythos Star de Diadora, silhouette rétro avec emblème caractéristique, cuir et caoutchouc, modèle iconique de l'héritage italien de la marque.",
    "t": "2026-12-29T14:56:02+00:00"
@@ -2121,6 +2133,14 @@
    "d": "Hoodie en coton de la marque Dime, silhouette classique avec capuche. Détails steampunk caractéristiques, emblématique de l'estétique urbaine de la marque.",
    "t": "2026-12-06T14:12:51+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/end-devils-darts-team-straight-leg-sweatpant-end-ddsp-wbk": {
+   "d": "Coupe droite architecturée pour ce pantalon de survêtement signé END. LABEL, pensé dans une maille technique dense qui structure la silhouette. Les broderies thématiques affirment l'identité du vestiaire sports-bar de la marque.",
+   "t": "2026-12-31T14:21:05+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/end-x-adidas-track-top-kv8463": {
+   "d": "Pantalon de jogging en nylon technique avec bandes latérales emblématiques, signature de la collaboration entre adidas et END., réinterprétation moderne d'un modèle iconique.",
+   "t": "2026-12-31T14:21:13+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/end-x-adidas-x-neighborhood-away-football-h47939": {
    "d": "Cette écharpe de supporter issue de la collaboration tripartite fusionne l'esthétique du football et l'identité graphique des labels. Le design intègre les codes visuels historiques des partenaires sur une maille dense aux finitions frangées.",
    "t": "2026-12-30T14:06:28+00:00"
@@ -2128,6 +2148,14 @@
   "https://www.endclothing.com/en-eu/products/end-x-andwander-key-float-5745187529-010": {
    "d": "Porte-clés en nylon recyclé de la collaboration END. x and wander. Design minimaliste avec logo brodé, fidèle à l'esthétique technique et durable de la marque japonaise.",
    "t": "2026-12-11T07:51:57+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/end-x-diesel-archive-pant-p01733-0spfw-100": {
+   "d": "Pantalon Diesel en collaboration avec END., coupe droite en denim. Pièce archive revisitée, fidèle à l'esthétique industrielle de la marque.",
+   "t": "2026-12-31T14:21:08+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/end-x-diesel-reworked-jacket-p01735-0spdt-900a": {
+   "d": "Cette veste issue de la collaboration entre End et Diesel revisite les codes du bomber classique par un travail de construction déstructurée. Elle s'inscrit dans la démarche de réinterprétation contemporaine propre aux archives de la marque italienne.",
+   "t": "2026-12-31T14:21:10+00:00"
   },
   "https://www.endclothing.com/en-eu/products/end-x-the-great-frog-t-shirt-end-tgfts-blk": {
    "d": "T-shirt en coton blanc signature de la collaboration END. x The Great Frog, avec logo brodé sur la poitrine. Pièce emblématique de la capsule streetwear londonienne.",
@@ -2301,6 +2329,10 @@
    "d": "Short en coton denim bleu délavé, coupe droite avec ourlet frangé. Pièce emblématique de la collection Carhartt WIP pour femme, revisitée dans un esprit vintage.",
    "t": "2026-12-28T16:23:25+00:00"
   },
+  "https://www.starcowparis.com/products/carhartt-short-brandon-single-knee-blue-burst-washed-femme": {
+   "d": "Short en coton denim bleu délavé, coupe droite avec renfort unique au genou. Pièce signature de la collection femme Carhartt WIP, héritage du travailleur réinterprété pour un style urbain.",
+   "t": "2026-12-31T14:20:51+00:00"
+  },
   "https://www.starcowparis.com/products/copie-de-874-fifty-years-brown": {
    "d": "Pantalon 874 Light Green de Dickies, coupe droite en coton léger. Emblématique de la marque, revisité dans une teinte verte acidulée.",
    "t": "2026-12-24T13:42:10+00:00"
@@ -2312,6 +2344,10 @@
   "https://www.starcowparis.com/products/copie-de-874-work-pant-rec-khaki": {
    "d": "Pantalon de travail Dickies 874 en coton heritage, coupe droite emblématique de la marque. Version rééditée dans la couleur tan iconique pour une esthétique vintage intemporable.",
    "t": "2026-12-24T13:42:23+00:00"
+  },
+  "https://www.starcowparis.com/products/copie-de-duck-canvas-utility-pant-black": {
+   "d": "Ce pantalon utilitaire en toile de canard épaisse s'inscrit dans la tradition workwear de la marque par sa coupe droite et robuste. Les coutures renforcées et les multiples poches confirment l'ancrage fonctionnel de ce classique intemporel.",
+   "t": "2026-12-31T14:20:58+00:00"
   },
   "https://www.starcowparis.com/products/dickies-247-regular-work-pant-desert-sand": {
    "d": "Pantalon de travail Dickies en coton, coupe droite 247. Référence iconique de la marque, disponible en coloris sable désert.",
@@ -2365,6 +2401,10 @@
    "d": "Ce short Dickies en toile canvas adopte une coupe ample inspirée des pantalons de travail traditionnels de la marque. Les empiècements façon chaps renforcent sa structure utilitaire tout en affirmant son ancrage dans l heritage workwear.",
    "t": "2026-12-28T16:23:59+00:00"
   },
+  "https://www.starcowparis.com/products/dickies-eisenhower-puffer-jacket-black": {
+   "d": "Parka Eisenhower de Dickies, silhouette puffer en nylon noir avec garniture synthétique. Pièce emblématique du vestiaire workwear revisité dans un style contemporain.",
+   "t": "2026-12-31T14:21:15+00:00"
+  },
   "https://www.starcowparis.com/products/disckies-canvas-carpenter-pant-lighweigh-black": {
    "d": "Pantalon de travail en canvas léger, silhouette droite caractéristique des Carpenter Pants Dickies. Version allégée de leur modèle emblématique, conservant la durabilité et le style utilitaire de la marque.",
    "t": "2026-12-28T16:23:49+00:00"
@@ -2376,6 +2416,14 @@
   "https://www.starcowparis.com/products/levis-501-original-honeybee": {
    "d": "Ce jean droit associe une toile de coton robuste à un délavage miel nuancé. Cette réinterprétation du modèle fondateur prolonge l'héritage workwear de la marque par une patine authentique.",
    "t": "2026-12-23T13:38:40+00:00"
+  },
+  "https://www.starcowparis.com/products/maharishi-duelling-tigers-loose-snopant-black": {
+   "d": "Pantalon loose en snopant noir avec motif tigres affrontés. Silhouette ample emblématique de la marque, fusion de militaire et de nature.",
+   "t": "2026-12-31T14:21:01+00:00"
+  },
+  "https://www.starcowparis.com/products/maharishi-duelling-tigers-loose-snopant-olive": {
+   "d": "Pantalon ample en coton teinté olive, rehaussé de broderies délicates inspirées des duels de tigres sur la jambe. Cette pièce incarne l'esthétique utilitaire et les influences orientales signature de la maison britannique.",
+   "t": "2026-12-31T14:21:03+00:00"
   },
   "https://www.starcowparis.com/products/propper-bdu-btn-fly-cot-pant-olive": {
    "d": "Pantalon BDU coupe classique en toile olive, fermeture boutons et élastique à la taille. Pièce iconique réinterprétée par Propper dans sa collection militaire revisitée.",
