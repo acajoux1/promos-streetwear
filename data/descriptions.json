@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2026-12-31T14:20:45+00:00",
-  "fournisseur": "Z.ai",
-  "notes": 608,
+  "derniere_reussite": "2027-01-01T14:51:30+00:00",
+  "fournisseur": "Gemini",
+  "notes": 620,
   "repli": true
  },
- "_maj": "2026-12-31T14:20:45+00:00",
+ "_maj": "2027-01-01T14:51:30+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -348,6 +348,10 @@
   "https://dimension-stores.com/products/3sn231yrk-h065": {
    "d": "Sneakers Dior B22 Purple Yellow en silhouette sport rétro. Couleurs contrastées et signature de la maison, dans la continuité des collaborations streetwear de la marque.",
    "t": "2026-12-27T13:02:00+00:00"
+  },
+  "https://dimension-stores.com/products/3sn231yrk-h263": {
+   "d": "La B22 de Dior associe des volumes imposants à une empeigne texturée jouant sur des contrastes de noir et de rose. Cette sneaker sculpturale s inscrit dans la lignée des silhouettes techniques audacieuses de la maison.",
+   "t": "2027-01-01T14:51:33+00:00"
   },
   "https://dimension-stores.com/products/3sn231yrk-h267": {
    "d": "Sneakers Dior B22 Yellow White Ebony Camel, silhouette sportive rehaussée de cuir et d'élégance, signature de l'expertise marquière dans le streetwear de luxe.",
@@ -1349,6 +1353,10 @@
    "d": "La silhouette Blazer Low revisitée par sacai en cuir blanc brillant, fusion de deux esthétiques iconiques. Édition limitée qui célèbre la collaboration entre les deux marques.",
    "t": "2026-12-06T14:08:13+00:00"
   },
+  "https://dimension-stores.com/products/dm7866-001-do5442-001": {
+   "d": "Empeigne en nubuck noir contrastée par des surpiqûres blanches et le Swoosh inversé caractéristique de la collaboration. Une silhouette basse emblématique ancrée dans la lignée des rééditions signature de la marque.",
+   "t": "2027-01-01T14:51:31+00:00"
+  },
   "https://dimension-stores.com/products/dm7866-162-do5442-162-do5441-162": {
    "d": "La silhouette emblématique de la Jordan 1 Low Reverse Mocha, dans son édition Travis Scott SP, présente un cuir premium avec un revers de couleurs inversées. Cette version exclusive perpétue l'héritaire de la collaboration entre Jordan et Travis Scott.",
    "t": "2026-12-09T07:53:06+00:00"
@@ -2161,6 +2169,10 @@
    "d": "T-shirt en coton blanc signature de la collaboration END. x The Great Frog, avec logo brodé sur la poitrine. Pièce emblématique de la capsule streetwear londonienne.",
    "t": "2026-12-07T07:40:29+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/entire-studios-cropped-broad-bomber-esss26ja01005-0481": {
+   "d": "Le bomber cropped d’Entire Studios conserve la silhouette classique bomber tout en raccourcissant l’ourlet, offrant une coupe moderne pour hommes ; confectionné en tissu matelassé avec un col montant, il s’inscrit dans la continuité de la ligne utilitaire de la marque.",
+   "t": "2027-01-01T14:51:36+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/entire-studios-dem-loose-jeans-esw-s25-11006-ma": {
    "d": "Pantalon loose-fit en denim avec coupe évasée, signature du style décontracté d'Entire Studios. Pièce emblématique de la marque, revisitée pour une silhouette moderne et confortable.",
    "t": "2026-12-06T14:13:18+00:00"
@@ -2169,9 +2181,41 @@
    "d": "Pantalon jogging en molleton épais, coupe ample avec cordon de serrage ajustable. Pièce signature de Entire Studios, incarnant l'esthétique minimaliste et confortable de la marque.",
    "t": "2026-12-09T07:51:28+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/entire-studios-full-wide-leg-sweatpant-esss26pa01012-0392": {
+   "d": "Ce pantalon de survêtement Entire Studios adopte une coupe ample et structurée qui amplifie la silhouette caractéristique du label. Sa construction en molleton épais affirme l'approche utilitaire et volumineuse de la marque.",
+   "t": "2027-01-01T14:51:38+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/entire-studios-heavy-hoodie-esss26ho04012-0392": {
+   "d": "Cette déclinaison minimaliste de l Entire Studios Heavy Hoodie affirme la coupe ample caractéristique du label. Sa construction en coton épais structure une silhouette oversize aux finitions épurées.",
+   "t": "2027-01-01T14:51:40+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/entire-studios-slim-zip-up-hoodie-esss26ho01012-0392": {
+   "d": "Hoodie Slim Zip Up d'Entire Studios, coupe ajustée avec fermeture éclair. Style minimaliste typique de la marque, dans la continuité de son approche vestimentaire épurée.",
+   "t": "2027-01-01T14:51:43+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/fear-of-god-essentials-active-trace-relaxed-drawstring-pants-130sp268671f": {
    "d": "Pantalon de jogging en coton avec cordon de serrage ajustable. Silhouette décontractée typique de la ligne ESSENTIALS de Fear of God.",
    "t": "2026-12-06T14:13:20+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/fear-of-god-essentials-signature-waffle-90s-crew-neck-sweats-192sp266133f": {
+   "d": "Le Sweatcrew Fear of God ESSENTIALS Signature Waffle 90s, coupe ample et col rond, se décline en coton waffle texturé rappelant les années 90, avec le logo minimaliste brodé, ancrant la ligne Essentials dans son esthétique épurée.",
+   "t": "2027-01-01T14:51:46+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/fear-of-god-essentials-vintage-sweatpants-130sp267951fw": {
+   "d": "Ces joggeurs vintage signés Fear of God ESSENTIALS arborent une silhouette ample caractéristique du vestiaire loungewear de la marque. Leur construction en molleton texturé met en valeur l'approche épurée et contemporaine du créateur Jerry Lorenzo.",
+   "t": "2027-01-01T14:51:48+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/folk-chain-jacket-fp6506w-itc": {
+   "d": "Cette veste légère de Folk adopte une coupe épurée caractéristique du vestiaire contemporain de la marque. Confectionnée dans une matière texturée soignée, elle s'inscrit dans la lignée des pièces minimalistes du label britannique.",
+   "t": "2027-01-01T14:51:50+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/folk-embroidery-direction-babycord-shirt-fp6534s-ecr": {
+   "d": "Folk Embroidery Direction Babycord Shirt, un t‑shirt homme en baby‑cord fin, orné d’une broderie directionnelle rappelant les premiers motifs graphiques de la marque, soulignant son approche sobre du streetwear.",
+   "t": "2027-01-01T14:51:52+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/folk-meyer-shirt-jacket-fp6536s-ssh": {
+   "d": "Cette surchemise Folk Meyer adopte une silhouette épurée caractéristique de la marque londonienne. Sa matière structurée et ses finitions soignées en font une pièce de transition idéale pour le vestiaire masculin contemporain.",
+   "t": "2027-01-01T14:51:54+00:00"
   },
   "https://www.endclothing.com/en-eu/products/ganni-core-future-wool-knit-balaclava-a6926-934": {
    "d": "Balaclava en laine mérinos de la collection Core Future, signature tricoté GANNI. Pièce emblématique fusionnant fonction et estétique streetwear minimaliste.",
@@ -2328,6 +2372,10 @@
   "https://www.starcowparis.com/products/carhartt-brandon-short-blue-sand-bleached-femme": {
    "d": "Short en coton denim bleu délavé, coupe droite avec ourlet frangé. Pièce emblématique de la collection Carhartt WIP pour femme, revisitée dans un esprit vintage.",
    "t": "2026-12-28T16:23:25+00:00"
+  },
+  "https://www.starcowparis.com/products/carhartt-force-relaxed-fit-ripstop-utility-pant-dark-khaki": {
+   "d": "Ce pantalon utilitaire en ripstop arbore une coupe décontractée pensée pour le mouvement. Il perpétue l'héritage de robustesse de la marque à travers une matière technique et résistante.",
+   "t": "2027-01-01T14:51:56+00:00"
   },
   "https://www.starcowparis.com/products/carhartt-short-brandon-single-knee-blue-burst-washed-femme": {
    "d": "Short en coton denim bleu délavé, coupe droite avec renfort unique au genou. Pièce signature de la collection femme Carhartt WIP, héritage du travailleur réinterprété pour un style urbain.",
