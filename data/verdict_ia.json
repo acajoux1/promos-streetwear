@@ -9,7 +9,6 @@
  "detail": "Z.ai (HTTP 429 : {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}})",
  "durees": {
   "Gemini": [
-   30.07,
    0.68,
    0.09,
    0.7,
@@ -38,10 +37,10 @@
    4.29,
    4.6,
    0.69,
-   1.48
+   1.48,
+   0.67
   ],
   "Groq": [
-   0.56,
    0.42,
    0.22,
    0.26,
@@ -70,10 +69,10 @@
    0.16,
    0.25,
    0.3,
-   0.13
+   0.13,
+   0.36
   ],
   "Z.ai": [
-   30.32,
    0.45,
    17.27,
    0.57,
@@ -102,7 +101,8 @@
    4.83,
    1.27,
    0.85,
-   0.67
+   0.67,
+   0.85
   ]
  },
  "fournisseur": "Z.ai",
@@ -111,13 +111,13 @@
  ],
  "panne": false,
  "panne_depuis": null,
- "quand": "2026-12-31T12:56:13+00:00",
+ "quand": "2027-01-01T13:28:46+00:00",
  "repli": true,
  "repondants": [
   "Gemini",
   "Groq"
  ],
- "suites_degrade": 2,
+ "suites_degrade": 3,
  "suites_panne": 0,
  "total": 3
 }
