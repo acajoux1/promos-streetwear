@@ -2,12 +2,12 @@
  "_etat": {
   "couverture_top": 1.0,
   "dernier_code": "ok",
-  "derniere_reussite": "2027-01-01T14:51:30+00:00",
+  "derniere_reussite": "2027-01-02T13:30:00+00:00",
   "fournisseur": "Gemini",
-  "notes": 620,
+  "notes": 632,
   "repli": true
  },
- "_maj": "2027-01-01T14:51:30+00:00",
+ "_maj": "2027-01-02T13:30:00+00:00",
  "items": {
   "https://dimension-stores.com/products/001fwh701001-org-a": {
    "d": "Sneakers Basses Bape Sta Low en orange, silhouette iconique de BAPE avec son logo caractéristique sur le côté. Matière cuir, modèle emblématique de l'esthétique streetwear japonais depuis les années 90.",
@@ -625,6 +625,10 @@
    "d": "Ce t-shirt noir adopte une silhouette volontairement usée et une coupe élargie caractéristique des volumes amples de la maison. Les finitions déstructurées et les usures localisées prolongent la recherche de déconstruction qui définit les collections contemporaines de la marque.",
    "t": "2026-12-08T07:23:47+00:00"
   },
+  "https://dimension-stores.com/products/657983-j8700-8758": {
+   "d": "Cette sandale transparente phosphorescente réinterprète les codes balnéaires de la maison florentine dans une esthétique futuriste. Son design épuré s'inscrit dans la lignée des accessoires contemporains de la marque italienne.",
+   "t": "2027-01-02T13:30:09+00:00"
+  },
   "https://dimension-stores.com/products/677403w3rb29010": {
    "d": "Sneakers Balenciaga Runner Black White, silhouette technique en mesh et cuir, emblématique de l'esthétique déconstructiviste de la maison depuis 2017.",
    "t": "2026-12-23T13:37:05+00:00"
@@ -1193,6 +1197,10 @@
    "d": "Sneakers hybrides Vaporwaffle sacai avec silhouette dédoublée en cuir et mesh. Collaboration iconique entre Nike et sacai, reprenant l'ADN des deux marques dans une esthétique avant-gardiste.",
    "t": "2026-12-06T14:07:09+00:00"
   },
+  "https://dimension-stores.com/products/ddguccimono": {
+   "d": "Cette doudoune structurée en toile monogrammée GG Gold associe le motif historique de la maison florentine à une silhouette ample. Elle s'inscrit dans la lignée des pièces outerwear de luxe de la marque, misant sur une isolation généreuse et un matelassage graphique.",
+   "t": "2027-01-02T13:30:07+00:00"
+  },
   "https://dimension-stores.com/products/dh0690-200-dh0693-200-dh0692-200": {
    "d": "Sneakers Jordan Air Jordan 6 Retro Travis Scott British Khaki, silhouette emblématique revisité en cuir velouté beige avec détails signature et lacets camo. Collaboration exclusive entre Jordan et Travis Scott, marquant une fusion entre heritage streetwear et design premium.",
    "t": "2026-12-06T14:10:37+00:00"
@@ -1368,6 +1376,10 @@
   "https://dimension-stores.com/products/dm9036-104-cu0449-104-cu0450-104": {
    "d": "La Air Jordan 1 Retro High OG Denim revisite le modèle iconique avec un upper en denim bleu, conservant la silhouette emblématique et le système Air-Sole original pour un rendu vintage authentique.",
    "t": "2026-12-06T14:17:06+00:00"
+  },
+  "https://dimension-stores.com/products/dn3658-226": {
+   "d": "Pantalon tissé Jordan x Maison Château Rouge, coupe droite en coton mélangé, imprimé à motifs géométriques rappelant les racines urbaines de la marque, s’inscrit dans la continuité de leurs collaborations culturelles.",
+   "t": "2027-01-02T13:30:21+00:00"
   },
   "https://dimension-stores.com/products/do9392-700": {
    "d": "Sneaker Nike Air Max 1 en collaboration avec Travis Scott Cactus Jack, version Saturn Gold. Silhouette iconique avec unité Air visible, détails dorés et esthétique vintage revisitée.",
@@ -2217,6 +2229,14 @@
    "d": "Cette surchemise Folk Meyer adopte une silhouette épurée caractéristique de la marque londonienne. Sa matière structurée et ses finitions soignées en font une pièce de transition idéale pour le vestiaire masculin contemporain.",
    "t": "2027-01-01T14:51:54+00:00"
   },
+  "https://www.endclothing.com/en-eu/products/frizmworks-og-selvedge-regular-denim-jeans-fzwogpt038co": {
+   "d": "Ce pantalon en denim selvedge adopte une coupe droite traditionnelle inspirée des vêtements de travail intemporels. La toile robuste structure la silhouette tandis que les finitions soignées affirment l'expertise de la marque coréenne en matière de tailoring utilitaire.",
+   "t": "2027-01-02T13:30:02+00:00"
+  },
+  "https://www.endclothing.com/en-eu/products/ganni-core-future-wool-knit-balaclava-a6925-220": {
+   "d": "Cette cagoule en laine de la ligne Core Future de Ganni associe une maille texturée à une coupe enveloppante. Elle prolonge l'esthétique scandinave utilitaire et contemporaine caractéristique de la maison.",
+   "t": "2027-01-02T13:30:04+00:00"
+  },
   "https://www.endclothing.com/en-eu/products/ganni-core-future-wool-knit-balaclava-a6926-934": {
    "d": "Balaclava en laine mérinos de la collection Core Future, signature tricoté GANNI. Pièce emblématique fusionnant fonction et estétique streetwear minimaliste.",
    "t": "2026-12-06T14:13:22+00:00"
@@ -2453,6 +2473,26 @@
    "d": "Parka Eisenhower de Dickies, silhouette puffer en nylon noir avec garniture synthétique. Pièce emblématique du vestiaire workwear revisité dans un style contemporain.",
    "t": "2026-12-31T14:21:15+00:00"
   },
+  "https://www.starcowparis.com/products/dickies-holton-pant-irish-cream": {
+   "d": "Ce pantalon en toile beige clair revisite l'héritage workwear de la marque par une coupe droite et robuste. Les finitions utilitaires et les surpiqûres ton sur ton soulignent la durabilité inhérente aux classiques de l'atelier texan.",
+   "t": "2027-01-02T13:30:15+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-holton-pant-java": {
+   "d": "Ce pantalon Dickies adopte une coupe droite et fonctionnelle en toile robuste fidèle à l utilitaire historique de la marque. Ses finitions sobres s ancrent directement dans la tradition du workwear américain durable.",
+   "t": "2027-01-02T13:30:17+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-johnson-cargo-imperial-green": {
+   "d": "Ce pantalon cargo vert impérial signé Dickies adopte une coupe ample et structurée dans un coton résistant. Cette pièce utilitaire prolonge l'héritage workwear de la marque par une construction robuste et des poches latérales fonctionnelles.",
+   "t": "2027-01-02T13:30:19+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-kids-carpenter-pant-black": {
+   "d": "Pantalon de travail utilitaire pour enfant en toile résistante noire. Coupe ample classique dotée des poches plaquées et du passant marteleur caractéristiques de l'héritage workwear de la marque.",
+   "t": "2027-01-02T13:30:23+00:00"
+  },
+  "https://www.starcowparis.com/products/dickies-kids-carpenter-pant-brown-duck": {
+   "d": "Ce pantalon carpenter enfant en toile duck marron reprend la silhouette utilitaire robuste caractéristique de Dickies. Les coutures renforcées et les multiples poches plaquées soulignent l'héritage workwear de la marque appliqué au vestiaire junior.",
+   "t": "2027-01-02T13:30:26+00:00"
+  },
   "https://www.starcowparis.com/products/disckies-canvas-carpenter-pant-lighweigh-black": {
    "d": "Pantalon de travail en canvas léger, silhouette droite caractéristique des Carpenter Pants Dickies. Version allégée de leur modèle emblématique, conservant la durabilité et le style utilitaire de la marque.",
    "t": "2026-12-28T16:23:49+00:00"
@@ -2472,6 +2512,14 @@
   "https://www.starcowparis.com/products/maharishi-duelling-tigers-loose-snopant-olive": {
    "d": "Pantalon ample en coton teinté olive, rehaussé de broderies délicates inspirées des duels de tigres sur la jambe. Cette pièce incarne l'esthétique utilitaire et les influences orientales signature de la maison britannique.",
    "t": "2026-12-31T14:21:03+00:00"
+  },
+  "https://www.starcowparis.com/products/patagonia-hemp-volley-shorts-chino": {
+   "d": "Hemp Volley Shorts Chino de Patagonia, short homme en coton et chanvre, coupe droite avec poches latérales à glissière, reflète l’engagement durable de la marque depuis ses débuts en outdoor.",
+   "t": "2027-01-02T13:30:11+00:00"
+  },
+  "https://www.starcowparis.com/products/patagonia-hemp-volley-shorts-pink": {
+   "d": "Ce short volley de Patagonia adopte une coupe décontractée idéale pour la saison chaude. Sa confection en toile de chanvre et coton biologique associe robustesse et souplesse dans la lignée écoresponsable de la marque.",
+   "t": "2027-01-02T13:30:13+00:00"
   },
   "https://www.starcowparis.com/products/propper-bdu-btn-fly-cot-pant-olive": {
    "d": "Pantalon BDU coupe classique en toile olive, fermeture boutons et élastique à la taille. Pièce iconique réinterprétée par Propper dans sa collection militaire revisitée.",
